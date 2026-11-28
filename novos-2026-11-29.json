@@ -1,18 +1,33 @@
 {
   "lancamentos": [
     {
-      "d": "2026-11-19",
-      "n": "FastFrames-L",
-      "o": "Apple",
-      "c": "video",
+      "d": "2026-11-25",
+      "n": "Amazon Transcribe Turbo (prévia pública)",
+      "o": "Amazon Web Services",
+      "c": "voz",
       "p": "dev",
-      "l": "apple-amlr",
-      "s": "Modelo de texto para vídeo da Apple, com 14 bilhões de parâmetros. Usa difusão de vídeo autorregressiva em duas etapas e gera vídeos em 480p (832 por 480 pixels, 81 quadros a 16 quadros por segundo). Os pesos e a implementação estão no Hugging Face. A página oficial registra a publicação pública do repositório em 19/11; item mantido como reserva recente, não como lançamento novo da janela semanal.",
-      "a": "Exige Linux x86-64, GPU NVIDIA e driver compatível com CUDA 12.8. A página não informa a memória necessária nem a latência do modelo L. A tag de licença é apple-amlr.",
-      "t": "Com GPU NVIDIA, siga o guia do repositório: instale as dependências, baixe os checkpoints e gere um vídeo com o modelo ff-l usando um prompt próprio. Compare o resultado e o tempo de geração com o modelo de vídeo que você já usa.",
+      "l": "nao-informada",
+      "s": "Novo modelo de transcrição de fala da AWS, em prévia pública na região US East (Ohio), para processamento em lote e streaming. No streaming, aceita inglês, português, francês, italiano, alemão e espanhol. Também oferece vocabulário personalizado e formatação de números, datas, moedas, telefones e endereços conforme a localidade.",
+      "a": "A AWS informa queda relativa de cerca de 14% no erro de palavras em inglês e de 11% nos demais idiomas do streaming, frente ao modelo atual; a página não diz quem mediu. Fim de turno e dicas valem para inglês, com outros idiomas até o fim de dezembro de 2026, sem custo extra.",
+      "t": "Na região US East (Ohio), transcreva de 5 a 10 áudios próprios em português — com sotaques e termos do seu setor — no modelo atual e no Turbo. Compare os erros palavra a palavra. A AWS informa que o modelo base não exige mudanças de código, API ou SDK.",
       "f": {
-        "n": "Hugging Face (repositório oficial da Apple)",
-        "u": "https://huggingface.co/apple/FastFrames-L"
+        "n": "AWS (What's New)",
+        "u": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+      }
+    },
+    {
+      "d": "2026-11-25",
+      "n": "Mellum2.1 Instruct",
+      "o": "JetBrains",
+      "c": "modelos",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Variante Instruct do Mellum2.1, modelo de programação da JetBrains. Segundo o anúncio oficial, usa a mesma arquitetura e treinamento do Mellum2.1 Thinking, mas responde diretamente, sem apresentar uma cadeia de raciocínio. Foi lançada com uma cabeça de previsão mult token (MTP) e é voltada a subagentes, ciclos de ferramentas e chat.",
+      "a": "A JetBrains afirma que o Instruct gera cerca de metade dos tokens da variante Thinking em programação agêntica e tem desempenho próximo no SWE-bench Verified. Os resultados são da própria empresa. Licença e tamanho do Instruct não foram confirmados nesta pesquisa.",
+      "t": "Use o modelo em alterações pequenas de um repositório, como renomear uma função e ajustar os testes. Revise o diff e compare tempo, acertos e tokens com um modelo de raciocínio e com o modelo que você usa hoje.",
+      "f": {
+        "n": "JetBrains (blog)",
+        "u": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/"
       }
     },
     {
@@ -31,33 +46,18 @@
       }
     },
     {
-      "d": "2026-11-25",
-      "n": "Amazon Transcribe Turbo (prévia pública)",
-      "o": "Amazon Web Services",
-      "c": "voz",
+      "d": "2026-11-19",
+      "n": "FastFrames-L",
+      "o": "Apple",
+      "c": "video",
       "p": "dev",
       "l": "nao-informada",
-      "s": "Novo modelo de transcrição de fala da AWS, em prévia pública na região US East (Ohio), para processamento em lote e streaming. No streaming, aceita inglês, português, francês, italiano, alemão e espanhol. Também oferece vocabulário personalizado e formatação de números, datas, moedas, telefones e endereços conforme a localidade.",
-      "a": "A AWS informa redução relativa de cerca de 14% no erro de palavras em inglês e 11% nos demais idiomas disponíveis no streaming, em comparação com o modelo de produção atual; a página não identifica quem realizou a medição. O processamento em lote tem idiomas e disponibilidade distintos do streaming. A detecção semântica de fim de turno e as dicas de reconhecimento são lançadas para inglês; a AWS prevê outros idiomas até o fim de dezembro de 2026. Esses dois recursos não têm custo adicional.",
-      "t": "Na região US East (Ohio), transcreva de 5 a 10 áudios próprios em português — com sotaques e termos do seu setor — no modelo atual e no Turbo. Compare os erros palavra a palavra. A AWS informa que o modelo base não exige mudanças de código, API ou SDK.",
+      "s": "Modelo de texto para vídeo da Apple, com 14 bilhões de parâmetros. Usa difusão de vídeo autorregressiva em duas etapas e gera vídeos em 480p (832 por 480 pixels, 81 quadros a 16 quadros por segundo). Os pesos e a implementação estão no Hugging Face. A página oficial registra a publicação pública do repositório em 19/11; item mantido como reserva recente, não como lançamento novo da janela semanal.",
+      "a": "Exige Linux x86-64, GPU NVIDIA e driver compatível com CUDA 12.8. A página não informa a memória necessária nem a latência do modelo L. A tag de licença é apple-amlr.",
+      "t": "Com GPU NVIDIA, siga o guia do repositório: instale as dependências, baixe os checkpoints e gere um vídeo com o modelo ff-l usando um prompt próprio. Compare o resultado e o tempo de geração com o modelo de vídeo que você já usa.",
       "f": {
-        "n": "AWS (What's New)",
-        "u": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
-      }
-    },
-    {
-      "d": "2026-11-25",
-      "n": "Mellum2.1 Instruct",
-      "o": "JetBrains",
-      "c": "modelos",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Variante Instruct do Mellum2.1, modelo de programação da JetBrains. Segundo o anúncio oficial, usa a mesma arquitetura e treinamento do Mellum2.1 Thinking, mas responde diretamente, sem apresentar uma cadeia de raciocínio. Foi lançada com uma cabeça de previsão mult token (MTP) e é voltada a subagentes, ciclos de ferramentas e chat.",
-      "a": "A JetBrains afirma que o Instruct gera cerca de metade dos tokens da variante Thinking em tarefas de programação agêntica e tem desempenho próximo no SWE-bench Verified. Esses resultados são divulgados pela própria empresa. A licença e o tamanho específico da variante Instruct não foram confirmados nesta pesquisa.",
-      "t": "Use o modelo em alterações pequenas de um repositório, como renomear uma função e ajustar os testes. Revise o diff e compare tempo, acertos e tokens com um modelo de raciocínio e com o modelo que você usa hoje.",
-      "f": {
-        "n": "JetBrains (blog)",
-        "u": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/"
+        "n": "Hugging Face (repositório oficial da Apple)",
+        "u": "https://huggingface.co/apple/FastFrames-L"
       }
     },
     {
