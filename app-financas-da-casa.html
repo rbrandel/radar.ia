@@ -249,17 +249,25 @@ let STATE = { receitas:[], despesas:[], metas:[] };
 const $ = id => document.getElementById(id);
 
 /* ================= UTILS ================= */
-function runServer(fn, ...args){
-  return new Promise((resolve, reject) => {
-    if (typeof google === 'undefined' || !google.script) {
-      return reject(new Error('Abra o app pela URL do Apps Script (/exec).'));
-    }
-    google.script.run
-      .withSuccessHandler(resolve)
-      .withFailureHandler(err => reject(new Error((err && err.message) || 'Erro de comunicação.')))
-      [fn](...args);
-  });
+const API_URL = "https://script.google.com/macros/s/AKfycbznLh-a48DvPZ7zmmpssTA6FvjcdVBZPmEIGD6BJzFv-EgvSc9m32jWaxlT_eCYNCHUCg/exec";
+
+async function runServer(action, ...args){
+  let res;
+  try {
+    res = await fetch(API_URL, {
+      method: 'POST',
+      // text/plain evita o preflight de CORS, que o Apps Script não suporta
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, args }),
+      redirect: 'follow'
+    });
+  } catch(e) {
+    throw new Error('Sem conexão com o servidor.');
+  }
+  if (!res.ok) throw new Error('Servidor respondeu ' + res.status);
+  return res.json();
 }
+
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtMoney = v => 'R$ ' + (Number(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
