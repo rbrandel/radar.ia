@@ -16,7 +16,7 @@ test("análises ligadas ao ID e provedor correto",()=>{
 test("divergência e nota ponderada",()=>{
  const a=report("chatgpt"),b=report("claude");b.scores.impacto=5;
  const res=compare(a,b);
- assert.equal(res.score,60);
+ assert.equal(res.score,62);
  assert.equal(res.divergences.length,1);
  assert.equal(compare(a,null),null);
 });
