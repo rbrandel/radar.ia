@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#020617">
+  <title>Radar IA Labs</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap brand"><span class="mark" aria-hidden="true">◉</span> Radar IA <span class="labs">Labs</span></div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <span class="badge">Dados demonstrativos</span>
+      <h1 id="page-title">Curadoria de notícias de IA</h1>
+      <p>Acompanhe os candidatos, compare as análises e registre decisões editoriais neste navegador.</p>
+    </section>
+    <p id="notice" role="status"></p>
+    <div id="dashboard" hidden>
+      <section id="metrics" class="metrics" aria-label="Resumo do laboratório"></section>
+      <nav aria-label="Seções do laboratório">
+        <a href="#candidatos">Candidatos</a>
+        <a href="#curadoria">Curadoria</a>
+        <a href="#historico">Histórico</a>
+      </nav>
+      <section id="candidatos" aria-labelledby="candidates-heading">
+        <div class="section-heading">
+          <h2 id="candidates-heading">Notícias candidatas</h2>
+          <label for="filter">Análises
+            <select id="filter">
+              <option value="all">Todas</option>
+              <option value="2">Completas</option>
+              <option value="1">Parciais</option>
+              <option value="0">Pendentes</option>
+            </select>
+          </label>
+        </div>
+        <div id="candidate-list"></div>
+        <details class="panel criteria">
+          <summary>Como a relevância é calculada</summary>
+          <p id="rubric"></p>
+        </details>
+      </section>
+      <section id="curadoria" aria-labelledby="queue-heading">
+        <h2 id="queue-heading">Fila de curadoria</h2>
+        <div id="queue"></div>
+      </section>
+      <section id="historico" aria-labelledby="history-heading">
+        <h2 id="history-heading">Histórico de decisões</h2>
+        <p class="muted">Inclui decisões de exemplo e registros deste navegador.</p>
+        <div id="history"></div>
+      </section>
+    </div>
+    <noscript>Ative o JavaScript para usar o painel.</noscript>
+  </main>
+</body>
+</html>

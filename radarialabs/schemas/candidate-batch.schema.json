@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "sample_only",
+    "candidates"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sample_only": {
+      "const": true
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "candidate.schema.json"
+      }
+    }
+  }
+}

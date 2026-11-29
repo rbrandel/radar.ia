@@ -1,30 +1,43 @@
-# Radar IA Labs
+# Radar IA Labs · Etapa 1
 
-Laboratório experimental e isolado do Radar de IAs (`rbrandel/radar.ia`).
+Painel experimental do Radar de IAs para comparar análises independentes e simular a curadoria editorial. Os candidatos, análises e decisões iniciais são fictícios.
 
-## Objetivo
-Experimentar a coleta de candidatos, análises independentes de ChatGPT e Claude, consolidação de divergências e curadoria humana **antes** de qualquer integração à publicação.
+## Executar localmente
 
-## Estrutura
-- `config/settings.example.json`: parâmetros não sensíveis.
-- `schemas/candidate.schema.json`: formato de entrada.
-- `data/candidates.example.json`: amostra fictícia explicitamente marcada.
-- `prompts/`: instruções para análises independentes.
-- `scripts/validate_candidates.py`: validação offline com biblioteca padrão Python.
-- `docs/workflow.md`: etapas e pontos de aprovação.
-- `docs/security.md`: limites operacionais.
+Na raiz do repositório, com Python 3:
 
-## Uso local
-```bash
-python3 radarialabs/scripts/validate_candidates.py radarialabs/data/candidates.example.json
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory radarialabs
 ```
 
-## Regras de isolamento
-1. Não importar nem sobrescrever `data.json`, `noticias.json` ou arquivos do site.
-2. Nenhum script deste laboratório publica conteúdo automaticamente.
-3. Não colocar tokens ou credenciais no Git.
-4. Toda notícia precisa de data e fonte primária verificáveis antes de publicação.
-5. Não executar automações do Radar em produção a partir da branch experimental.
+Abra <http://127.0.0.1:8000/>. O painel usa HTML, CSS e JavaScript nativo e carrega somente JSON do servidor local. As decisões são salvas no navegador e no endereço usados na sessão. Para restaurar os exemplos, limpe os dados desse endereço no navegador.
 
-## Próximas etapas
-Criar adaptador para candidatos reais; armazenar análises estruturadas; comparar divergências; montar painel privado de curadoria; integrar publicação mediante autorização explícita.
+## Arquitetura
+
+| Arquivos | Função |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js` | Painel responsivo, comparação, fila e histórico |
+| `config/settings.example.json` | Parâmetros editoriais e pesos, sem credenciais |
+| `schemas/` | Contratos JSON Draft 2020-12 para candidatos, análises, consolidações e decisões |
+| `data/` | Entradas fictícias e saída consolidada reproduzível |
+| `prompts/` | Instruções independentes para ChatGPT e Claude |
+| `scripts/` | Validação offline e geração da saída consumida pelo painel |
+| `docs/` | Fluxo editorial, critérios e limites de segurança |
+
+## Validar e regenerar os dados
+
+O painel não exige dependências. A validação de contratos usa `jsonschema`, que deve estar instalado no ambiente Python para executar o script. A execução dos validadores funciona offline.
+
+```sh
+python3 -m pip install -r radarialabs/scripts/requirements.txt
+python3 radarialabs/scripts/validate_candidates.py
+python3 radarialabs/scripts/consolidate.py --check
+```
+
+Depois de editar candidatos, análises ou critérios, execute `python3 radarialabs/scripts/consolidate.py` para regenerar o JSON consolidado.
+
+## Limitações e evolução
+
+O histórico local serve para demonstração e pode ser editado ou apagado no navegador. Não há autenticação, sincronização entre dispositivos, verificação de links nem chamadas a modelos. A comparação verifica igualdade de campos estruturados. Os resumos ficam lado a lado para interpretação humana.
+
+Os contratos por ID permitem adicionar um coletor de fontes confiáveis e adaptadores de API que gravem análises independentes. Em uma etapa posterior, um serviço editorial autenticado pode persistir decisões e expor consolidações versionadas para a Rota.IA. Qualquer publicação no Radar depende de fluxo e autorização próprios. Veja [fluxo editorial](docs/workflow.md) e [segurança](docs/security.md).

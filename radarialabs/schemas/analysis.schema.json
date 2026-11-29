@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "candidate_id",
+      "provider",
+      "summary",
+      "verification",
+      "recommendation",
+      "scores",
+      "evidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "candidate_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "provider": {
+        "enum": [
+          "chatgpt",
+          "claude"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verification": {
+        "enum": [
+          "nao_verificado",
+          "parcial",
+          "verificado"
+        ]
+      },
+      "recommendation": {
+        "enum": [
+          "acompanhar",
+          "testar",
+          "descartar",
+          "verificar"
+        ]
+      },
+      "scores": {
+        "type": "object",
+        "required": [
+          "impacto",
+          "aplicabilidade",
+          "evidencia",
+          "novidade"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "impacto": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "aplicabilidade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "evidencia": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "novidade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    }
+  }
+}
