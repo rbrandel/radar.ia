@@ -58,3 +58,10 @@ button:hover { background: #3730a3; }
 }
 
 .candidate-title { font-weight: 700; }
+
+/* Importação e triagem experimental */
+input[type="file"] { font: inherit; color: var(--text); max-width: 100%; padding: .45rem; border: 1px solid var(--line); border-radius: .45rem; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { background: transparent; border-color: var(--line); }
+#triage-list a { display: inline-block; margin: .45rem 0; }
+#triagem code { overflow-wrap: anywhere; }
