@@ -1,6 +1,6 @@
 {
-  "edicao": "22 de Novembro de 2026",
-  "data_checagem": "2026-11-22",
+  "edicao": "29 de Novembro de 2026",
+  "data_checagem": "2026-11-29",
   "categorias": [
     {
       "id": "modelos",
@@ -52,19 +52,19 @@
   "candidatos_semana": [
     {
       "id": "c1",
-      "name": "GPT-6.2 Sol",
-      "org": "OpenAI",
-      "badge": "Modelo para o dia a dia",
-      "url": "https://chatgpt.com",
-      "teste": "Com o plano Plus ou superior, rode de 5 a 10 pedidos seus no Sol e no modelo que você usa hoje e compare acerto e custo."
+      "name": "Amazon Transcribe Turbo",
+      "org": "AWS",
+      "badge": "Transcrição de fala",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/",
+      "teste": "Em US East (Ohio), transcreva 5 áudios seus em português no modelo atual e no Turbo e compare os erros palavra a palavra."
     },
     {
       "id": "c2",
-      "name": "HeyGen Avatar 6",
-      "org": "HeyGen",
-      "badge": "Vídeo com avatar",
-      "url": "https://www.heygen.com",
-      "teste": "Gere o vídeo grátis com um roteiro seu de 30 segundos e veja se os gestos acompanham o tom da fala."
+      "name": "Voice Isolator",
+      "org": "Inworld",
+      "badge": "Remoção de ruído",
+      "url": "https://inworld.ai/blog/introducing-voice-isolator",
+      "teste": "Rode o Voice Isolator em uma gravação sua com ruído e ouça se o timbre e as respirações se mantêm."
     },
     {
       "id": "u1",
@@ -179,6 +179,66 @@
   },
   "lancamentos": [
     {
+      "d": "2026-11-25",
+      "n": "Mellum2.1 Instruct",
+      "o": "JetBrains",
+      "c": "modelos",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Variante Instruct do Mellum2.1, modelo de programação da JetBrains. Segundo o anúncio oficial, usa a mesma arquitetura e treinamento do Mellum2.1 Thinking, mas responde diretamente, sem apresentar uma cadeia de raciocínio. Foi lançada com uma cabeça de previsão mult token (MTP) e é voltada a subagentes, ciclos de ferramentas e chat.",
+      "a": "A JetBrains afirma que o Instruct gera cerca de metade dos tokens da variante Thinking em programação agêntica e tem desempenho próximo no SWE-bench Verified. Os resultados são da própria empresa. Licença e tamanho do Instruct não foram confirmados nesta pesquisa.",
+      "t": "Use o modelo em alterações pequenas de um repositório, como renomear uma função e ajustar os testes. Revise o diff e compare tempo, acertos e tokens com um modelo de raciocínio e com o modelo que você usa hoje.",
+      "f": {
+        "n": "JetBrains (blog)",
+        "u": "https://blog.jetbrains.com/ai/2026/11/mellum2-1-instruct-is-out-bringing-faster-answers-for-coding-agents/"
+      }
+    },
+    {
+      "d": "2026-11-25",
+      "n": "Amazon Transcribe Turbo (prévia pública)",
+      "o": "Amazon Web Services",
+      "c": "voz",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Novo modelo de transcrição de fala da AWS, em prévia pública na região US East (Ohio), para processamento em lote e streaming. No streaming, aceita inglês, português, francês, italiano, alemão e espanhol. Também oferece vocabulário personalizado e formatação de números, datas, moedas, telefones e endereços conforme a localidade.",
+      "a": "A AWS informa queda relativa de cerca de 14% no erro de palavras em inglês e de 11% nos demais idiomas do streaming, frente ao modelo atual; a página não diz quem mediu. Fim de turno e dicas valem para inglês, com outros idiomas até o fim de dezembro de 2026, sem custo extra.",
+      "t": "Na região US East (Ohio), transcreva de 5 a 10 áudios próprios em português — com sotaques e termos do seu setor — no modelo atual e no Turbo. Compare os erros palavra a palavra. A AWS informa que o modelo base não exige mudanças de código, API ou SDK.",
+      "f": {
+        "n": "AWS (What's New)",
+        "u": "https://aws.amazon.com/about-aws/whats-new/2026/11/transcribe-turbo-preview/"
+      }
+    },
+    {
+      "d": "2026-11-24",
+      "n": "SWE-2.1",
+      "o": "Cognition",
+      "c": "modelos",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Atualização do modelo de programação da Cognition, treinada com aprendizado por reforço sobre o Kimi K3 e voltada a tarefas longas de engenharia de software. A Cognition relata ganhos em benchmarks de programação, incluindo Terminal-Bench 4.1 e FrontierCode 2.0.",
+      "a": "Segundo os resultados publicados pela Cognition, o SWE-2.1 obteve 50,0 no Terminal-Bench 4.1 e 41,3 no FrontierCode 2.0, contra 24,2 e 24,1 do SWE-2, respectivamente. São resultados divulgados pelo fornecedor; a fonte consultada não confirma licença ou abertura dos pesos.",
+      "t": "Teste o modelo em uma tarefa segura do seu repositório, como refatorar um módulo e atualizar os testes. Revise as alterações e compare qualidade, tempo e custo com seu fluxo atual.",
+      "f": {
+        "n": "Cognition (blog)",
+        "u": "https://cognition.com/blog/swe-2-1"
+      }
+    },
+    {
+      "d": "2026-11-19",
+      "n": "FastFrames-L",
+      "o": "Apple",
+      "c": "video",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Modelo de texto para vídeo da Apple, com 14 bilhões de parâmetros. Usa difusão de vídeo autorregressiva em duas etapas e gera vídeos em 480p (832 por 480 pixels, 81 quadros a 16 quadros por segundo). Os pesos e a implementação estão no Hugging Face. A página oficial registra a publicação pública do repositório em 19/11; item mantido como reserva recente, não como lançamento novo da janela semanal.",
+      "a": "Exige Linux x86-64, GPU NVIDIA e driver compatível com CUDA 12.8. A página não informa a memória necessária nem a latência do modelo L. A tag de licença é apple-amlr.",
+      "t": "Com GPU NVIDIA, siga o guia do repositório: instale as dependências, baixe os checkpoints e gere um vídeo com o modelo ff-l usando um prompt próprio. Compare o resultado e o tempo de geração com o modelo de vídeo que você já usa.",
+      "f": {
+        "n": "Hugging Face (repositório oficial da Apple)",
+        "u": "https://huggingface.co/apple/FastFrames-L"
+      }
+    },
+    {
       "d": "2026-11-19",
       "n": "GPT-Live-1.1",
       "o": "OpenAI",
@@ -206,6 +266,21 @@
       "f": {
         "n": "Hugging Face (Tencent)",
         "u": "https://huggingface.co/tencent/Hy4-flash"
+      }
+    },
+    {
+      "d": "2026-11-18",
+      "n": "Voice Isolator",
+      "o": "Inworld",
+      "c": "voz",
+      "p": "dev",
+      "l": "aberto",
+      "s": "Modelo da Inworld para remover ruído de fundo preservando a voz, incluindo timbre, respirações e risadas. Oferece dois checkpoints de 48 kHz: um para gravações existentes e outro para streaming em tempo real, com 20 ms de antecipação. O código e os pesos são disponibilizados sob Apache 2.0.",
+      "a": "A página da Inworld informa que o benchmark VIBE é privado e foi criado pela própria empresa; portanto, seus comparativos são dados do fornecedor. O modelo remove ruído, mas não restaura microfones ruins nem frequências ausentes. A página não informa tamanho do modelo nem preço de API.",
+      "t": "Instale com pip install inworld-voice-isolation e teste voice-isolate ruidoso.wav limpo.wav em uma gravação própria. Compare o áudio tratado com o original e avalie se o timbre e as respirações foram preservados. Para o modo em tempo real, consulte as opções de streaming do projeto.",
+      "f": {
+        "n": "Inworld (blog)",
+        "u": "https://inworld.ai/blog/introducing-voice-isolator"
       }
     },
     {
@@ -401,126 +476,6 @@
       "f": {
         "n": "SD Times",
         "u": "https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/"
-      }
-    },
-    {
-      "d": "2026-11-06",
-      "n": "ElevenMusic com publicação no SoundCloud",
-      "o": "ElevenLabs",
-      "c": "voz",
-      "p": "criativo",
-      "l": "nao-informada",
-      "s": "Integração que permite publicar no SoundCloud as faixas originais criadas no ElevenMusic, da ElevenLabs. Depois de conectar a conta do SoundCloud em Linked Accounts, a pessoa abre a faixa, adiciona descrição, gênero e tags e clica em Save to SoundCloud para enviá-la ao perfil.",
-      "a": "Permite criar a faixa no ElevenMusic e publicá-la no SoundCloud em poucos passos. Membros do SoundCloud Artist Pro recebem três meses gratuitos do ElevenMusic, em oferta para quem tem 18 anos ou mais, válida até 31/10/2027.",
-      "t": "Crie uma faixa original no ElevenMusic, conecte sua conta em Profile settings > Linked Accounts e use Save to SoundCloud para publicar. Antes de divulgar, confira nos termos das duas plataformas as regras de direitos e monetização, que o anúncio não detalha.",
-      "f": {
-        "n": "ElevenLabs (blog)",
-        "u": "https://elevenlabs.io/blog/soundcloud"
-      }
-    },
-    {
-      "d": "2026-11-05",
-      "n": "Build Live Apps",
-      "o": "Cursor",
-      "c": "agentes",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Recurso do Cursor para criar apps web e compartilhá-los por link: o Cursor cuida da construção, do banco de dados, da autenticação e da implantação, a partir de repositórios novos ou existentes no Cursor Origin e no GitHub. Ao publicar, roda verificações de segurança, e nada vai ao ar sem publicação explícita. Vale para planos pagos com cloud agents; o GitLab ainda não é suportado.",
-      "a": "Leva ferramentas internas do localhost para um link compartilhável. Administradores do time veem todos os apps e segredos, podem adicionar regras à revisão de segurança, aprovar publicações bloqueadas e despublicar qualquer app.",
-      "t": "Atualize o Cursor, abra um cloud agent em um repositório seu e peça um app pequeno, como um painel com tabela filtrável. Corrija o que as verificações de segurança apontarem e só então publique.",
-      "f": {
-        "n": "Cursor (changelog)",
-        "u": "https://cursor.com/changelog/build-live-apps"
-      }
-    },
-    {
-      "d": "2026-11-05",
-      "n": "Gemini Omni 1.2 Flash",
-      "o": "Google",
-      "c": "video",
-      "p": "criativo",
-      "l": "nao-informada",
-      "s": "Modelo de geração e edição de vídeo do Google, em disponibilidade geral na API Gemini e no Google Cloud. Gera clipes de 3 a 15 segundos (o Omni 1.1 chegava a 10) e aceita edição por conversa em várias etapas, como trocar produto, fundo, iluminação ou proporção de tela. Também está no Google Vids.",
-      "a": "Permite ajustar um clipe pronto sem gerar tudo de novo. O vídeo em 720p custa US$ 0,07 por segundo, 30% abaixo do Omni 1.1, segundo a cobertura do lançamento.",
-      "t": "Na API Gemini, gere um rascunho em 360p ou 720p com o Gemini Omni 1.2 Flash e, na mesma conversa, peça uma mudança pontual, como trocar o fundo ou a iluminação, para ver se o restante da cena se mantém. Só depois aumente a resolução.",
-      "f": {
-        "n": "Google (blog)",
-        "u": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
-      }
-    },
-    {
-      "d": "2026-11-04",
-      "n": "Ripple-65B Preview",
-      "o": "Ricursive Intelligence",
-      "c": "modelos",
-      "p": "dev",
-      "l": "aberto",
-      "s": "Modelo denso de 65 bilhões de parâmetros, em versão preview sob licença Apache 2.0, com contexto de até 1 milhão de tokens e chamada nativa de ferramentas. A Ricursive o descreve como voltado a tarefas agênticas. Os pesos estão no Hugging Face e há acesso por API no OpenRouter.",
-      "a": "Oferece um modelo aberto de porte médio, com pesos para baixar e acesso por API. No OpenRouter, custa US$ 0,20 por milhão de tokens de entrada e US$ 0,60 de saída. Os resultados em benchmarks são divulgados pela própria Ricursive.",
-      "t": "Chame ricursiveai/ripple-65b-preview pelo OpenRouter com uma tarefa real do seu repositório, como corrigir um teste que falha, e compare o resultado com o modelo que você usa hoje. Por ser preview, use o teste como avaliação, não como troca em produção.",
-      "f": {
-        "n": "Hugging Face (Ricursive)",
-        "u": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview"
-      }
-    },
-    {
-      "d": "2026-11-04",
-      "n": "Perplexity Teammates",
-      "o": "Perplexity",
-      "c": "agentes",
-      "p": "negocios",
-      "l": "nao-informada",
-      "s": "Agentes pessoais da Perplexity para trabalho de longa duração, construídos sobre o Perplexity Computer. Cada Teammate planeja e coordena projetos, monitora o andamento sem esperar nova pergunta e traz os resultados para revisão. Pode ser adicionado a um canal do Slack. Começa na web para assinantes do plano Max; o iOS vem em seguida.",
-      "a": "Permite delegar frentes recorrentes de marketing, vendas, suporte e operações. Cada agente roda em ambiente isolado, e a pessoa pode revisar o trabalho, assumir a área de trabalho ou redirecioná-lo.",
-      "t": "Com o plano Max, abra Teammates na web, dê uma função ao agente (por exemplo, acompanhar as métricas semanais de vendas), conecte só as ferramentas de que ele precisa, como o Slack, e descreva o que deve entregar e quando agir. Revise a primeira entrega antes de ampliar o escopo.",
-      "f": {
-        "n": "Perplexity",
-        "u": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work"
-      }
-    },
-    {
-      "d": "2026-11-04",
-      "n": "GPT-Image-2.6 Flare e Sunburst",
-      "o": "OpenAI",
-      "c": "video",
-      "p": "criativo",
-      "l": "nao-informada",
-      "s": "Nova geração de imagem da OpenAI, com dois modelos na API: Flare, voltado a velocidade (em qualidade baixa, pode gerar uma imagem em cerca de seis segundos), e Sunburst, voltado a detalhe e à consistência entre edições em qualidade média ou alta. A OpenAI informa geração 50% mais rápida que antes. No ChatGPT e no Codex, o Images 2.6 cria GIFs animados.",
-      "a": "Permite fazer o rascunho rápido com o Flare e o acabamento com o Sunburst. A API tem marcação de imagem para indicar as áreas a alterar, e há exportação de designs em SVG para sites, apps e impressão.",
-      "t": "No ChatGPT, peça um GIF animado a partir de um personagem ou da foto de um produto. Na API, gere um pôster com gpt-image-2.6-flare em qualidade baixa para fechar a composição e refaça a versão final com gpt-image-2.6-sunburst, pedindo mudanças pontuais para ver se o restante se mantém.",
-      "f": {
-        "n": "TestingCatalog",
-        "u": "https://testingcatalog.com/openai-launches-images-2-6-with-gifs-and-image-reference"
-      }
-    },
-    {
-      "d": "2026-11-04",
-      "n": "Hy4",
-      "o": "Tencent",
-      "c": "modelos",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Versão oficial do modelo de 770 bilhões de parâmetros da Tencent, agora com visão e uso de computador: interpreta gráficos e documentos, raciocina sobre várias imagens e opera ferramentas de linha de comando e interfaces gráficas. A Tencent diz que pretende liberar os pesos e um system card em breve.",
-      "a": "Entrega visão e controle de computador por API. O preço padrão é de US$ 0,834 por milhão de tokens de entrada e US$ 2,501 por milhão de saída; o OpenRouter lista os dois valores com 50% de desconto (US$ 0,417 e US$ 1,251).",
-      "t": "No OpenRouter, escolha o modelo tencent/hy4, envie a imagem de um gráfico ou de uma página de relatório que você já usa e peça os números principais em uma tabela. Compare custo e resultado com o modelo que você usa hoje. Como os pesos ainda não saíram, trate o teste como avaliação por API.",
-      "f": {
-        "n": "TechNode",
-        "u": "https://technode.com/2026/11/04/tencent-launches-hy4-with-vision-and-computer-use-capabilities/"
-      }
-    },
-    {
-      "d": "2026-11-03",
-      "n": "AI Kill Switch (Falcon Guardian)",
-      "o": "CrowdStrike",
-      "c": "agentes",
-      "p": "negocios",
-      "l": "nao-informada",
-      "s": "Recurso do Falcon Guardian que permite a um administrador autorizado encerrar um agente de IA fora de controle, impedir que ele rode de novo e cortar seu acesso à rede corporativa. Cada ação fica na trilha de auditoria. A CrowdStrike diz que já está disponível, começando pelo gateway de IA, com o encerramento no endpoint em seguida.",
-      "a": "Dá à área de segurança um controle de parada para agentes, acionado por uma pessoa autorizada e com registro de cada ação.",
-      "t": "Liste hoje os agentes de IA que rodam na sua empresa: quem os criou, a que sistemas têm acesso e quem pode desligá-los. Use a lista para checar com o time de segurança se um controle de parada como este cobriria os casos críticos.",
-      "f": {
-        "n": "CrowdStrike (comunicado)",
-        "u": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/"
       }
     }
   ],
