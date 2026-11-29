@@ -24,6 +24,7 @@
       <section id="metrics" class="metrics" aria-label="Resumo do laboratório"></section>
       <nav aria-label="Seções do laboratório">
         <a href="#triagem">Importação e triagem</a>
+        <a href="#analises-reais">Análises reais</a>
         <a href="#candidatos">Análises demonstrativas</a>
         <a href="#curadoria">Curadoria</a>
         <a href="#historico">Histórico</a>
@@ -39,6 +40,17 @@
           <div class="actions"><label for="triage-filter">Exibir</label><select id="triage-filter"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="selected">Selecionados</option><option value="discarded">Descartados</option></select><button id="triage-export" type="button">Exportar selecionados (JSON)</button><button id="triage-clear" type="button" class="secondary">Limpar triagem local</button></div>
         </div>
         <div id="triage-list"></div>
+      </section>
+      <section id="analises-reais" aria-labelledby="review-heading">
+        <h2 id="review-heading">Análises reais e decisão editorial</h2>
+        <p class="muted">Importe o JSON selecionado na triagem. Depois importe separadamente os arrays JSON de ChatGPT e Claude conforme <code>schemas/analysis.schema.json</code>. Nenhuma IA é chamada automaticamente.</p>
+        <div class="panel">
+          <div class="review-upload"><label for="review-batch">1. Candidatos selecionados</label><input id="review-batch" type="file" accept=".json,application/json"><button id="review-load-batch" type="button">Importar selecionados</button><button id="review-export-batch" type="button">Baixar lote para as IAs</button></div>
+          <div class="review-upload"><label for="review-chatgpt">2. Análises do ChatGPT (JSON)</label><input id="review-chatgpt" type="file" accept=".json,application/json"><button id="review-load-chatgpt" type="button">Importar ChatGPT</button></div>
+          <div class="review-upload"><label for="review-claude">3. Análises do Claude (JSON)</label><input id="review-claude" type="file" accept=".json,application/json"><button id="review-load-claude" type="button">Importar Claude</button></div>
+          <p id="review-status" role="status" class="meta"></p><p id="review-counts" class="score"></p>
+          <div class="actions"><button id="review-export" type="button">Exportar curadoria e evidências</button><button id="review-reset" type="button" class="secondary">Limpar esta etapa</button></div>
+        </div><div id="review-cards"></div>
       </section>
       <section id="candidatos" aria-labelledby="candidates-heading">
         <div class="section-heading">
