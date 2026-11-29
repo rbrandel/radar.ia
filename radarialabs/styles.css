@@ -65,3 +65,11 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 button.secondary { background: transparent; border-color: var(--line); }
 #triage-list a { display: inline-block; margin: .45rem 0; }
 #triagem code { overflow-wrap: anywhere; }
+
+.review-upload { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; margin:.6rem 0 1rem; padding-bottom:.8rem; border-bottom:1px solid var(--line); }
+.review-upload label { font-weight:650; width:100%; }
+.review-upload input { flex:1 1 230px; }
+#review-cards .models a { display:inline-block; font-size:.85rem; overflow-wrap:anywhere; }
+#review-cards form { display:grid; gap:.65rem; }
+#review-cards form select { max-width:250px; }
+#review-cards form button { justify-self:start; }
