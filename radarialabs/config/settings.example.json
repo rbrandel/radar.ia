@@ -1,0 +1,9 @@
+{
+  "project": "radarialabs",
+  "mode": "experimental",
+  "timezone": "America/Sao_Paulo",
+  "publication_enabled": false,
+  "human_approval_required": true,
+  "providers": ["chatgpt", "claude"],
+  "lookback_days": 7
+}

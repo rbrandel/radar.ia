@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radar IA Labs - Candidato",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "source_url", "source_type", "published_on", "status"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "format": "uri"},
+    "source_type": {"enum": ["primary", "secondary"]},
+    "published_on": {"type": "string", "format": "date"},
+    "category": {"type": "string"},
+    "summary": {"type": "string"},
+    "status": {"enum": ["collected", "under_review", "approved", "rejected"]},
+    "notes": {"type": "string"}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "sample_only": true,
+  "candidates": [
+    {
+      "id": "EXAMPLE-001",
+      "title": "Exemplo fictício: atualização de ferramenta de IA",
+      "source_url": "https://example.org/announcement",
+      "source_type": "secondary",
+      "published_on": "2026-11-28",
+      "category": "ferramentas",
+      "summary": "Item demonstrativo. Não corresponde a um anúncio real.",
+      "status": "collected",
+      "notes": "Substituir por fonte primária verificada antes de analisar."
+    }
+  ]
+}
