@@ -41,3 +41,9 @@ Depois de editar candidatos, análises ou critérios, execute `python3 radariala
 O histórico local serve para demonstração e pode ser editado ou apagado no navegador. Não há autenticação, sincronização entre dispositivos, verificação de links nem chamadas a modelos. A comparação verifica igualdade de campos estruturados. Os resumos ficam lado a lado para interpretação humana.
 
 Os contratos por ID permitem adicionar um coletor de fontes confiáveis e adaptadores de API que gravem análises independentes. Em uma etapa posterior, um serviço editorial autenticado pode persistir decisões e expor consolidações versionadas para a Rota.IA. Qualquer publicação no Radar depende de fluxo e autorização próprios. Veja [fluxo editorial](docs/workflow.md) e [segurança](docs/security.md).
+
+## Etapa 2.2 — Fechamento do ciclo editorial (manual)
+
+O painel contém uma seção separada de **Análises reais e decisão editorial**. Importe o lote de notícias selecionadas na triagem, importe os JSONs independentes do ChatGPT e Claude, veja notas, consensos e divergências e registre sua decisão com justificativa. A exportação da curadoria é um arquivo local, **não publica matérias** e não substitui o formato da produção.
+
+Leia [as instruções de análise e decisão](docs/etapa2-analise-real.md). Execute os testes com `node --test radarialabs/tests/review-workflow.test.mjs`. O painel demonstrativo e sua base fictícia permanecem separados.
