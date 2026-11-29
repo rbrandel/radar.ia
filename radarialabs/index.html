@@ -15,21 +15,34 @@
   </header>
   <main class="wrap">
     <section class="intro" aria-labelledby="page-title">
-      <span class="badge">Dados demonstrativos</span>
+      <span class="badge">Laboratório experimental · Sem publicação automática</span>
       <h1 id="page-title">Curadoria de notícias de IA</h1>
-      <p>Acompanhe os candidatos, compare as análises e registre decisões editoriais neste navegador.</p>
+      <p>Importe e selecione novidades coletadas antes de enviá-las à análise cruzada. A área de comparação permanece demonstrativa até uma integração explícita.</p>
     </section>
     <p id="notice" role="status"></p>
     <div id="dashboard" hidden>
       <section id="metrics" class="metrics" aria-label="Resumo do laboratório"></section>
       <nav aria-label="Seções do laboratório">
-        <a href="#candidatos">Candidatos</a>
+        <a href="#triagem">Importação e triagem</a>
+        <a href="#candidatos">Análises demonstrativas</a>
         <a href="#curadoria">Curadoria</a>
         <a href="#historico">Histórico</a>
       </nav>
+      <section id="triagem" aria-labelledby="triage-heading">
+        <h2 id="triage-heading">Importar coleta e triar candidatos</h2>
+        <p class="muted">Importe um JSON gerado por <code>collect_weekly.py</code>. O arquivo é lido somente neste navegador, sem chamadas externas. As escolhas não são enviadas automaticamente a modelos nem ao site.</p>
+        <div class="panel">
+          <label for="batch-file">Arquivo JSON de candidatos</label>
+          <div class="actions"><input type="file" id="batch-file" accept=".json,application/json"><button id="batch-import" type="button">Importar lote</button></div>
+          <p id="batch-feedback" role="status" class="meta"></p>
+          <p id="triage-counts" class="score"></p>
+          <div class="actions"><label for="triage-filter">Exibir</label><select id="triage-filter"><option value="all">Todos</option><option value="pending">Pendentes</option><option value="selected">Selecionados</option><option value="discarded">Descartados</option></select><button id="triage-export" type="button">Exportar selecionados (JSON)</button><button id="triage-clear" type="button" class="secondary">Limpar triagem local</button></div>
+        </div>
+        <div id="triage-list"></div>
+      </section>
       <section id="candidatos" aria-labelledby="candidates-heading">
         <div class="section-heading">
-          <h2 id="candidates-heading">Notícias candidatas</h2>
+          <h2 id="candidates-heading">Comparação ChatGPT × Claude (demonstração)</h2>
           <label for="filter">Análises
             <select id="filter">
               <option value="all">Todas</option>
