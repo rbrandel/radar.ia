@@ -1,3 +1,4 @@
+import { initTriage } from "./triage.js";
 const storageKey = "radarialabs.decisions.v1";
 const providers = { chatgpt: "ChatGPT", claude: "Claude" };
 const statuses = {
@@ -243,6 +244,7 @@ async function start() {
     }
   });
   render();
+  initTriage();
   byId("dashboard").hidden = false;
 }
 
