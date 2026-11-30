@@ -1,5 +1,6 @@
 import { initTriage } from "./triage.js";
 import { initRealWorkflow } from "./review-workflow.js";
+import { initWorkspace } from "./workspace-backup.mjs";
 const storageKey = "radarialabs.decisions.v1";
 const providers = { chatgpt: "ChatGPT", claude: "Claude" };
 const statuses = {
@@ -247,6 +248,7 @@ async function start() {
   render();
   initTriage();
   initRealWorkflow();
+  initWorkspace();
   byId("dashboard").hidden = false;
 }
 
