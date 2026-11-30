@@ -73,3 +73,15 @@ button.secondary { background: transparent; border-color: var(--line); }
 #review-cards form { display:grid; gap:.65rem; }
 #review-cards form select { max-width:250px; }
 #review-cards form button { justify-self:start; }
+
+/* Guia de navegação da área editorial */
+.quickstart { margin: 1.2rem 0 1.8rem; }
+.quicksteps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; margin: 1rem 0; }
+.quickstep { background: var(--bg); border: 1px solid var(--line); border-radius: .75rem; padding: .85rem; text-decoration: none; color: var(--text); }
+.quickstep:hover,.quickstep:focus-visible { border-color: var(--accent); }
+.quickstep strong,.quickstep span { display:block; }
+.quickstep strong { font-size: .93rem; margin-bottom: .45rem; }
+.quickstep span { color: var(--muted); font-size: .84rem; }
+.workspace-tools { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.workspace-tools h3 { margin-bottom: .5rem; }
+@media (max-width: 680px) { .quicksteps { grid-template-columns: 1fr; } }
