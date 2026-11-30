@@ -47,3 +47,7 @@ Os contratos por ID permitem adicionar um coletor de fontes confiáveis e adapta
 O painel contém uma seção separada de **Análises reais e decisão editorial**. Importe o lote de notícias selecionadas na triagem, importe os JSONs independentes do ChatGPT e Claude, veja notas, consensos e divergências e registre sua decisão com justificativa. A exportação da curadoria é um arquivo local, **não publica matérias** e não substitui o formato da produção.
 
 Leia [as instruções de análise e decisão](docs/etapa2-analise-real.md). Execute os testes com `node --test radarialabs/tests/review-workflow.test.mjs`. O painel demonstrativo e sua base fictícia permanecem separados.
+
+## Etapa 3 — Automação assistida
+
+Os scripts experimentais `scripts/assist_pipeline.py` preparam solicitações independentes para ChatGPT e Claude e validam/comparam os retornos sem APIs nem publicação. Consulte [o roteiro da Etapa 3](docs/etapa3-automacao-assistida.md). Os arquivos gerados devem ficar fora da pasta pública do painel e não devem ser enviados ao GitHub.
