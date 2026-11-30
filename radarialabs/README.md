@@ -51,3 +51,19 @@ Leia [as instruções de análise e decisão](docs/etapa2-analise-real.md). Exec
 ## Etapa 3 — Automação assistida
 
 Os scripts experimentais `scripts/assist_pipeline.py` preparam solicitações independentes para ChatGPT e Claude e validam/comparam os retornos sem APIs nem publicação. Consulte [o roteiro da Etapa 3](docs/etapa3-automacao-assistida.md). Os arquivos gerados devem ficar fora da pasta pública do painel e não devem ser enviados ao GitHub.
+
+## Etapa 4 — Área editorial guiada e preparação de homologação privada
+
+A página inicial oferece um guia de três passos, um resumo do trabalho salvo no navegador e **backup/restauração** de triagem, análises reais e decisões demonstrativas. Guarde o JSON em local privado. A restauração exige confirmação e substitui os registros locais.
+
+**Ainda não é um painel com autenticação nem banco compartilhado:** para acesso remoto protegido, consulte [arquitetura e checklist da Etapa 4](docs/etapa4-arquitetura-checklist.md). Nenhum site, domínio, provedor, API paga ou workflow foi ativado.
+
+### Testes pelo Codex
+
+```bash
+node --test radarialabs/tests/workspace-backup.test.mjs
+node --test radarialabs/tests/review-workflow.test.mjs
+python3 -m unittest discover -s radarialabs/tests -v
+```
+
+Para a interface, use HTTP Preview autenticado do Codex na porta 8766, quando disponível. `127.0.0.1` no dispositivo local não alcança diretamente o servidor em nuvem. Verifique o bloco **Seu espaço de trabalho**, baixe um backup fictício, restaure-o e confira as decisões. `robots=noindex` não substitui autenticação.
