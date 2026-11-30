@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#020617">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Radar IA Labs</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -17,12 +18,34 @@
     <section class="intro" aria-labelledby="page-title">
       <span class="badge">Laboratório experimental · Sem publicação automática</span>
       <h1 id="page-title">Curadoria de notícias de IA</h1>
-      <p>Importe e selecione novidades coletadas antes de enviá-las à análise cruzada. A área de comparação permanece demonstrativa até uma integração explícita.</p>
+      <p>Importe e selecione novidades coletadas antes de enviá-las à análise cruzada. As análises reais são importadas manualmente; a demonstração permanece em uma seção separada.</p>
     </section>
     <p id="notice" role="status"></p>
     <div id="dashboard" hidden>
+      <section id="inicio-labs" class="panel quickstart" aria-labelledby="start-title">
+        <div class="section-heading"><h2 id="start-title">Seu espaço de trabalho</h2><span class="badge">Etapa 4 · Preparação</span></div>
+        <p>Comece por aqui. As tarefas abaixo formam o ciclo editorial; o exemplo demonstrativo continua separado dos dados reais.</p>
+        <div class="quicksteps">
+          <a class="quickstep" href="#triagem"><strong>1. Coletar e selecionar</strong><span>Importe o lote JSON e escolha as notícias.</span></a>
+          <a class="quickstep" href="#analises-reais"><strong>2. Comparar duas IAs</strong><span>Importe os relatórios independentes do ChatGPT e Claude.</span></a>
+          <a class="quickstep" href="#analises-reais"><strong>3. Decidir e exportar</strong><span>Registre justificativas e baixe seu histórico.</span></a>
+        </div>
+        <div class="workspace-tools">
+          <h3>Backup da sua área de trabalho</h3>
+          <p id="workspace-backup-indicator" class="meta"></p>
+          <p class="muted">Os dados ainda ficam apenas neste navegador. Baixe um backup para continuar em outro dispositivo. Não é sincronização automática nem armazenamento seguro de múltiplos usuários.</p>
+          <div class="actions">
+            <button id="workspace-backup-save" type="button">Baixar backup completo</button>
+            <label for="workspace-backup-file">Arquivo de backup</label>
+            <input id="workspace-backup-file" type="file" accept=".json,application/json">
+            <button id="workspace-backup-restore" type="button" class="secondary">Restaurar backup</button>
+          </div>
+          <p id="workspace-backup-status" role="status" class="meta"></p>
+        </div>
+      </section>
       <section id="metrics" class="metrics" aria-label="Resumo do laboratório"></section>
       <nav aria-label="Seções do laboratório">
+        <a href="#inicio-labs">Início</a>
         <a href="#triagem">Importação e triagem</a>
         <a href="#analises-reais">Análises reais</a>
         <a href="#candidatos">Análises demonstrativas</a>
