@@ -8,7 +8,7 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | --- | --- | --- |
 | Branch `release/2026-12-06` isolada da `main` | Concluído | ChatGPT |
 | Pull Request #8 em rascunho | Concluído | ChatGPT |
-| Código do preparador e testes unitários | Correção aplicada; oito testes definidos, nova execução pendente | ChatGPT / Codex |
+| Código do preparador e testes unitários | APROVADO em 01/12: 8/8 testes, bloqueio da raiz e saída externa confirmados pelo Codex | ChatGPT / Codex |
 | Coleta e seleção de candidatos reais da semana | Pendente | Rodrigo, assistido por ChatGPT |
 | Análises independentes e verificação das fontes | Pendente | ChatGPT / Claude + Rodrigo |
 | Decisão editorial e exportação do JSON pelo Labs | Pendente | Rodrigo |
@@ -17,7 +17,7 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Autorização explícita de envio à produção | Pendente | Rodrigo |
 | Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
 
-## Correção de segurança registrada após teste reprovado\n\nO Codex identificou que o preparador usava `Path.cwd()` como referência: executar de `radarialabs/` permitia gravar na raiz do repositório. Corrigido em `prepare_release.py` para resolver o destino absoluto e impedir **qualquer gravação dentro da árvore do repositório**, independentemente do diretório corrente, de `..` e de caminhos via link simbólico. Acrescentados quatro testes de regressão. O teste original passou, mas o resultado da nova execução continua **pendente**.\n\n## Próximo teste, sem tocar em produção
+## Correção de segurança registrada após teste reprovado\n\nO Codex identificou que o preparador usava `Path.cwd()` como referência: executar de `radarialabs/` permitia gravar na raiz do repositório. Corrigido em `prepare_release.py` para resolver o destino absoluto e impedir **qualquer gravação dentro da árvore do repositório**, independentemente do diretório corrente, de `..` e de caminhos via link simbólico. Acrescentados quatro testes de regressão. Novo reteste informado pelo responsável em 01/12: **APROVADO**, 8/8 testes passando, saída na raiz bloqueada com código 2, saída temporária externa permitida com código 0, main intacta e sem merge/deploy/publicação.\n\n## Próximo teste, sem tocar em produção
 
 No Codex, selecionando a branch `release/2026-12-06`, executar:
 
