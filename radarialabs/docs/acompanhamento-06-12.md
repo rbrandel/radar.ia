@@ -1,0 +1,47 @@
+# Acompanhamento assistido — edição 06/12/2026
+
+Atualização: 01/12/2026. Este quadro distingue preparação de publicação efetiva.
+
+## Status do trabalho
+
+| Passo | Situação | Responsável |
+| --- | --- | --- |
+| Branch `release/2026-12-06` isolada da `main` | Concluído | ChatGPT |
+| Pull Request #8 em rascunho | Concluído | ChatGPT |
+| Código do preparador e testes unitários | Arquivos criados, testes não executados | ChatGPT / Codex |
+| Coleta e seleção de candidatos reais da semana | Pendente | Rodrigo, assistido por ChatGPT |
+| Análises independentes e verificação das fontes | Pendente | ChatGPT / Claude + Rodrigo |
+| Decisão editorial e exportação do JSON pelo Labs | Pendente | Rodrigo |
+| Rascunho revisado, contrato `novos-*.json` | Pendente | ChatGPT + Rodrigo |
+| Simulação `mesclar.py --simular --hoje 2026-12-06` | Pendente | Codex |
+| Autorização explícita de envio à produção | Pendente | Rodrigo |
+| Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
+
+## Próximo teste, sem tocar em produção
+
+No Codex, selecionando a branch `release/2026-12-06`, executar:
+
+```bash
+python3 -m unittest discover -s radarialabs/tests -p 'test_prepare_release.py' -v
+```
+
+Além disso, conferir que `git diff main...HEAD --name-only` mostra somente os arquivos da pasta `radarialabs`. **Não executar `prepare_release.py` com dados reais antes de haver exportação da curadoria, nem criar um arquivo `novos-2026-12-06.json` na raiz da `main`.**
+
+## Próxima contribuição humana (não exige programação)
+
+1. Escolher os candidatos relevantes da semana da edição, provenientes de fontes reais;
+2. Conferir data de lançamento, fonte primária e condições de disponibilidade;
+3. Avaliar os relatórios de ChatGPT e Claude; registrar quais entram na pauta;
+4. Disponibilizar a exportação editorial aprovada. Não incluir segredos ou dados sensíveis;
+5. Autorizar explicitamente a publicação **somente depois** da simulação.
+
+O objetivo de 06/12 é migrar o **processo editorial** ao Radar existente. A nova interface pública e o painel interno autenticado são entregas distintas e não dependem do domingo.
+
+## Regra de corte
+
+Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, decisão aprovada ou teste de simulação válido, **não publicar esse item**. Se o fluxo novo como um todo não estiver pronto, manter o rito dominical que já funciona, sem mudar o código da produção.
+
+## Links
+
+- Pull Request de preparação: https://github.com/rbrandel/radar.ia/pull/8
+- Plano técnico: `radarialabs/docs/plano-release-2026-12-06.md`
