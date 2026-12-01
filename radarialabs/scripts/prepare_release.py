@@ -6,6 +6,21 @@ import json
 from pathlib import Path
 
 FIELDS = ("d", "n", "o", "c", "p", "l", "s", "a", "t", "f")
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+
+
+def validate_output_path(destination, repository_root=REPOSITORY_ROOT):
+    """Nao gerar artefatos editoriais dentro do repositorio, independente do cwd.
+
+    resolve() cobre caminhos relativos, '..' e links simbolicos existentes.
+    O destino precisa ficar FORA de toda a arvore do repositorio.
+    """
+    repo = Path(repository_root).resolve()
+    target = Path(destination).resolve()
+    if target == repo or target.is_relative_to(repo):
+        raise ValueError("Destino dentro do repositorio proibido. Use uma pasta privada externa (ex.: /tmp/radar-rascunhos).")
+    return target
+
 RELEASE_DAY = "2026-12-06"
 SOURCE_DATE_NOTE = ("A data de registro do coletor nao e necessariamente a data "
                     "do anuncio: verificar a fonte oficial.")
@@ -81,22 +96,24 @@ def main():
     parser.add_argument("--export",required=True,type=Path,help="JSON de curadoria exportado no Labs")
     parser.add_argument("--out",required=True,type=Path,help="Destino do rascunho, fora da raiz de publicacao")
     args=parser.parse_args()
-    if args.out.exists():
+    try:
+        validated_out = validate_output_path(args.out)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if validated_out.exists():
         parser.error("Destino ja existe; nenhum arquivo sera sobrescrito.")
-    if args.out.parent.resolve() == Path.cwd().resolve():
-        parser.error("Nao grave o rascunho na raiz do repositorio.")
     try:
         src=json.loads(args.export.read_text(encoding="utf-8"))
         result=prepare(src)
-        args.out.parent.mkdir(parents=True,exist_ok=True)
-        with args.out.open("x",encoding="utf-8") as file:
+        validated_out.parent.mkdir(parents=True,exist_ok=True)
+        with validated_out.open("x",encoding="utf-8") as file:
             json.dump(result,file,ensure_ascii=False,indent=2)
             file.write("\n")
     except (OSError,ValueError,json.JSONDecodeError) as exc:
         parser.exit(1,"ERRO: "+str(exc)+"\n")
     print("Rascunhos aprovados:",len(result["approved_drafts"]))
     print("Nao aprovados:",len(result["not_approved"]))
-    print("Saida:",args.out)
+    print("Saida:",validated_out)
 
 if __name__=="__main__":
     main()
