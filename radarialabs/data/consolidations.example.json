@@ -1,0 +1,164 @@
+[
+  {
+    "candidate_id": "EXAMPLE-001",
+    "score": 73,
+    "consensus": [
+      {
+        "field": "novidade",
+        "chatgpt": 4,
+        "claude": 4
+      }
+    ],
+    "divergences": [
+      {
+        "field": "impacto",
+        "chatgpt": 5,
+        "claude": 4
+      },
+      {
+        "field": "aplicabilidade",
+        "chatgpt": 4,
+        "claude": 3
+      },
+      {
+        "field": "evidencia",
+        "chatgpt": 3,
+        "claude": 2
+      },
+      {
+        "field": "verification",
+        "chatgpt": "parcial",
+        "claude": "nao_verificado"
+      },
+      {
+        "field": "recommendation",
+        "chatgpt": "testar",
+        "claude": "verificar"
+      }
+    ]
+  },
+  {
+    "candidate_id": "EXAMPLE-002",
+    "score": 72,
+    "consensus": [
+      {
+        "field": "impacto",
+        "chatgpt": 4,
+        "claude": 4
+      },
+      {
+        "field": "aplicabilidade",
+        "chatgpt": 4,
+        "claude": 4
+      },
+      {
+        "field": "evidencia",
+        "chatgpt": 3,
+        "claude": 3
+      },
+      {
+        "field": "verification",
+        "chatgpt": "parcial",
+        "claude": "parcial"
+      },
+      {
+        "field": "recommendation",
+        "chatgpt": "testar",
+        "claude": "testar"
+      }
+    ],
+    "divergences": [
+      {
+        "field": "novidade",
+        "chatgpt": 3,
+        "claude": 2
+      }
+    ]
+  },
+  {
+    "candidate_id": "EXAMPLE-003",
+    "score": null,
+    "consensus": [],
+    "divergences": []
+  },
+  {
+    "candidate_id": "EXAMPLE-004",
+    "score": 24,
+    "consensus": [
+      {
+        "field": "impacto",
+        "chatgpt": 2,
+        "claude": 2
+      },
+      {
+        "field": "aplicabilidade",
+        "chatgpt": 1,
+        "claude": 1
+      },
+      {
+        "field": "evidencia",
+        "chatgpt": 0,
+        "claude": 0
+      },
+      {
+        "field": "novidade",
+        "chatgpt": 2,
+        "claude": 2
+      },
+      {
+        "field": "verification",
+        "chatgpt": "nao_verificado",
+        "claude": "nao_verificado"
+      },
+      {
+        "field": "recommendation",
+        "chatgpt": "descartar",
+        "claude": "descartar"
+      }
+    ],
+    "divergences": []
+  },
+  {
+    "candidate_id": "EXAMPLE-005",
+    "score": 84,
+    "consensus": [
+      {
+        "field": "impacto",
+        "chatgpt": 4,
+        "claude": 4
+      },
+      {
+        "field": "aplicabilidade",
+        "chatgpt": 5,
+        "claude": 5
+      },
+      {
+        "field": "evidencia",
+        "chatgpt": 4,
+        "claude": 4
+      },
+      {
+        "field": "novidade",
+        "chatgpt": 3,
+        "claude": 3
+      },
+      {
+        "field": "verification",
+        "chatgpt": "parcial",
+        "claude": "parcial"
+      },
+      {
+        "field": "recommendation",
+        "chatgpt": "testar",
+        "claude": "testar"
+      }
+    ],
+    "divergences": []
+  },
+  {
+    "candidate_id": "EXAMPLE-006",
+    "score": null,
+    "consensus": [],
+    "divergences": []
+  }
+]

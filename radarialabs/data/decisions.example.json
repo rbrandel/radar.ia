@@ -1,0 +1,14 @@
+[
+  {
+    "candidate_id": "EXAMPLE-004",
+    "decision": "rejected",
+    "note": "A metodologia do benchmark não estava disponível na simulação.",
+    "at": "2026-11-28T13:15:00Z"
+  },
+  {
+    "candidate_id": "EXAMPLE-005",
+    "decision": "approved",
+    "note": "Aprovado para a pauta simulada após revisão do material de teste.",
+    "at": "2026-11-28T15:30:00Z"
+  }
+]
