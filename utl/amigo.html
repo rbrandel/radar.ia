@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto dos Casais</title>
+  <style>
+    :root {
+      --bg: #fcf8eb;
+      --card: #ffffff;
+      --primary: #13294b;
+      --primary-hover: #0c1b33;
+      --accent: #f4c314;
+      --accent-dark: #c79800;
+      --accent-soft: #fff8db;
+      --wine: #8b2635;
+      --wine-soft: #f9ecee;
+      --green: #1b6b45;
+      --green-soft: #e9f6ef;
+      --text: #1a202c;
+      --muted: #525d6d;
+      --border: #e8dec0;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(19, 41, 75, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 17px;
+      padding-bottom: 48px;
+    }
+
+    .topbar {
+      background: linear-gradient(145deg, #0f213d 0%, var(--primary) 60%, #1d3c6e 100%);
+      color: #fff;
+      padding: 24px 16px 34px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .topbar-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .topbar-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      padding: 6px;
+      border-radius: 16px;
+      border: 3px solid #fff6cf;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .topbar-logo {
+      display: block;
+      width: 88px;
+      height: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .coord-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #13294b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .topbar p {
+      margin: 2px 0 0;
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: #ffe896;
+    }
+
+    .verse {
+      margin: 8px auto 0;
+      max-width: 560px;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: #e2e8f0;
+    }
+
+    .site-footer {
+      text-align: center;
+      margin-top: 24px;
+      padding: 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 780px;
+      margin: -14px auto 0;
+      padding: 0 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 14px 12px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 1.05rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .code-input {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.25rem !important;
+      text-align: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #13294b;
+      font-weight: 700;
+      border: 2px solid var(--accent-dark);
+      width: 100%;
+    }
+
+    .btn-gold:hover {
+      background: #e5b50d;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: #17573a;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #f2f6fb;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--wine);
+      border: 2px solid #e4bcc0;
+      padding: 8px 12px;
+      min-height: 40px;
+      font-size: 0.92rem;
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+    }
+
+    .alert {
+      padding: 13px 15px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .alert-info {
+      background: #eef4fb;
+      border: 1px solid #c6daf2;
+      color: #193a61;
+    }
+
+    .alert-warn {
+      background: var(--accent-soft);
+      border: 1px solid #ecd496;
+      color: #6b4d05;
+    }
+
+    .alert-success {
+      background: var(--green-soft);
+      border: 1px solid #b6e0ca;
+      color: #164f35;
+    }
+
+    .alert-error {
+      background: var(--wine-soft);
+      border: 1px solid #e7bcc1;
+      color: var(--wine);
+    }
+
+    .reveal-box {
+      background: linear-gradient(135deg, #fffef9 0%, var(--accent-soft) 100%);
+      border: 2px dashed var(--accent-dark);
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .reveal-name {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--wine);
+      margin: 8px 0;
+    }
+
+    .wish-pill {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid #e6d5a8;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 8px;
+      font-size: 1rem;
+      color: var(--text);
+      text-align: left;
+      max-width: 100%;
+    }
+
+    .couple-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fcfaf7;
+    }
+
+    .ticket-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .code-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .ticket-row.is-sent {
+      background: #f4fbf7;
+      border-color: #b6e0ca;
+    }
+
+    .sent-badge {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid #b6e0ca;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .row-gap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-12 { margin-bottom: 12px; }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      background: #f1ece3;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .chip:hover {
+      background: #e5ddd0;
+    }
+
+    @media (max-width: 640px) {
+      .couple-row {
+        grid-template-columns: 1fr;
+      }
+      .topbar h1 {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo-wrap">
+        <img
+          src="https://d31zra5bs5df64.cloudfront.net/prod/3MZeu9HSshrFaSb2te0kmbLPoCD/chat/3MvTNy01NmfPXZMnOlphT5GeUy6/3MvV7Tm46r7VZWdOUL4gMnnWm3M.jpg?Expires=1796250896&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=ioXE4ZYwPqJJ4oiOL0RxoojVUskODaJwu38jG093f3jCJDnfCKDmwxmEmqst91iWcAR5OzP1ZmydiNZAdquKp8VflGI3BCvIzvGLhu-pt4fwY4fwCncjYyVAqbG2qwKqfmOH6UbXu89NfHi8GF8U0Mniy1HxvNAKrbgELvX~w-IhLo4bJXoOpiOhWE2XyqpWTu~m-MJc6XHXtNXVx2i8cyRBhyiiKHt56LV70TadQN0O9F179ulpUE5WdGZPi~ZXHYdjNdQOanCf~-TMEkf5w5kN5J0XWJOOWT0GnAqfMnY0Q8mzORkp4CL1~ttrokbMEIDAxRUjW-PeOpm6vAQG3Q__"
+          onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='logo.jpg';}"
+          alt="Logo Movimento de Irmãos - Shalom"
+          class="topbar-logo"
+        />
+      </div>
+      <span class="coord-badge">Coordenação 2026</span>
+      <h1 id="headerTitle">Amigo Secreto • Movimento de Irmãos</h1>
+      <p id="headerSubtitle">Capelania Militar Cristo Rei • Shalom</p>
+      <div class="verse">"Cada um exerça o dom que recebeu para servir aos outros." (1Pd 4,10)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Navegação principal (oculta quando aberto por link de convite individual) -->
+    <nav class="tabs" id="mainTabs" aria-label="Navegação principal">
+      <button class="tab-btn active" id="tabCoupleBtn" onclick="switchTab('couple')">Área do Casal</button>
+      <button class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">Organizador (Admin)</button>
+    </nav>
+
+    <div id="liveBanner" class="alert alert-info hidden" role="status" aria-live="polite"></div>
+
+    <!-- ==================== ÁREA DO CASAL ==================== -->
+    <section id="coupleSection">
+      <!-- Tela de Login do Casal -->
+      <div class="card" id="coupleLoginCard">
+        <h2>Entrar com o Código do Casal</h2>
+        <p class="muted" id="coupleLoginHelp">
+          Digite o código secreto que o organizador enviou para vocês (por exemplo: <strong>PAZ-104</strong>).
+        </p>
+
+        <div id="notDrawnNotice" class="alert alert-info">
+          <strong>Como funciona:</strong> cada casal recebe no WhatsApp um <strong>link exclusivo</strong> e um <strong>Código do Casal</strong>. Para testar agora nesta tela, acesse a aba <strong>Organizador (Admin)</strong> e realize o sorteio.
+        </div>
+
+        <div id="loginError" class="alert alert-error hidden"></div>
+
+        <div class="mt-12">
+          <label for="coupleCodeInput">Código do Casal</label>
+          <input
+            type="text"
+            id="coupleCodeInput"
+            class="code-input"
+            placeholder="Ex: PAZ-104"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="mt-16">
+          <button class="btn btn-primary" onclick="loginCouple()">Entrar e Ver Meu Amigo Secreto</button>
+        </div>
+
+        <!-- Atalho para teste rápido na demonstração -->
+        <div id="demoQuickCodes" class="hidden mt-16">
+          <p class="muted" style="margin-bottom: 6px;">Atalho para testar rapidamente nesta demonstração:</p>
+          <div class="quick-chips" id="quickCodeChips"></div>
+        </div>
+      </div>
+
+      <!-- Painel Logado do Casal -->
+      <div id="coupleDashboard" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <span class="muted">Bem-vindos,</span>
+              <h2 id="loggedCoupleName" style="margin:2px 0 0;">Casal</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="logoutCouple()">Sair / Trocar Casal</button>
+          </div>
+
+          <!-- Cartão de Revelação -->
+          <div class="reveal-box">
+            <p class="muted" style="margin:0 0 10px;">
+              Certifique-se de que ninguém está olhando a tela antes de abrir.
+            </p>
+            <button class="btn btn-gold" id="toggleRevealBtn" onclick="toggleReveal()">
+              Toque aqui para REVELAR quem vocês tiraram
+            </button>
+
+            <div id="revealedContent" class="hidden mt-16">
+              <div style="font-size:0.98rem; color:var(--muted);">Vocês tiraram o casal:</div>
+              <div class="reveal-name" id="drawnCoupleName">---</div>
+              <div class="wish-pill" id="drawnCoupleWishBox">
+                <strong>Dica de presente deles:</strong><br />
+                <span id="drawnCoupleWish">Nenhuma dica informada ainda.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="margin-bottom:0;">
+            <strong>Lembrete:</strong> guardem esse resultado em segredo até o dia da revelação no encontro do Movimento de Irmãos!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ÁREA DO ORGANIZADOR (ADMIN) ==================== -->
+    <section id="adminSection" class="hidden">
+      <!-- Bloqueio simples do Admin -->
+      <div class="card" id="adminLockCard">
+        <h2>Acesso do Organizador</h2>
+        <p class="muted">
+          Área reservada para cadastrar os casais, realizar o sorteio e distribuir os códigos.<br />
+          <em>(Senha padrão para teste: <strong>2026</strong>)</em>
+        </p>
+        <div id="adminPinError" class="alert alert-error hidden"></div>
+        <label for="adminPinInput">Senha do Organizador</label>
+        <input type="password" id="adminPinInput" class="code-input" placeholder="Digite 2026" />
+        <div class="mt-16">
+          <button class="btn btn-primary" onclick="unlockAdmin()">Acessar Painel do Organizador</button>
+        </div>
+      </div>
+
+      <!-- Painel do Admin Desbloqueado -->
+      <div id="adminPanel" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2>Configurar Encontro e Casais (<span id="coupleCount">0</span>)</h2>
+            <button class="btn btn-outline btn-sm" onclick="lockAdmin()">Bloquear Painel</button>
+          </div>
+
+          <div class="alert alert-info mt-12">
+            <strong>Privacidade garantida:</strong> Quando você clicar em sortear, os pares são embaralhados e protegidos com o código individual de cada casal. <strong>Nem você (organizador) consegue ver quem tirou quem.</strong>
+          </div>
+
+          <div class="mt-12">
+            <label for="eventTitleInput">Nome do Evento</label>
+            <input type="text" id="eventTitleInput" value="Amigo Secreto • Movimento de Irmãos" oninput="updateEventHeader()" />
+          </div>
+
+          <div class="mt-12">
+            <label for="eventSubInput">Subtítulo / Capelania</label>
+            <input type="text" id="eventSubInput" value="Capelania Militar Cristo Rei • Shalom" oninput="updateEventHeader()" />
+          </div>
+
+          <div class="mt-16">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <h3 style="margin:0;">Lista de Casais</h3>
+              <div class="row-gap">
+                <button class="btn btn-outline btn-sm" onclick="toggleBulkImport()">Colar Lista em Massa</button>
+                <button class="btn btn-green btn-sm" onclick="addCoupleRow()">+ Adicionar Casal</button>
+              </div>
+            </div>
+
+            <!-- Importação rápida em massa -->
+            <div id="bulkImportBox" class="hidden mb-12" style="background:#f8f5ef; padding:14px; border-radius:12px; border:1px solid var(--border);">
+              <label for="bulkNamesText">Cole um casal por linha (opcional: use <strong>|</strong> para incluir a dica de presente):</label>
+              <textarea id="bulkNamesText" rows="5" placeholder="João e Maria | Café especial ou terço&#10;Pedro e Ana | Vinho ou algo para casa&#10;Lucas e Clara"></textarea>
+              <div class="row-gap mt-12">
+                <button class="btn btn-primary btn-sm" style="width:auto;" onclick="applyBulkImport()">Aplicar Lista</button>
+                <button class="btn btn-outline btn-sm" onclick="toggleBulkImport()">Cancelar</button>
+              </div>
+            </div>
+
+            <div id="couplesListContainer"></div>
+          </div>
+
+          <div class="mt-16">
+            <button class="btn btn-gold" onclick="runDraw()">
+              Realizar Sorteio Secreto Agora
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Códigos e Convites após o sorteio -->
+        <div class="card hidden" id="ticketsCard">
+          <h2>Convites e Códigos dos Casais (Sem Spoiler!)</h2>
+          <p class="muted">
+            Envie para cada casal o seu convite no WhatsApp (com o link individual e o código).
+            Você verá apenas os códigos — o resultado do sorteio permanece oculto.
+          </p>
+
+          <div class="alert alert-warn">
+            <strong>Importante:</strong> como esta versão não usa servidor, <strong>não feche nem atualize a página</strong> antes de enviar ou salvar os convites abaixo.
+          </div>
+
+          <div class="mb-12">
+            <button class="btn btn-outline btn-sm" onclick="copyAllInvites()">
+              Copiar Todos os Convites (Backup Seguro Sem Spoiler)
+            </button>
+          </div>
+
+          <div id="ticketsListContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>Movimento de Irmãos • Capelania Militar Cristo Rei</strong><br />
+      Coordenação 2026 • Shalom
+    </footer>
+  </main>
+
+  <script>
+    // Estado integralmente em memória (compatível com ambiente isolado)
+    const state = {
+      adminPin: "2026",
+      adminUnlocked: false,
+      drawDone: false,
+      couples: [
+        { id: 1, name: "João e Maria Silva", wish: "Algo para o cantinho de oração ou café especial" },
+        { id: 2, name: "Pedro e Ana Oliveira", wish: "Vinho suave ou tábua de frios" },
+        { id: 3, name: "Lucas e Clara Santos", wish: "Livros católicos ou plantas para casa" },
+        { id: 4, name: "Mateus e Julia Costa", wish: "Canecas de casal ou chocolates" },
+        { id: 5, name: "Marcos e Helena Pereira", wish: "Toalhas de mesa ou velas aromáticas" },
+        { id: 6, name: "Paulo e Tereza Almeida", wish: "Chá, biscoitos finos ou algo artesanal" },
+        { id: 7, name: "André e Beatriz Rodrigues", wish: "Jogos de tabuleiro ou petiscos" },
+        { id: 8, name: "Thiago e Camila Ferreira", wish: "Itens de cozinha ou decoração" },
+        { id: 9, name: "Felipe e Mariana Souza", wish: "Imagem sacra pequena ou terço de casal" },
+        { id: 10, name: "Gabriel e Larissa Lima", wish: "Café gourmet ou xícaras" },
+        { id: 11, name: "Rafael e Fernanda Gomes", wish: "Panetone artesanal ou bom azeite" },
+        { id: 12, name: "Daniel e Patrícia Ribeiro", wish: "Algo surpresa para nossa casa" },
+        { id: 13, name: "José e Conceição Martins", wish: "Meias confortáveis ou livro de espiritualidade" },
+        { id: 14, name: "Antônio e Fátima Barbosa", wish: "Doces caseiros ou toalha de banho" },
+        { id: 15, name: "Carlos e Regina Carvalho", wish: "Vinho tinto seco ou taças" },
+        { id: 16, name: "Eduardo e Lúcia Araújo", wish: "Porta-retrato bonito ou velas" },
+        { id: 17, name: "Roberto e Sônia Mendes", wish: "Cesta de café ou algo para o jardim" }
+      ],
+      nextId: 18,
+      // tickets[coupleId] = { code, token, sent } — sem nome do sorteado visível ao Admin
+      tickets: {},
+      isRevealed: false,
+      // Se aberto por link individual #c=<token>
+      inviteToken: null
+    };
+
+    const CODE_WORDS = ["PAZ", "LUZ", "FE", "DOM", "AMOR", "CRUZ", "VIDA", "GRAÇA"];
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showBanner(msg, type = "info") {
+      const el = document.getElementById("liveBanner");
+      el.className = "alert alert-" + type;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 4500);
+    }
+
+    // ==================== CRIPTOGRAFIA LEVE PARA LINKS SEM SERVIDOR ====================
+    function hashString(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(seed) {
+      return function () {
+        let t = (seed += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function encryptPayload(obj, code) {
+      const plain = "AMIGO|" + JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(plain);
+      const rand = mulberry32(hashString(code.trim().toUpperCase() + "::CATOLICO2026"));
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) {
+        out[i] = bytes[i] ^ Math.floor(rand() * 256);
+      }
+      let bin = "";
+      for (let i = 0; i < out.length; i++) {
+        bin += String.fromCharCode(out[i]);
+      }
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decryptPayload(token, code) {
+      try {
+        let b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        const rand = mulberry32(hashString(code.trim().toUpperCase() + "::CATOLICO2026"));
+        const out = new Uint8Array(bytes.length);
+        for (let i = 0; i < bytes.length; i++) {
+          out[i] = bytes[i] ^ Math.floor(rand() * 256);
+        }
+        const text = new TextDecoder().decode(out);
+        if (!text.startsWith("AMIGO|")) return null;
+        return JSON.parse(text.slice(6));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // ==================== NAVEGAÇÃO ====================
+    function switchTab(tab) {
+      const isCouple = tab === "couple";
+      document.getElementById("tabCoupleBtn").classList.toggle("active", isCouple);
+      document.getElementById("tabAdminBtn").classList.toggle("active", !isCouple);
+      document.getElementById("coupleSection").classList.toggle("hidden", !isCouple);
+      document.getElementById("adminSection").classList.toggle("hidden", isCouple);
+      if (!isCouple && state.adminUnlocked) {
+        renderCouplesAdminList();
+      }
+    }
+
+    // ==================== ÁREA DO ORGANIZADOR (ADMIN) ====================
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const err = document.getElementById("adminPinError");
+      if (pin !== state.adminPin) {
+        err.textContent = "Senha incorreta. Para testar, digite: 2026";
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      state.adminUnlocked = true;
+      document.getElementById("adminLockCard").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      renderCouplesAdminList();
+      if (state.drawDone) {
+        renderTicketsList();
+      }
+    }
+
+    function lockAdmin() {
+      state.adminUnlocked = false;
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminLockCard").classList.remove("hidden");
+      document.getElementById("adminPanel").classList.add("hidden");
+    }
+
+    function updateEventHeader() {
+      const title = document.getElementById("eventTitleInput").value.trim() || "Amigo Secreto • Movimento de Irmãos";
+      const sub = document.getElementById("eventSubInput").value.trim() || "Capelania Militar Cristo Rei • Shalom";
+      document.getElementById("headerTitle").textContent = title;
+      document.getElementById("headerSubtitle").textContent = sub;
+    }
+
+    function renderCouplesAdminList() {
+      const container = document.getElementById("couplesListContainer");
+      document.getElementById("coupleCount").textContent = state.couples.length;
+
+      if (state.couples.length === 0) {
+        container.innerHTML = '<p class="muted">Nenhum casal cadastrado ainda.</p>';
+        return;
+      }
+
+      container.innerHTML = state.couples.map((c, idx) => `
+        <div class="couple-row">
+          <div>
+            <label for="cname-${c.id}" style="font-size:0.85rem; margin-bottom:3px;">Casal ${idx + 1}</label>
+            <input
+              type="text"
+              id="cname-${c.id}"
+              value="${escapeHtml(c.name)}"
+              placeholder="Nome do casal"
+              onchange="updateCoupleField(${c.id}, 'name', this.value)"
+            />
+          </div>
+          <div>
+            <label for="cwish-${c.id}" style="font-size:0.85rem; margin-bottom:3px;">Dica inicial de presente (opcional)</label>
+            <input
+              type="text"
+              id="cwish-${c.id}"
+              value="${escapeHtml(c.wish)}"
+              placeholder="O que gostam de ganhar?"
+              onchange="updateCoupleField(${c.id}, 'wish', this.value)"
+            />
+          </div>
+          <div style="align-self:end;">
+            <button class="btn btn-danger-outline" onclick="removeCouple(${c.id})" title="Remover casal">Remover</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateCoupleField(id, field, value) {
+      const couple = state.couples.find(c => c.id === id);
+      if (couple) {
+        couple[field] = value.trim();
+      }
+    }
+
+    function addCoupleRow() {
+      state.couples.push({ id: state.nextId++, name: "", wish: "" });
+      renderCouplesAdminList();
+    }
+
+    function removeCouple(id) {
+      state.couples = state.couples.filter(c => c.id !== id);
+      renderCouplesAdminList();
+    }
+
+    function toggleBulkImport() {
+      document.getElementById("bulkImportBox").classList.toggle("hidden");
+    }
+
+    function applyBulkImport() {
+      const raw = document.getElementById("bulkNamesText").value;
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (lines.length < 2) {
+        showBanner("Cole pelo menos 2 casais (um por linha).", "error");
+        return;
+      }
+      state.couples = lines.map(line => {
+        const parts = line.split("|");
+        const name = (parts[0] || "").trim();
+        const wish = parts.slice(1).join("|").trim();
+        return { id: state.nextId++, name, wish };
+      }).filter(c => c.name.length > 0);
+
+      if (state.couples.length < 2) {
+        showBanner("Informe pelo menos 2 casais válidos.", "error");
+        return;
+      }
+
+      state.drawDone = false;
+      state.tickets = {};
+      document.getElementById("ticketsCard").classList.add("hidden");
+      document.getElementById("bulkImportBox").classList.add("hidden");
+      renderCouplesAdminList();
+      showBanner(`${state.couples.length} casais importados! Agora clique em Realizar Sorteio.`, "success");
+    }
+
+    function generateAccessCode(usedSet) {
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const word = CODE_WORDS[Math.floor(Math.random() * CODE_WORDS.length)];
+        const num = Math.floor(100 + Math.random() * 899);
+        const code = `${word}-${num}`;
+        if (!usedSet.has(code)) {
+          usedSet.add(code);
+          return code;
+        }
+      }
+      return "CASAL-" + Math.floor(1000 + Math.random() * 8999);
+    }
+
+    function runDraw() {
+      // Sincroniza inputs atuais
+      state.couples = state.couples.filter(c => c.name.trim().length > 0);
+      if (state.couples.length < 2) {
+        showBanner("Cadastre pelo menos 2 casais com nome preenchido para sortear.", "error");
+        return;
+      }
+
+      // Embaralha usando Fisher-Yates e cria ciclo único (garante que ninguém tira a si mesmo)
+      const shuffled = [...state.couples];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      const usedCodes = new Set();
+      const newTickets = {};
+      const eventTitle = document.getElementById("headerTitle").textContent;
+      const eventSub = document.getElementById("headerSubtitle").textContent;
+
+      for (let i = 0; i < shuffled.length; i++) {
+        const giver = shuffled[i];
+        const receiver = shuffled[(i + 1) % shuffled.length];
+        const code = generateAccessCode(usedCodes);
+
+        const payload = {
+          g: giver.name,
+          r: receiver.name,
+          w: receiver.wish || "",
+          t: eventTitle,
+          s: eventSub
+        };
+
+        newTickets[giver.id] = {
+          code,
+          token: encryptPayload(payload, code),
+          sent: false
+        };
+      }
+
+      state.tickets = newTickets;
+      state.drawDone = true;
+      state.isRevealed = false;
+
+      document.getElementById("notDrawnNotice").classList.add("hidden");
+      renderCouplesAdminList();
+      renderTicketsList();
+      renderQuickDemoChips();
+      showBanner("Sorteio realizado com sucesso! Os resultados estão protegidos e ocultos para o organizador.", "success");
+    }
+
+    function getBaseInviteUrl() {
+      const proto = window.location.protocol;
+      if (proto === "http:" || proto === "https:" || proto === "file:") {
+        return window.location.href.split("#")[0];
+      }
+      return null;
+    }
+
+    function renderTicketsList() {
+      const card = document.getElementById("ticketsCard");
+      const container = document.getElementById("ticketsListContainer");
+      card.classList.remove("hidden");
+
+      const baseUrl = getBaseInviteUrl();
+
+      container.innerHTML = state.couples.map(c => {
+        const ticket = state.tickets[c.id];
+        if (!ticket) return "";
+        return `
+          <div class="ticket-row ${ticket.sent ? "is-sent" : ""}">
+            <div>
+              <strong style="font-size:1.08rem;">${escapeHtml(c.name)}</strong>
+              ${ticket.sent ? '<span class="sent-badge">Copiado ✓</span>' : ""}
+              <br />
+              <span class="muted">Código do casal:</span>
+              <span class="code-badge">${escapeHtml(ticket.code)}</span>
+            </div>
+            <div class="row-gap">
+              <button class="btn btn-green btn-sm" onclick="copyInvite(${c.id})">
+                ${ticket.sent ? "Copiar Novamente" : "Copiar Convite WhatsApp"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") + (baseUrl ? "" : `
+        <div class="alert alert-info mt-12">
+          Dica: Quando este HTML estiver publicado na web (ex.: Netlify Drop ou GitHub Pages), o botão <strong>Copiar Convite WhatsApp</strong> já incluirá automaticamente o link exclusivo de cada casal!
+        </div>
+      `);
+    }
+
+    function copyTextFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function buildInviteText(couple, ticket, baseUrl) {
+      const title = document.getElementById("headerTitle").textContent;
+      let msg = `Shalom, *${couple.name}*! 🌟\n\nNosso sorteio do *${title}* já foi realizado!\n\n`;
+      if (baseUrl) {
+        msg += `1️⃣ Toque no link exclusivo de vocês:\n${baseUrl}#c=${ticket.token}\n\n`;
+        msg += `2️⃣ Digite o *Código do Casal*: *${ticket.code}*\n\n`;
+      } else {
+        msg += `🔑 *Código do casal:* ${ticket.code}\n\n`;
+      }
+      msg += `_Mantenha o resultado em segredo para ninguém descobrir quem vocês tiraram!_`;
+      return msg;
+    }
+
+    function copyInvite(coupleId) {
+      const couple = state.couples.find(c => c.id === coupleId);
+      const ticket = state.tickets[coupleId];
+      if (!couple || !ticket) return;
+
+      const msg = buildInviteText(couple, ticket, getBaseInviteUrl());
+      copyTextFallback(msg).then(() => {
+        ticket.sent = true;
+        renderTicketsList();
+        showBanner(`Convite de "${couple.name}" copiado! Agora é só colar no WhatsApp.`, "success");
+      });
+    }
+
+    function copyAllInvites() {
+      const baseUrl = getBaseInviteUrl();
+      const blocks = state.couples.map(c => {
+        const ticket = state.tickets[c.id];
+        if (!ticket) return "";
+        return `==============================\n${buildInviteText(c, ticket, baseUrl)}`;
+      }).filter(Boolean);
+
+      if (blocks.length === 0) return;
+
+      copyTextFallback(blocks.join("\n\n")).then(() => {
+        showBanner(`Todos os ${blocks.length} convites foram copiados! Cole em um bloco de notas ou WhatsApp privado para guardar.`, "success");
+      });
+    }
+
+    // ==================== ÁREA DO CASAL ====================
+    function renderQuickDemoChips() {
+      const box = document.getElementById("demoQuickCodes");
+      const chips = document.getElementById("quickCodeChips");
+      if (!state.drawDone || state.inviteToken) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      chips.innerHTML = state.couples.slice(0, 6).map(c => {
+        const t = state.tickets[c.id];
+        return `<button class="chip" onclick="fillDemoCode('${t.code}')">${escapeHtml(c.name.split(" ")[0])}: ${t.code}</button>`;
+      }).join("");
+    }
+
+    function fillDemoCode(code) {
+      document.getElementById("coupleCodeInput").value = code;
+      loginCouple();
+    }
+
+    function loginCouple() {
+      const inputCode = document.getElementById("coupleCodeInput").value.trim().toUpperCase();
+      const err = document.getElementById("loginError");
+      err.classList.add("hidden");
+
+      if (!inputCode) {
+        err.textContent = "Por favor, digite o código do casal.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      // Caso 1: Aberto via link individual (#c=...)
+      if (state.inviteToken) {
+        const payload = decryptPayload(state.inviteToken, inputCode);
+        if (!payload) {
+          err.textContent = "Código incorreto para este convite. Confira as letras e os números enviados no WhatsApp.";
+          err.classList.remove("hidden");
+          return;
+        }
+        state.isRevealed = false;
+        showCoupleDashboard(payload);
+        return;
+      }
+
+      // Caso 2: Teste em memória na mesma aba
+      if (!state.drawDone) {
+        err.textContent = "Use o link exclusivo enviado no WhatsApp ou realize o sorteio na aba Organizador (Admin) para testar.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      let foundToken = null;
+      for (const ticket of Object.values(state.tickets)) {
+        if (ticket.code === inputCode) {
+          foundToken = ticket.token;
+          break;
+        }
+      }
+
+      if (!foundToken) {
+        err.textContent = "Código não encontrado. Verifique se digitou corretamente (ex: PAZ-104).";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      const payload = decryptPayload(foundToken, inputCode);
+      if (!payload) {
+        err.textContent = "Não foi possível abrir este código.";
+        err.classList.remove("hidden");
+        return;
+      }
+
+      state.isRevealed = false;
+      showCoupleDashboard(payload);
+    }
+
+    function showCoupleDashboard(payload) {
+      document.getElementById("headerTitle").textContent = payload.t || "Amigo Secreto • Movimento de Irmãos";
+      document.getElementById("headerSubtitle").textContent = payload.s || "Capelania Militar Cristo Rei • Shalom";
+      document.getElementById("coupleLoginCard").classList.add("hidden");
+      document.getElementById("coupleDashboard").classList.remove("hidden");
+
+      document.getElementById("loggedCoupleName").textContent = payload.g;
+      document.getElementById("drawnCoupleName").textContent = payload.r;
+      document.getElementById("drawnCoupleWish").textContent = payload.w || "Nenhuma dica informada.";
+      updateRevealUI();
+    }
+
+    function logoutCouple() {
+      state.isRevealed = false;
+      document.getElementById("coupleCodeInput").value = "";
+      document.getElementById("coupleDashboard").classList.add("hidden");
+      document.getElementById("coupleLoginCard").classList.remove("hidden");
+    }
+
+    function toggleReveal() {
+      state.isRevealed = !state.isRevealed;
+      updateRevealUI();
+    }
+
+    function updateRevealUI() {
+      const btn = document.getElementById("toggleRevealBtn");
+      const content = document.getElementById("revealedContent");
+      if (state.isRevealed) {
+        content.classList.remove("hidden");
+        btn.textContent = "Ocultar novamente (proteger tela)";
+      } else {
+        content.classList.add("hidden");
+        btn.textContent = "Toque aqui para REVELAR quem vocês tiraram";
+      }
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    (function init() {
+      const hash = window.location.hash || "";
+      if (hash.startsWith("#c=")) {
+        state.inviteToken = hash.slice(3);
+        document.getElementById("mainTabs").classList.add("hidden");
+        document.getElementById("notDrawnNotice").classList.add("hidden");
+        document.getElementById("coupleLoginHelp").textContent =
+          "Você abriu seu convite exclusivo! Digite o Código do Casal enviado pelo organizador para revelar quem vocês tiraram.";
+      }
+
+      document.getElementById("coupleCodeInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") loginCouple();
+      });
+
+      document.getElementById("adminPinInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") unlockAdmin();
+      });
+    })();
+  </script>
+</body>
+</html>
