@@ -33,3 +33,29 @@
 ## Próxima ação
 
 Converter os selecionados em lote para análise, respeitando `schemas/analysis.schema.json`, somente depois da triagem. A aprovação humana final e o teste `mesclar.py --simular --hoje 2026-12-06` são obrigatórios.
+
+## Candidato 3 — ChatGPT Dots, expansão de acesso em 02/12
+- **Evento desta semana:** ampliação de acesso aos Dots, anunciada pela OpenAI em **02/12/2026**.
+- Fonte primária: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/
+- Lançamento inicial de Dots: **29/09/2026**, não confundir com o anúncio de expansão.
+- Aplicabilidade: agente pessoal proativo, monitoramento de tarefas e integração com serviços autorizados pelo usuário. Considerar monitoramento de compromissos, organização de projetos e apoio operacional.
+- Proposta editorial: comparar agentes pessoais com supervisão humana; revisão das permissões, transparência das ações e riscos de delegar tarefas.
+- **Pendências:** confirmar disponibilidade por plano e região com base na documentação em 05/12; não prometer funcionalidades indisponíveis no Brasil.
+
+## Candidato 4 — Meta Muse, disponibilização no Brasil em 03/12
+- **Evento desta semana:** imprensa brasileira noticia disponibilização progressiva no Brasil a partir de **03/12/2026**.
+- Fonte primária de apresentação do produto (evento original em **08/09/2026**): https://about.fb.com/br/news/2026/09/conheca-o-muse-o-primeiro-agente-de-ia-pessoal-do-mundo-feito-para-todos/
+- Fonte secundária para a novidade brasileira de 03/12: https://www.uol.com.br/tilt/noticias/redacao/2026/12/03/meta-muse-brasil.ghtm
+- Aplicabilidade: execução de tarefas digitais autorizadas, calendário, comunicação, pesquisas e comparações.
+- **Pendências:** localizar anúncio primário específico para a chegada ao Brasil ou obter confirmação oficial do rollout, testar disponibilidade e evitar generalizar a todos os usuários.
+- Proposta editorial: contraste fundamentado com Dots sobre controles de aprovação, integrações, acessibilidade e experiência para empresas pequenas.
+- Experiência do projeto: os nomes criados pelo autor (RoDot e MetIDO) são exemplos pessoais, não nomes oficiais dos produtos.
+
+## Comparação sugerida — para teste prático controlado
+1. Mesma tarefa inofensiva nos dois agentes: preparar um resumo com fontes sobre um tema público e sugerir três ações, sem executar envios externos.
+2. Registrar clareza do planejamento, fontes, tempo, necessidade de intervenção, transparência e controles de aprovação.
+3. Não conceder acesso a e-mails, calendário privado, pagamentos ou repositório de produção no primeiro teste.
+4. Diferenciar recurso documentado, recurso disponível na conta do avaliador e resultado observado.
+5. Sem teste comparável ou evidência documentada, **não declarar vencedor**.
+
+**Status dos candidatos 3 e 4:** em pesquisa e triagem, não aprovados para publicação. Necessitam análise independente ChatGPT + Claude, verificação de fontes e decisão final do editor.
