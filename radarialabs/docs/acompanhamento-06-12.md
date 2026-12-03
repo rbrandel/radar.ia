@@ -45,3 +45,11 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 
 - Pull Request de preparação: https://github.com/rbrandel/radar.ia/pull/8
 - Plano técnico: `radarialabs/docs/plano-release-2026-12-06.md`
+
+
+## Atualização em 03/12/2026 — notícias e branch
+
+- Nova pré-curadoria inclui Dots (expansão em 02/12) e Muse (notícia da disponibilização no Brasil em 03/12), ao lado de candidatos anteriores.
+- **Nenhum desses itens foi aprovado ou enviado à publicação.**
+- A branch `main` avançou três commits após a criação da release. Antes de qualquer simulação e publicação, reconciliar a cópia de trabalho com a `main` atual **preservando alterações locais** e confirmar ausência de conflitos.
+- Próximo marco: coleta complementar até 05/12, duas análises independentes, conferência factual e decisão humana. Não há autorização para tocar na `main`.
