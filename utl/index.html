@@ -1484,6 +1484,7 @@ Fernanda Costa</textarea>
   <!-- =====================================================================
        JAVASCRIPT UNIFICADO E BLINDADO (14 FERRAMENTAS + NAVEGAÇÃO)
        ===================================================================== -->
+  <script src="./encurtador-url.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1943,62 +1944,6 @@ Fernanda Costa</textarea>
           return clean;
         }
 
-        function requestJsonp(baseUrl, params) {
-          return new Promise((resolve, reject) => {
-            const cbName = '__rb_short_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
-            const script = document.createElement('script');
-            let settled = false;
-
-            const cleanup = () => {
-              try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-              if (script.parentNode) script.parentNode.removeChild(script);
-            };
-
-            const timer = setTimeout(() => {
-              if (!settled) {
-                settled = true;
-                cleanup();
-                reject(new Error('Tempo limite esgotado ao conectar com o encurtador.'));
-              }
-            }, 10000);
-
-            window[cbName] = (data) => {
-              if (!settled) {
-                settled = true;
-                clearTimeout(timer);
-                cleanup();
-                resolve(data);
-              }
-            };
-
-            script.onerror = () => {
-              if (!settled) {
-                settled = true;
-                clearTimeout(timer);
-                cleanup();
-                reject(new Error('Falha de rede ao comunicar com o serviço.'));
-              }
-            };
-
-            const query = new URLSearchParams({ ...params, format: 'json', callback: cbName });
-            script.src = `${baseUrl}?${query.toString()}`;
-            document.body.appendChild(script);
-          });
-        }
-
-        async function shortenWithIsGdFamily(domain, longUrl, customAlias) {
-          const params = { url: longUrl };
-          if (customAlias) params.shorturl = customAlias;
-          const data = await requestJsonp(`https://${domain}/create.php`, params);
-          if (data && data.shorturl) return data.shorturl;
-          if (data && data.errormessage) {
-            if (data.errorcode === 2) throw new Error(`O apelido "${customAlias}" já está em uso. Tente outro.`);
-            if (data.errorcode === 3) throw new Error('Limite temporário atingido. Aguarde alguns segundos.');
-            throw new Error(data.errormessage);
-          }
-          throw new Error('Resposta inesperada do servidor.');
-        }
-
         async function shortenWithSpooMe(longUrl, customAlias) {
           const body = new URLSearchParams();
           body.append('url', longUrl);
@@ -2017,13 +1962,7 @@ Fernanda Costa</textarea>
 
         async function shortenUrlOrchestrator(longUrl, provider, customAlias) {
           if (provider === 'spoome') return shortenWithSpooMe(longUrl, customAlias);
-          if (provider === 'vgd') return shortenWithIsGdFamily('v.gd', longUrl, customAlias);
-          try {
-            return await shortenWithIsGdFamily('is.gd', longUrl, customAlias);
-          } catch (err) {
-            if (!customAlias) return shortenWithIsGdFamily('v.gd', longUrl, '');
-            throw err;
-          }
+          return window.encurtadorRadar(longUrl, provider, customAlias);
         }
 
         function loadHistory() {
