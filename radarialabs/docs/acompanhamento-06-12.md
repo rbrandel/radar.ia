@@ -10,8 +10,8 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Pull Request #8 em rascunho | Concluído | ChatGPT |
 | Código do preparador e testes unitários | APROVADO em 01/12: 8/8 testes, bloqueio da raiz e saída externa confirmados pelo Codex | ChatGPT / Codex |
 | Coleta e seleção de candidatos reais da semana | Pré-seleção humana de 4 itens recebida em 04/12; lote JSON estruturado, revisão editorial final pendente | Rodrigo, assistido por ChatGPT |
-| Análises independentes e verificação das fontes | Análise ChatGPT e fontes primárias verificadas em 04/12; análise Claude ainda não recebida | ChatGPT / Claude + Rodrigo |
-| Decisão editorial e exportação do JSON pelo Labs | Pendente | Rodrigo |
+| Análises independentes e verificação das fontes | Análises ChatGPT e Claude recebidas; comparações por ID e fontes rechecadas em 04/12; aprovação humana pendente | ChatGPT / Claude + Rodrigo |
+| Decisão editorial e exportação do JSON pelo Labs | Relatório cruzado pronto; decisão de Rodrigo pendente | Rodrigo |
 | Rascunho revisado, contrato `novos-*.json` | Pendente | ChatGPT + Rodrigo |
 | Simulação `mesclar.py --simular --hoje 2026-12-06` | Pendente | Codex |
 | Autorização explícita de envio à produção | Pendente | Rodrigo |
@@ -66,3 +66,16 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - A análise do Claude não foi gerada nem simulada. O usuário deve obter relatório genuíno e independente conforme o prompt; sem isso não há divergências entre modelos comprovadas.
 - Nenhuma decisão final, fusão de branches ou publicação foi efetuada. Não criar `novos-2026-12-06.json` antes de duas análises e aprovação humana.
 - A branch de release está quatro commits atrás da `main`: rebase/sincronização cuidadosa necessária antes de teste de publicação, sem descartar alterações locais.
+
+## Atualização em 04/12 — análise cruzada recebida e consolidada
+
+- Claude forneceu quatro análises independentes para os mesmos IDs em resposta enviada por Rodrigo.
+- Arquivos adicionados exclusivamente à branch de release:
+  - `radarialabs/data/edicao-2026-12-06/analise-claude.json`
+  - `radarialabs/data/edicao-2026-12-06/comparacao-chatgpt-claude.json`
+  - `radarialabs/data/edicao-2026-12-06/parecer-cruzado.md`
+- Pontuações combinadas: Dots 85, Muse 84, Clipstral 77, Aure v2 41.
+- Fonte oficial Muse Brasil 03/12 confirmada diretamente; Claude relatou que não pôde acessá-la.
+- Fonte oficial DeepL Aure v2 26/11 confirmada diretamente; Claude relatou que não a encontrou. O item continua fora da janela semanal.
+- Recomendação: pauta principal conjunta Dots+Muse, destaque técnico Clipstral, acompanhar Aure v2 em futura edição.
+- **Ainda não há aprovação humana final, arquivo de publicação, simulação, merge ou deploy.**
