@@ -9,8 +9,8 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Branch `release/2026-12-06` isolada da `main` | Concluído | ChatGPT |
 | Pull Request #8 em rascunho | Concluído | ChatGPT |
 | Código do preparador e testes unitários | APROVADO em 01/12: 8/8 testes, bloqueio da raiz e saída externa confirmados pelo Codex | ChatGPT / Codex |
-| Coleta e seleção de candidatos reais da semana | Pendente | Rodrigo, assistido por ChatGPT |
-| Análises independentes e verificação das fontes | Pendente | ChatGPT / Claude + Rodrigo |
+| Coleta e seleção de candidatos reais da semana | Pré-seleção humana de 4 itens recebida em 04/12; lote JSON estruturado, revisão editorial final pendente | Rodrigo, assistido por ChatGPT |
+| Análises independentes e verificação das fontes | Análise ChatGPT e fontes primárias verificadas em 04/12; análise Claude ainda não recebida | ChatGPT / Claude + Rodrigo |
 | Decisão editorial e exportação do JSON pelo Labs | Pendente | Rodrigo |
 | Rascunho revisado, contrato `novos-*.json` | Pendente | ChatGPT + Rodrigo |
 | Simulação `mesclar.py --simular --hoje 2026-12-06` | Pendente | Codex |
@@ -53,3 +53,16 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - **Nenhum desses itens foi aprovado ou enviado à publicação.**
 - A branch `main` avançou três commits após a criação da release. Antes de qualquer simulação e publicação, reconciliar a cópia de trabalho com a `main` atual **preservando alterações locais** e confirmar ausência de conflitos.
 - Próximo marco: coleta complementar até 05/12, duas análises independentes, conferência factual e decisão humana. Não há autorização para tocar na `main`.
+
+## Atualização em 04/12/2026 — pacote de pré-curadoria criado
+
+- Rodrigo selecionou quatro candidatos: Dots, Muse, Clipstral e Aure v2.
+- Fonte primária oficial de chegada do Muse ao Brasil localizada, datada de 03/12.
+- Dots: expansão em 02/12, não lançamento original em setembro.
+- Clipstral: anúncio em 30/11, pesos e licença Apache 2.0 identificados em Hugging Face; benchmarks não reproduzidos.
+- Aure v2: anúncio em 26/11, fora da janela de 30/11 a 05/12; português não está na lista inicial dos seis idiomas.
+- Arquivos de trabalho na branch de lançamento, em `radarialabs/data/edicao-2026-12-06/`: `lote-selecionados.json`, `analise-chatgpt.json`, `pedido-claude.md`, `parecer-editorial.md`.
+- Estrutura JSON do ChatGPT validada em 04/12: quatro IDs consistentes, provedor correto, notas 0–5, URLs HTTPS. **Não é execução dos testes do Codex**.
+- A análise do Claude não foi gerada nem simulada. O usuário deve obter relatório genuíno e independente conforme o prompt; sem isso não há divergências entre modelos comprovadas.
+- Nenhuma decisão final, fusão de branches ou publicação foi efetuada. Não criar `novos-2026-12-06.json` antes de duas análises e aprovação humana.
+- A branch de release está quatro commits atrás da `main`: rebase/sincronização cuidadosa necessária antes de teste de publicação, sem descartar alterações locais.
