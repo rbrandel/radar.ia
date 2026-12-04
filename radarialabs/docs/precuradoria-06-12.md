@@ -17,7 +17,7 @@
 - Data informada pelo fornecedor: **26/11/2026**
 - Categoria preliminar: voz/áudio (categoria pública `voz`).
 - DeepL anunciou a atualização do modelo de tradução de voz Aure, com alegação de redução de **50% na latência mediana** em comparação com o modelo anterior; comparação oriunda de testes internos do fornecedor.
-- A empresa indica disponibilidade para clientes DeepL Voice nos idiomas inglês, alemão, francês, espanhol, japonês e coreano na estreia; **português não integra a lista inicial**.
+- A empresa indica disponibilidade para clientes DeepL Voice nos idiomas inglês, alemão, francês, espanhol, japonês e coreano na estreia; **português não integra a lista inicial**. O anúncio em **26/11** fica fora da janela da edição de 30/11 a 05/12.
 - Relevância possível: reuniões multinacionais e suporte de atendimento em línguas suportadas.
 - **Pendências:** confirmar integração, preços, termos, resultados independentes e restrições para usuários do Brasil. Não apresentar como tradução simultânea em português.
 
@@ -43,11 +43,13 @@ Converter os selecionados em lote para análise, respeitando `schemas/analysis.s
 - **Pendências:** confirmar disponibilidade por plano e região com base na documentação em 05/12; não prometer funcionalidades indisponíveis no Brasil.
 
 ## Candidato 4 — Meta Muse, disponibilização no Brasil em 03/12
-- **Evento desta semana:** imprensa brasileira noticia disponibilização progressiva no Brasil a partir de **03/12/2026**.
-- Fonte primária de apresentação do produto (evento original em **08/09/2026**): https://about.fb.com/br/news/2026/09/conheca-o-muse-o-primeiro-agente-de-ia-pessoal-do-mundo-feito-para-todos/
+- **Evento desta semana (confirmado em fonte primária em 04/12):** a Meta anunciou oficialmente a chegada do Muse ao Brasil em **03/12/2026**, em português, para maiores de 18 anos, via web, Android, iOS e WhatsApp; conectores são liberados gradualmente.
+- Fonte primária do evento brasileiro em **03/12**: https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/
+- Fonte primária dos parceiros brasileiros: https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/
+- A apresentação original do produto ocorreu em **08/09/2026**, evento distinto do lançamento brasileiro.
 - Fonte secundária para a novidade brasileira de 03/12: https://www.uol.com.br/tilt/noticias/redacao/2026/12/03/meta-muse-brasil.ghtm
 - Aplicabilidade: execução de tarefas digitais autorizadas, calendário, comunicação, pesquisas e comparações.
-- **Pendências:** localizar anúncio primário específico para a chegada ao Brasil ou obter confirmação oficial do rollout, testar disponibilidade e evitar generalizar a todos os usuários.
+- **Pendências:** teste de disponibilidade das integrações na conta do usuário; fontes oficiais confirmam o anúncio, mas não comprovam disponibilidade simultânea de cada conector.
 - Proposta editorial: contraste fundamentado com Dots sobre controles de aprovação, integrações, acessibilidade e experiência para empresas pequenas.
 - Experiência do projeto: os nomes criados pelo autor (RoDot e MetIDO) são exemplos pessoais, não nomes oficiais dos produtos.
 
@@ -58,4 +60,4 @@ Converter os selecionados em lote para análise, respeitando `schemas/analysis.s
 4. Diferenciar recurso documentado, recurso disponível na conta do avaliador e resultado observado.
 5. Sem teste comparável ou evidência documentada, **não declarar vencedor**.
 
-**Status dos candidatos 3 e 4:** em pesquisa e triagem, não aprovados para publicação. Necessitam análise independente ChatGPT + Claude, verificação de fontes e decisão final do editor.
+**Status dos candidatos 3 e 4 em 04/12:** fontes primárias do evento brasileiro do Muse confirmadas. Ambos continuam sem aprovação final, precisam da análise independente de Claude e da decisão humana. Os arquivos estruturados estão em `radarialabs/data/edicao-2026-12-06/` na branch de release.
