@@ -24,7 +24,7 @@ EXPECTED = {"ChatGPT Dots: acesso ampliado ao Plus","Meta Muse chega ao Brasil e
 
 def validate_draft(envelope):
     if not isinstance(envelope,dict) or envelope.get("edition") != DAY.isoformat() or \
-       envelope.get("draft_only") is not True or envelope.get("publication_enabled") is not False or \
+       envelope.get("draft_only") is not True or envelope.get("editorial_texts_approved_for_simulation") is not True or envelope.get("publication_enabled") is not False or \
        envelope.get("publication_authorized") is not False:
         raise ValueError("Arquivo precisa ser rascunho sem qualquer autorização de publicação.")
     items=envelope.get("items_for_review")
