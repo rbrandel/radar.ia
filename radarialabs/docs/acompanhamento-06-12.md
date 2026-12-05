@@ -12,8 +12,8 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Coleta e seleção de candidatos reais da semana | Pré-seleção humana de 4 itens recebida em 04/12; lote JSON estruturado, revisão editorial final pendente | Rodrigo, assistido por ChatGPT |
 | Análises independentes e verificação das fontes | Análises ChatGPT e Claude recebidas; comparações por ID e fontes rechecadas em 04/12; aprovação humana pendente | ChatGPT / Claude + Rodrigo |
 | Decisão editorial e exportação do JSON pelo Labs | Pauta APROVADA por Rodrigo em 04/12; JSON de registro criado, publicação NÃO autorizada | Rodrigo |
-| Rascunho revisado, contrato `novos-*.json` | Três rascunhos de lançamentos e duas matérias preparados para revisão; texto final ainda NÃO aprovado | ChatGPT + Rodrigo |
-| Simulação `mesclar.py --simular --hoje 2026-12-06` | Pendente | Codex |
+| Rascunho revisado, contrato `novos-*.json` | Textos APROVADOS somente para simulação em 04/12; 3 itens estruturados e 2 matérias continuam rascunhos | ChatGPT + Rodrigo |
+| Simulação `mesclar.py --simular --hoje 2026-12-06` | Pré-checagem lógica sem erros; runner isolado criado; execução do Python real e testes pendentes no Codex | Codex |
 | Autorização explícita de envio à produção | Pendente | Rodrigo |
 | Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
 
@@ -88,3 +88,14 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - Prévia legível: `radarialabs/data/edicao-2026-12-06/PREVIA-PARA-REVISAO.md`.
 - Ações proibidas até autorização separada: criar ou enviar `novos-2026-12-06.json` na raiz, mudar `noticias.json`, operar Supabase de produção, alterar `main`, fazer merge, deploy ou executar publicação.
 - Próximo passo humano: revisão e ajustes dos textos; depois simulação segura com checkout atualizado de `main`. A edição de domingo depende de liberação explícita posterior.
+
+## Atualização 04/12 — autorização dos textos para simulação, não publicação
+
+- Rodrigo aprovou os textos curtos e as duas matérias **apenas para avançar à simulação técnica**, sem permitir alteração na `main`, merge, deploy ou publicação.
+- Aprovadores e estados registrados nos arquivos `decisoes-editoriais-pauta.json`, `rascunho-lancamentos-publicos.json` e `rascunho-materias-publicas.json` com `publication_authorized: false`.
+- Pré-checagem estática da `main`: 20 lançamentos existentes, +3 novos, 0 duplicatas, 8 fora da janela de 21 dias, 15 previstos ativos; ainda NÃO é saída do Python `mesclar.py`.
+- Script `radarialabs/scripts/simulate_release.py` executa o `mesclar.py` extraído de `origin/main` **somente dentro de diretório temporário** e verifica integridade de arquivos antes/depois. A única entrada válida deve ter o sinalizador `editorial_texts_approved_for_simulation: true`.
+- Testes de regressão em `radarialabs/tests/test_simulate_release.py`: **9 definidos, ainda não executados**.
+- Procedimento exato: `radarialabs/docs/relatorio-simulacao-06-12.md`.
+- A criação do arquivo final na raiz de produção, o merge do PR, deploy, publicação e operação de Supabase continuam BLOQUEADOS até nova autorização explícita.
+- Observação operacional: o simulador cobre os **3 lançamentos em data.json**, não publica nem valida uma gravação das duas matérias no Supabase.
