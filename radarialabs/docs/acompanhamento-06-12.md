@@ -11,8 +11,8 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Código do preparador e testes unitários | APROVADO em 01/12: 8/8 testes, bloqueio da raiz e saída externa confirmados pelo Codex | ChatGPT / Codex |
 | Coleta e seleção de candidatos reais da semana | Pré-seleção humana de 4 itens recebida em 04/12; lote JSON estruturado, revisão editorial final pendente | Rodrigo, assistido por ChatGPT |
 | Análises independentes e verificação das fontes | Análises ChatGPT e Claude recebidas; comparações por ID e fontes rechecadas em 04/12; aprovação humana pendente | ChatGPT / Claude + Rodrigo |
-| Decisão editorial e exportação do JSON pelo Labs | Relatório cruzado pronto; decisão de Rodrigo pendente | Rodrigo |
-| Rascunho revisado, contrato `novos-*.json` | Pendente | ChatGPT + Rodrigo |
+| Decisão editorial e exportação do JSON pelo Labs | Pauta APROVADA por Rodrigo em 04/12; JSON de registro criado, publicação NÃO autorizada | Rodrigo |
+| Rascunho revisado, contrato `novos-*.json` | Três rascunhos de lançamentos e duas matérias preparados para revisão; texto final ainda NÃO aprovado | ChatGPT + Rodrigo |
 | Simulação `mesclar.py --simular --hoje 2026-12-06` | Pendente | Codex |
 | Autorização explícita de envio à produção | Pendente | Rodrigo |
 | Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
@@ -79,3 +79,12 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - Fonte oficial DeepL Aure v2 26/11 confirmada diretamente; Claude relatou que não a encontrou. O item continua fora da janela semanal.
 - Recomendação: pauta principal conjunta Dots+Muse, destaque técnico Clipstral, acompanhar Aure v2 em futura edição.
 - **Ainda não há aprovação humana final, arquivo de publicação, simulação, merge ou deploy.**
+
+## Atualização em 04/12, após decisão explícita do editor
+
+- **Pauta autorizada, publicação NÃO autorizada:** Dots e Muse como matéria principal conjunta; Clipstral como destaque técnico; Aure v2 excluído da edição, mantido para acompanhamento.
+- Registro: `radarialabs/data/edicao-2026-12-06/decisoes-editoriais-pauta.json`; os três itens aprovados são aprovação **somente de pauta**, não do conteúdo nem da publicação.
+- Conteúdos para revisão (NÃO publicáveis diretamente): `rascunho-lancamentos-publicos.json` (três registros com campos de produção, sob `items_for_review`) e `rascunho-materias-publicas.json` (duas matérias com `status: rascunho` e `publicada_em: null`).
+- Prévia legível: `radarialabs/data/edicao-2026-12-06/PREVIA-PARA-REVISAO.md`.
+- Ações proibidas até autorização separada: criar ou enviar `novos-2026-12-06.json` na raiz, mudar `noticias.json`, operar Supabase de produção, alterar `main`, fazer merge, deploy ou executar publicação.
+- Próximo passo humano: revisão e ajustes dos textos; depois simulação segura com checkout atualizado de `main`. A edição de domingo depende de liberação explícita posterior.
