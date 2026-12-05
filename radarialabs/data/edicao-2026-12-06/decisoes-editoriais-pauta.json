@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "decision_date": "2026-12-04",
+  "approval_scope": "pauta_e_preparacao_de_rascunhos",
+  "editorial_texts_pending_review": false,
+  "publication_enabled": false,
+  "publication_authorized": false,
+  "merge_authorized": false,
+  "deploy_authorized": false,
+  "candidates": [
+    {
+      "id": "RADAR-20261206-DOTS",
+      "title": "ChatGPT Dots: expansão de acesso aos planos Plus",
+      "source_url": "https://openai.com/pt-BR/index/bringing-dots-to-more-people-in-chatgpt/",
+      "source_type": "primary",
+      "published_on": "2026-12-02",
+      "status": "under_review",
+      "category": "Agentes",
+      "summary": "A OpenAI ampliou em 02/12/2026 o acesso aos Dots, agentes pessoais proativos, incluindo ChatGPT Plus globalmente. O lançamento original ocorreu em setembro.",
+      "notes": "Expansão, não lançamento original. Verificar limites do plano, permissões e comportamento observado no Brasil. Não confundir Carteira disponível apenas nos EUA."
+    },
+    {
+      "id": "RADAR-20261206-MUSE",
+      "title": "Meta Muse: chegada oficial ao Brasil",
+      "source_url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+      "source_type": "primary",
+      "published_on": "2026-12-03",
+      "status": "under_review",
+      "category": "Agentes",
+      "summary": "A Meta anunciou em 03/12/2026 a chegada do Muse ao Brasil, com suporte ao português e acesso por navegador, aplicativos móveis e WhatsApp. Mais de 20 integrações com parceiros têm liberação gradual.",
+      "notes": "O Muse foi apresentado originalmente em 08/09. Não presumir disponibilidade imediata de todos os conectores; confirmar no aplicativo e permissões."
+    },
+    {
+      "id": "RADAR-20261206-CLIPSTRAL",
+      "title": "Mistral Multimodal Embed (Clipstral): modelo aberto multimodal",
+      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "source_type": "primary",
+      "published_on": "2026-11-30",
+      "status": "under_review",
+      "category": "Modelos",
+      "summary": "Mistral apresentou o Clipstral com 1,24 bilhão de parâmetros para embeddings de imagens, vídeos e texto multilíngue. Pesos e código disponibilizados com licença Apache 2.0.",
+      "notes": "Benchmark de superioridade é apresentado pelo fornecedor; requer reprodução ou avaliação externa. Conferir Hugging Face para licença e pesos."
+    },
+    {
+      "id": "RADAR-20261206-AUREV2",
+      "title": "DeepL Aure v2: atualização da tradução de voz",
+      "source_url": "https://www.deepl.com/en/press-release/aure-v2",
+      "source_type": "primary",
+      "published_on": "2026-11-26",
+      "status": "under_review",
+      "category": "Voz e áudio",
+      "summary": "DeepL anunciou Aure v2 em 26/11/2026, relatando redução de 50% na mediana do atraso da tradução em testes internos. Inicialmente suporta seis idiomas, sem português.",
+      "notes": "FORA da janela de 30/11 a 05/12. Não classificar como lançamento desta semana. Comparativos são internos do fornecedor; português não suportado na estreia."
+    }
+  ],
+  "analyses": [
+    {
+      "candidate_id": "RADAR-20261206-DOTS",
+      "provider": "chatgpt",
+      "summary": "O fato verificável é a expansão global dos Dots ao Plus em 02/12, não o lançamento original. O fabricante descreve assistência contínua, ferramentas conectadas e aprovações para ações sensíveis. O uso efetivo, limites e consistência ainda devem ser testados; Carteira está restrita aos EUA.",
+      "verification": "parcial",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 5,
+        "aplicabilidade": 5,
+        "evidencia": 4,
+        "novidade": 4
+      },
+      "evidence": [
+        "https://openai.com/pt-BR/index/bringing-dots-to-more-people-in-chatgpt/",
+        "https://openai.com/index/introducing-dots/"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-MUSE",
+      "provider": "chatgpt",
+      "summary": "A Meta confirma lançamento do Muse no Brasil em 03/12, em português, para maiores de 18 anos, no navegador, Android, iOS e WhatsApp. Há integrações anunciadas com mais de 20 parceiros, disponibilizadas gradualmente. Alegações de segurança e execução precisam ser distinguidas de testes independentes.",
+      "verification": "parcial",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 5,
+        "aplicabilidade": 5,
+        "evidencia": 4,
+        "novidade": 5
+      },
+      "evidence": [
+        "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+        "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-CLIPSTRAL",
+      "provider": "chatgpt",
+      "summary": "O anúncio de 30/11 e a ficha do Hugging Face confirmam modelo multimodal de 1,24B parâmetros com pesos sob Apache 2.0, aplicável a busca visual, vídeo e texto. Melhorias em benchmarks são alegações da Mistral, não confirmadas por avaliação independente nesta pesquisa. Testes práticos devem considerar custo e confiabilidade de execução local.",
+      "verification": "parcial",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 4,
+        "aplicabilidade": 4,
+        "evidencia": 4,
+        "novidade": 4
+      },
+      "evidence": [
+        "https://mistral.ai/news/mistral-multimodal-embed/",
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+        "https://docs.mistral.ai/models/mistral-multimodal-embed"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-AUREV2",
+      "provider": "chatgpt",
+      "summary": "DeepL confirma o anúncio em 26/11 de Aure v2. Redução de 50% da latência é de benchmark interno do fornecedor; seis idiomas iniciais não incluem português. Como a data antecede a janela editorial desta edição, recomendamos acompanhamento ou artigo temático futuro, não lançamento desta semana.",
+      "verification": "parcial",
+      "recommendation": "acompanhar",
+      "scores": {
+        "impacto": 3,
+        "aplicabilidade": 2,
+        "evidencia": 3,
+        "novidade": 3
+      },
+      "evidence": [
+        "https://www.deepl.com/en/press-release/aure-v2",
+        "https://www.deepl.com/en/products/voice/aure"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-DOTS",
+      "provider": "claude",
+      "summary": "Fatos confirmados: em 02/12/2026, dentro da janela, a OpenAI liberou os Dots, agentes proativos e persistentes, no ChatGPT Plus em todo o mundo. Também ampliou o acesso ao EEE, ao Reino Unido e à Suíça. O recurso está disponível nos planos Plus, Pro, Business Standard e Business Premium para maiores de 18 anos e vem ativado por padrão no Enterprise. Segundo a imprensa, os Dots foram lançados em setembro, apenas para planos superiores. Declarações da fabricante, ainda sem comprovação independente: os Dots aprendem preferências, agem antes de serem solicitados, usam mais de 10 mil plugins e terão em breve um painel de atividades e endereços de e-mail próprios. Aplicações: empresas e indústria podem usá-los para acompanhar o pipeline de vendas, sinalizar bugs e monitorar fornecedores e preços. Na educação profissional, servem para formação em supervisão de agentes. Limitações e riscos: o acesso a gerenciadores de senha como o 1Password e compras pela Wallet (só nos EUA) ampliam a superfície de ataque, a possibilidade de ações indevidas e os riscos de privacidade e LGPD. O painel de atividades e os e-mails ainda são promessas. Não há métricas independentes de confiabilidade. É uma expansão de acesso, não um lançamento inédito.",
+      "verification": "verificado",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 4,
+        "aplicabilidade": 4,
+        "evidencia": 4,
+        "novidade": 2
+      },
+      "evidence": [
+        "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+        "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-MUSE",
+      "provider": "claude",
+      "summary": "Fatos confirmados por vários veículos: em 03/12/2026, dentro da janela, a Meta lançou no Brasil o Muse, seu agente pessoal, em português e para maiores de 18 anos. Ele funciona pelo WhatsApp, por apps Android e iOS e pelo site muse.ai. Há versão gratuita e planos pagos sem preço divulgado. Foi lançado nos EUA em 08/09/2026. Declarações da fabricante: mais de 20 conectores com parceiros, liberados aos poucos, além da capacidade de negociar, preencher formulários, fazer compras e criar ferramentas personalizadas (Espaços). Compras e envio de e-mails exigem aprovação do usuário. Teste independente do Canaltech: o agente executou tarefas em paralelo e criou uma ferramenta financeira, mas falhou em pesquisas de preço e errou ao sugerir eventos. Aplicações: alta relevância para o varejo e o atendimento ao consumidor brasileiro por causa da integração com o WhatsApp. Uso empresarial e industrial limitado, pois o foco é o consumidor. Na educação, serve como caso de estudo sobre agentes e privacidade. Riscos: acesso a dados de e-mail, agenda, saúde e pagamentos; questionamentos de privacidade já registrados nos EUA; exposição à LGPD. Não consegui consultar diretamente a página oficial indicada (about.fb.com), e por isso a verificação é parcial.",
+      "verification": "parcial",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 4,
+        "aplicabilidade": 3,
+        "evidencia": 4,
+        "novidade": 3
+      },
+      "evidence": [
+        "https://g1.globo.com/inovacao/noticia/2026/12/03/muse-ia-da-meta-que-pode-enviar-e-mails-e-reservar-viagens-por-voce-chega-ao-brasil.ghtml",
+        "https://exame.com/inteligencia-artificial/agente-pessoal-de-ia-da-meta-muse-chega-ao-brasil/",
+        "https://canaltech.com.br/inteligencia-artificial/muse-chega-ao-brasil-testamos-o-agente-pessoal-de-ia-da-meta/",
+        "https://valor.globo.com/inovacao/noticia/2026/12/03/muse-chega-ao-brasil-em-meio-a-corrida-das-big-techs-por-agentes-de-ia.ghtml",
+        "https://www.meta.com/pt-br/help/superintelligence/1331373868832401/"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-CLIPSTRAL",
+      "provider": "claude",
+      "summary": "Fatos confirmados: em 30/11/2026, dentro da janela, a Mistral lançou o Mistral Multimodal Embed (Clipstral). É um modelo de pesos abertos com 1,2 bilhão de parâmetros que representa imagens, vídeos e texto multilíngue em um mesmo espaço de embeddings. Pesos, código de inferência e relatório técnico estão no Hugging Face, sob licença Apache 2.0. Declarações da fabricante, sem validação independente encontrada: o modelo teria o melhor desempenho em recuperação de imagens e vídeos entre modelos abertos de até 4 bilhões de parâmetros, processaria imagens em resolução nativa e textos de qualquer tamanho. Aplicações: busca em acervos de mídia, inspeção e classificação visual na indústria, deduplicação e curadoria de dados, RAG multimodal em empresas e uso em laboratórios de ensino, já que pode rodar localmente sem custo de licença. Limitações e riscos: benchmarks publicados pela própria fabricante, desempenho em português e em domínios industriais específicos ainda não comprovado, e necessidade de infraestrutura e conhecimento técnico para implantar. É um anúncio voltado a desenvolvedores, com menor apelo para o público geral.",
+      "verification": "verificado",
+      "recommendation": "testar",
+      "scores": {
+        "impacto": 3,
+        "aplicabilidade": 4,
+        "evidencia": 4,
+        "novidade": 4
+      },
+      "evidence": [
+        "https://mistral.ai/news/mistral-multimodal-embed/",
+        "https://benchlm.ai/model-updates/releases"
+      ]
+    },
+    {
+      "candidate_id": "RADAR-20261206-AUREV2",
+      "provider": "claude",
+      "summary": "Não encontrei confirmação do anúncio do DeepL Aure v2. A busca não retornou a página oficial indicada nem cobertura independente. A data informada, 26/11/2026, fica fora da janela editorial de 30/11 a 05/12/2026. Por isso, não é possível confirmar recursos, disponibilidade ou alegações da fabricante, nem avaliar com base em evidências as aplicações para educação, indústria e empresas. Riscos: publicar conteúdo sem fonte verificada e fora do período da edição. Antes de qualquer reconsideração, seria preciso confirmar manualmente a URL oficial.",
+      "verification": "nao_verificado",
+      "recommendation": "descartar",
+      "scores": {
+        "impacto": 2,
+        "aplicabilidade": 2,
+        "evidencia": 0,
+        "novidade": 1
+      },
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    {
+      "candidate_id": "RADAR-20261206-DOTS",
+      "decision": "approved",
+      "scope": "edicao_2026-12-06_apenas_pauta",
+      "note": "Aprovado apenas para pauta e rascunho de matéria principal conjunta com Muse; distinguir expansão de 02/12 do lançamento original; nenhuma publicação autorizada.",
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
+    },
+    {
+      "candidate_id": "RADAR-20261206-MUSE",
+      "decision": "approved",
+      "scope": "edicao_2026-12-06_apenas_pauta",
+      "note": "Aprovado apenas para pauta e rascunho de matéria principal conjunta com Dots; destacar chegada oficial ao Brasil e conectores graduais; nenhuma publicação autorizada.",
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
+    },
+    {
+      "candidate_id": "RADAR-20261206-CLIPSTRAL",
+      "decision": "approved",
+      "scope": "edicao_2026-12-06_apenas_pauta",
+      "note": "Aprovado apenas para pauta e rascunho de destaque técnico; diferenciar licença Apache 2.0 de desempenho não validado; nenhuma publicação autorizada.",
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
+    },
+    {
+      "candidate_id": "RADAR-20261206-AUREV2",
+      "decision": "rejected",
+      "scope": "edicao_2026-12-06_apenas_pauta",
+      "note": "Não incluir na edição de 06/12 (anúncio 26/11 fora da janela); manter em acompanhamento para outra edição, não descartar a tecnologia.",
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
+    }
+  ],
+  "future_watchlist": [
+    {
+      "candidate_id": "RADAR-20261206-AUREV2",
+      "status": "acompanhar",
+      "reason": "Lançamento em 26/11/2026, fora da janela semanal; fonte oficial confirmada."
+    }
+  ],
+  "notes": [
+    "Registro da confirmação explícita do editor na conversa em 04/12/2026. A aprovação não permite criar, enviar ou publicar arquivo novos-*.json na raiz.",
+    "Este arquivo é evidência editorial, NÃO é exportação de sessão do painel Labs; o campo at identifica o minuto informado para esta confirmação (segundos não aferidos), e a integração deve preservar os escopos de aprovação.",
+    "As análises de ChatGPT e Claude são independentes e não representam autorização editorial de publicação."
+  ],
+  "decision_timestamp_precision": "minuto (referência de horário do registro na conversa; segundos não aferidos)",
+  "editorial_texts_approved_for_simulation": true,
+  "simulation_authorized": true,
+  "approval_note": "04/12/2026: editor aprovou textos apenas para avançar à simulação técnica. Não autoriza publicação, merge, deploy ou alteração na main."
+}
