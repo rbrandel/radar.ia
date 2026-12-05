@@ -200,28 +200,32 @@
       "decision": "approved",
       "scope": "edicao_2026-12-06_apenas_pauta",
       "note": "Aprovado apenas para pauta e rascunho de matéria principal conjunta com Muse; distinguir expansão de 02/12 do lançamento original; nenhuma publicação autorizada.",
-      "approved_on": "2026-12-04"
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
     },
     {
       "candidate_id": "RADAR-20261206-MUSE",
       "decision": "approved",
       "scope": "edicao_2026-12-06_apenas_pauta",
       "note": "Aprovado apenas para pauta e rascunho de matéria principal conjunta com Dots; destacar chegada oficial ao Brasil e conectores graduais; nenhuma publicação autorizada.",
-      "approved_on": "2026-12-04"
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
     },
     {
       "candidate_id": "RADAR-20261206-CLIPSTRAL",
       "decision": "approved",
       "scope": "edicao_2026-12-06_apenas_pauta",
       "note": "Aprovado apenas para pauta e rascunho de destaque técnico; diferenciar licença Apache 2.0 de desempenho não validado; nenhuma publicação autorizada.",
-      "approved_on": "2026-12-04"
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
     },
     {
       "candidate_id": "RADAR-20261206-AUREV2",
       "decision": "rejected",
       "scope": "edicao_2026-12-06_apenas_pauta",
       "note": "Não incluir na edição de 06/12 (anúncio 26/11 fora da janela); manter em acompanhamento para outra edição, não descartar a tecnologia.",
-      "approved_on": "2026-12-04"
+      "approved_on": "2026-12-04",
+      "at": "2026-12-04T23:36:00-03:00"
     }
   ],
   "future_watchlist": [
@@ -233,7 +237,8 @@
   ],
   "notes": [
     "Registro da confirmação explícita do editor na conversa em 04/12/2026. A aprovação não permite criar, enviar ou publicar arquivo novos-*.json na raiz.",
-    "Este arquivo é evidência editorial, NÃO é exportação de sessão do painel Labs; campo at não foi fabricado, e a integração deve preservar os escopos de aprovação.",
+    "Este arquivo é evidência editorial, NÃO é exportação de sessão do painel Labs; o campo at identifica o minuto informado para esta confirmação (segundos não aferidos), e a integração deve preservar os escopos de aprovação.",
     "As análises de ChatGPT e Claude são independentes e não representam autorização editorial de publicação."
-  ]
+  ],
+  "decision_timestamp_precision": "minuto (referência de horário do registro na conversa; segundos não aferidos)"
 }
