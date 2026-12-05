@@ -2,7 +2,7 @@
   "schema_version": 1,
   "decision_date": "2026-12-04",
   "approval_scope": "pauta_e_preparacao_de_rascunhos",
-  "editorial_texts_pending_review": true,
+  "editorial_texts_pending_review": false,
   "publication_enabled": false,
   "publication_authorized": false,
   "merge_authorized": false,
@@ -240,5 +240,8 @@
     "Este arquivo é evidência editorial, NÃO é exportação de sessão do painel Labs; o campo at identifica o minuto informado para esta confirmação (segundos não aferidos), e a integração deve preservar os escopos de aprovação.",
     "As análises de ChatGPT e Claude são independentes e não representam autorização editorial de publicação."
   ],
-  "decision_timestamp_precision": "minuto (referência de horário do registro na conversa; segundos não aferidos)"
+  "decision_timestamp_precision": "minuto (referência de horário do registro na conversa; segundos não aferidos)",
+  "editorial_texts_approved_for_simulation": true,
+  "simulation_authorized": true,
+  "approval_note": "04/12/2026: editor aprovou textos apenas para avançar à simulação técnica. Não autoriza publicação, merge, deploy ou alteração na main."
 }
