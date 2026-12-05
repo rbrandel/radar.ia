@@ -20,6 +20,12 @@ class ReleaseSimulationTests(unittest.TestCase):
         self.assertEqual(len(items),3)
         self.assertFalse(any("Aure" in x["n"] for x in items))
 
+    def test_requires_specific_approval_for_simulation(self):
+        value=copy.deepcopy(DRAFT)
+        value["editorial_texts_approved_for_simulation"]=False
+        with self.assertRaises(ValueError):
+            m.validate_draft(value)
+
     def test_cannot_mistake_publication_for_approval(self):
         value=copy.deepcopy(DRAFT)
         value["publication_authorized"]=True
