@@ -14,8 +14,8 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Decisão editorial e exportação do JSON pelo Labs | Pauta APROVADA por Rodrigo em 04/12; JSON de registro criado, publicação NÃO autorizada | Rodrigo |
 | Rascunho revisado, contrato `novos-*.json` | Textos APROVADOS somente para simulação em 04/12; 3 itens estruturados e 2 matérias continuam rascunhos | ChatGPT + Rodrigo |
 | Simulação `mesclar.py --simular --hoje 2026-12-06` | **APROVADO**, conforme saída do Codex: main SHA 567631ba, +3, 0 atualizados, 8 arquivados, 15 ativos, sem alterações | Codex |
-| Autorização explícita de envio à produção | Pendente | Rodrigo |
-| Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
+| Autorização explícita de envio à produção | Autorizada SOMENTE preparação dos 3 lançamentos curtos na main para workflow dominical; matérias longas fora do escopo | Rodrigo |
+| Publicação de domingo e conferência final | Arquivo `novos-2026-12-06.json` criado na main; aguardando workflow de 06/12 08h BRT e conferência | GitHub Actions + Rodrigo |
 
 ## Correção de segurança registrada após teste reprovado\n\nO Codex identificou que o preparador usava `Path.cwd()` como referência: executar de `radarialabs/` permitia gravar na raiz do repositório. Corrigido em `prepare_release.py` para resolver o destino absoluto e impedir **qualquer gravação dentro da árvore do repositório**, independentemente do diretório corrente, de `..` e de caminhos via link simbólico. Acrescentados quatro testes de regressão. Novo reteste informado pelo responsável em 01/12: **APROVADO**, 8/8 testes passando, saída na raiz bloqueada com código 2, saída temporária externa permitida com código 0, main intacta e sem merge/deploy/publicação.\n\n## Próximo teste, sem tocar em produção
 
@@ -111,3 +111,14 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - **NÃO autorizada a publicação**: ausência de permissão para `main`, merge, deploy, criação de arquivo de produção ou mudança no Supabase.
 - O publicador dominical trata apenas lançamentos curtos. As duas matérias completas continuam em estado de rascunho.
 - Próxima decisão do editor: autorizar ou não **separadamente** (a) três lançamentos curtos no workflow de domingo e (b) duas matérias longas na área editorial, após conferir o plano de liberação mínima. Não fazer merge do PR #8 completo.
+
+## Atualização em 04/12 — arquivo agendado na main
+
+- O editor deu autorização explícita para **preparar a publicação dos 3 lançamentos curtos na branch main**, utilizando o workflow de domingo, 06/12, 08h de Brasília.
+- Confirmado que a main estava no SHA `567631ba18c4b8047a91026a744f540eeff56207`, mesmo da simulação Codex aprovada.
+- Criado **somente** `novos-2026-12-06.json` na raiz da `main`, commit `1e4cce27b975fdcabb9a400c93fde9ff331fae92`; comparação antes/depois mostrou exatamente um arquivo adicionado.
+- Conferência posterior: 3 notícias corretas; `data.json` ainda exibe edição de 29/11; matérias Dots + Muse e Clipstral permanecem rascunhos.
+- Nenhum acionamento manual do workflow, merge do PR #8 ou publicação via Supabase.
+- O arquivo já é acessível no GitHub; a **publicação no site ainda depende da execução agendada**, que pode atrasar ou falhar.
+- Registrar a liberação de escopo em `radarialabs/data/edicao-2026-12-06/autorizacao-preparacao-main.json`.
+- Próximo passo: após o GitHub Actions de domingo, verificar o log, a edição em `data.json`, o histórico, o site e os três lançamentos. Se a tarefa falhar, não executar manualmente sem avaliar a causa.
