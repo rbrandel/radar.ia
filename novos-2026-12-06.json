@@ -1,0 +1,47 @@
+[
+  {
+    "d": "2026-12-02",
+    "n": "ChatGPT Dots: acesso ampliado ao Plus",
+    "o": "OpenAI",
+    "c": "agentes",
+    "p": "negocios",
+    "l": "nao-informada",
+    "s": "Em 02/12, a OpenAI ampliou mundialmente o acesso aos Dots para usuários do ChatGPT Plus. Os agentes pessoais podem acompanhar tarefas contínuas e sugerir ações. O produto já havia sido apresentado em setembro.",
+    "a": "Segundo a OpenAI, o recurso pode monitorar compromissos, projetos e mudanças relevantes sem depender de comandos repetidos.",
+    "t": "Comece com uma tarefa não sensível, como acompanhar uma fonte pública. Confira resultados, permissões e ações que exigem aprovação antes de conectar contas privadas.",
+    "f": {
+      "n": "OpenAI — expansão dos Dots, 02/12/2026",
+      "u": "https://openai.com/pt-BR/index/bringing-dots-to-more-people-in-chatgpt/"
+    }
+  },
+  {
+    "d": "2026-12-03",
+    "n": "Meta Muse chega ao Brasil em português",
+    "o": "Meta",
+    "c": "agentes",
+    "p": "negocios",
+    "l": "nao-informada",
+    "s": "Em 03/12, a Meta anunciou a chegada do agente pessoal Muse ao Brasil, com suporte a português, navegador, Android, iOS e WhatsApp. A empresa informou mais de 20 parceiros locais, com conectores liberados gradualmente.",
+    "a": "A proposta inclui organizar tarefas e consultar serviços parceiros em uma conversa; a disponibilidade de cada integração deve ser conferida pelo usuário.",
+    "t": "Teste uma pesquisa pública e peça que o agente mostre as fontes. Verifique quais conectores estão ativos e não autorize compras ou acesso a dados sensíveis no primeiro teste.",
+    "f": {
+      "n": "Meta — anúncio oficial no Brasil, 03/12/2026",
+      "u": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/"
+    }
+  },
+  {
+    "d": "2026-11-30",
+    "n": "Clipstral: modelo multimodal aberto da Mistral",
+    "o": "Mistral AI",
+    "c": "modelos",
+    "p": "dev",
+    "l": "aberto",
+    "s": "Em 30/11, a Mistral anunciou o Clipstral, modelo de embeddings de aproximadamente 1,24 bilhão de parâmetros para relacionar imagens, vídeos e textos multilíngues. Pesos e código foram disponibilizados sob licença Apache 2.0.",
+    "a": "Pode servir de base para busca por imagens, classificação e organização de acervos visuais. As vantagens de desempenho divulgadas são alegações da fabricante.",
+    "t": "Teste com imagens e descrições públicas de um pequeno catálogo. Meça qualidade, tempo e recursos necessários antes de usar dados industriais ou educacionais reais.",
+    "f": {
+      "n": "Mistral AI — anúncio de 30/11/2026",
+      "u": "https://mistral.ai/news/mistral-multimodal-embed/"
+    }
+  }
+]
