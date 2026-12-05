@@ -72,5 +72,7 @@
       "publicada_em": null,
       "destaque": false
     }
-  ]
+  ],
+  "editorial_texts_approved_for_simulation": true,
+  "approval_scope": "simulacao_tecnica_apenas"
 }
