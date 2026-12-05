@@ -3,7 +3,7 @@
   "draft_only": true,
   "publication_enabled": false,
   "publication_authorized": false,
-  "editorial_scope": "pauta_aprovada_textos_pendentes_de_revisao",
+  "editorial_scope": "textos_aprovados_apenas_para_simulacao_tecnica",
   "format_of_items": "mesclar.py lanca d,n,o,c,p,l,s,a,t,f",
   "warning": "Arquivo NÃO é novos-2026-12-06.json. A chave lancamentos não está presente; não é uma entrada válida de publicação para mesclar.py.",
   "items_for_review": [
@@ -58,5 +58,6 @@
       "id": "RADAR-20261206-AUREV2",
       "reason": "Fora da janela 30/11–05/12; em acompanhamento editorial"
     }
-  ]
+  ],
+  "editorial_texts_approved_for_simulation": true
 }
