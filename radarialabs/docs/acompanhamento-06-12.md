@@ -13,7 +13,7 @@ Atualização: 01/12/2026. Este quadro distingue preparação de publicação ef
 | Análises independentes e verificação das fontes | Análises ChatGPT e Claude recebidas; comparações por ID e fontes rechecadas em 04/12; aprovação humana pendente | ChatGPT / Claude + Rodrigo |
 | Decisão editorial e exportação do JSON pelo Labs | Pauta APROVADA por Rodrigo em 04/12; JSON de registro criado, publicação NÃO autorizada | Rodrigo |
 | Rascunho revisado, contrato `novos-*.json` | Textos APROVADOS somente para simulação em 04/12; 3 itens estruturados e 2 matérias continuam rascunhos | ChatGPT + Rodrigo |
-| Simulação `mesclar.py --simular --hoje 2026-12-06` | Pré-checagem lógica sem erros; runner isolado criado; execução do Python real e testes pendentes no Codex | Codex |
+| Simulação `mesclar.py --simular --hoje 2026-12-06` | **APROVADO**, conforme saída do Codex: main SHA 567631ba, +3, 0 atualizados, 8 arquivados, 15 ativos, sem alterações | Codex |
 | Autorização explícita de envio à produção | Pendente | Rodrigo |
 | Publicação de domingo e conferência final | Pendente | GitHub Actions + Rodrigo |
 
@@ -99,3 +99,15 @@ Se até 05/12 qualquer item real estiver sem fonte primária, data verificada, d
 - Procedimento exato: `radarialabs/docs/relatorio-simulacao-06-12.md`.
 - A criação do arquivo final na raiz de produção, o merge do PR, deploy, publicação e operação de Supabase continuam BLOQUEADOS até nova autorização explícita.
 - Observação operacional: o simulador cobre os **3 lançamentos em data.json**, não publica nem valida uma gravação das duas matérias no Supabase.
+
+## Atualização após ensaio aprovado — 04/12/2026
+
+- Editor encaminhou a saída **APROVADO** do `mesclar.py` real, executado com `--simular --hoje 2026-12-06` em ambiente isolado.
+- Referência `origin/main` verificada: `567631ba18c4b8047a91026a744f540eeff56207`, idêntica à `main` consultada por comparação no GitHub após o teste.
+- Resultados: **3 novos**, **0 atualizados**, **8 arquivados**, **15 ativos**, **35 itens no histórico**; **2 itens de código aberto**, **13 organizações**.
+- Relato de nenhum arquivo alterado e nenhuma modificação de branches, produção ou deploy.
+- Relatório com saída original: `radarialabs/docs/resultado-simulacao-06-12.md`.
+- A saída recebida **não informa a contagem dos testes unitários novos**; preservar a distinção.
+- **NÃO autorizada a publicação**: ausência de permissão para `main`, merge, deploy, criação de arquivo de produção ou mudança no Supabase.
+- O publicador dominical trata apenas lançamentos curtos. As duas matérias completas continuam em estado de rascunho.
+- Próxima decisão do editor: autorizar ou não **separadamente** (a) três lançamentos curtos no workflow de domingo e (b) duas matérias longas na área editorial, após conferir o plano de liberação mínima. Não fazer merge do PR #8 completo.
