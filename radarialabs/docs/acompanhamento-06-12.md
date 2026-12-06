@@ -1,5 +1,7 @@
 # Acompanhamento assistido — edição 06/12/2026
 
+**STATUS FINAL EM 06/12/2026: ETAPA 3 CONCLUÍDA.** Três lançamentos publicados e verificados; workflow manual #47666421328 e GitHub Pages #47666436608 concluídos com sucesso. Ver [encerramento-etapa3-2026-12-06.md](encerramento-etapa3-2026-12-06.md). O restante deste documento preserva o histórico de decisões e os estados anteriores.
+
 Atualização: 01/12/2026. Este quadro distingue preparação de publicação efetiva.
 
 ## Status do trabalho
