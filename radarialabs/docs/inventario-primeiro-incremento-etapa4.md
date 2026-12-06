@@ -1,6 +1,6 @@
 # Etapa 4.1 — Inventário e primeiro incremento offline (06/12/2026)
 
-**Estado: base local importada, análise estática aprovada; execução dos testes automatizados ainda NÃO realizada.**  
+**Estado em 06/12: base importada e análise estática aprovada; os três comandos de testes foram relatados como PASSOU no commit 1dc9389c. Validação de UI no navegador ainda PENDENTE.**  
 **Branch:** `etapa4/homologacao-protegida`  
 **Origem selecionada:** arquivos reais da branch `radarialabs`, copiados individualmente. **Não houve merge** dessa branch e não houve alteração da `main`.
 
@@ -19,7 +19,7 @@
 - Os **3 imports JS** exigidos pelo `app.js` estão presentes.
 - As **5 dependências de dados/config JSON** carregadas pelo painel existem e são parseáveis.
 - O lote de demonstração possui **6 candidatos fictícios**, com `sample_only: true`.
-- Os **2 testes Node** existem, mas **não foram executados** no ambiente do Codex.
+- Os **2 arquivos de testes Node** foram relatados como aprovados no Codex. Cada arquivo define 4 casos `test()`; o relatório curto informa “1 teste aprovado” por comando. Contagem detalhada precisa dos logs.
 - Nenhum arquivo fora da pasta `radarialabs/` foi importado; nenhuma URL de hospedagem foi criada.
 
 ## Primeira validação no Codex (somente local/preview autenticado)
@@ -58,7 +58,7 @@ Se o ambiente não disponibilizar um proxy autenticado, faça os testes locais e
 
 ## Bloqueios para avançar à hospedagem
 
-- [ ] Executar e aprovar testes Node e Python.
+- [x] Executar e aprovar comandos Node e Python, **conforme resultado relatado pelo editor em 06/12** (ver `resultado-testes-etapa4-2026-12-06.md`; contagem detalhada Node pendente de logs).
 - [ ] Aprovar o desenho de login e autorização (ambiente privado, controle de perfis).
 - [ ] Escolher hospedagem que impeça acesso ANTES da entrega do HTML/JS, inclusive assets e previews.
 - [ ] Validar anonimamente: HTML, JS, CSS e JSON devem exigir login ou responder com bloqueio.
@@ -66,3 +66,7 @@ Se o ambiente não disponibilizar um proxy autenticado, faça os testes locais e
 - [ ] Obter autorização separada antes de configurar hospedagem, domínio, banco ou qualquer credencial.
 
 **Não fazer push/merge para main nem deploy público. Etapa 4.1 ainda está em homologação local.**
+
+## Comprovação posterior — 06/12/2026
+
+Os três comandos de testes informados passaram no commit `1dc9389c2f218cb833dd30d447a1c1f5236d426d`, incluindo 17 testes Python. Registro detalhado: [resultado-testes-etapa4-2026-12-06.md](resultado-testes-etapa4-2026-12-06.md). O próximo marco é homologação de IHC no navegador com dados fictícios, sem autenticação pública ou acesso à produção.
