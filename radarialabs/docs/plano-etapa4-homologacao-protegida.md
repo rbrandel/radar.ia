@@ -1,7 +1,7 @@
 # Etapa 4 — Homologação protegida e painel editorial Radar IA Labs
 
 **Início:** 06/12/2026  
-**Status:** planejada e isolada; NÃO implantada, NÃO autenticada, NÃO pronta para produção.  
+**Status (06/12):** Etapa 4.1 INICIADA: protótipo de interface e fixtures fictícias importados seletivamente para a branch isolada, conferência estática aprovada; testes Node/Python ainda NÃO executados. Autenticação, homologação remota e persistência segura NÃO implantadas; NÃO pronta para produção.  
 **Branch dedicada:** `etapa4/homologacao-protegida`. Criada a partir da release aprovada de 06/12, sem tocar em `main`.  
 **Referência concluída:** `radarialabs/docs/encerramento-etapa3-2026-12-06.md`.
 
@@ -121,3 +121,9 @@ A `main` já possui uma área editorial `admin.html` com login ligado a Supabase
 5. Apresentar uma prévia protegida somente quando autenticação/autorização forem homologadas.
 
 **Sem merge, deploy, mudança na main, alteração de banco, criação de credenciais, despesa ou publicação neste documento.**
+
+## Registro da primeira entrega em 06/12
+
+O protótipo local foi importado seletivamente da branch `radarialabs` para `etapa4/homologacao-protegida`, incluindo UI responsiva, triagem, comparação ChatGPT/Claude, backup e testes de browser/Node. A página explicita que NÃO há autenticação. Arquivos externos de demo continuam fictícios. A verificação de 13 arquivos, 3 imports JavaScript e 5 carregamentos JSON foi concluída sem erros; execução funcional ainda depende do Codex.
+
+Roteiro e inventário: [inventario-primeiro-incremento-etapa4.md](inventario-primeiro-incremento-etapa4.md).
