@@ -1,7 +1,7 @@
 # Etapa 4 — Homologação protegida e painel editorial Radar IA Labs
 
 **Início:** 06/12/2026  
-**Status (06/12):** Etapa 4.1 INICIADA: protótipo de interface e fixtures fictícias importados seletivamente para a branch isolada, conferência estática aprovada; testes Node/Python ainda NÃO executados. Autenticação, homologação remota e persistência segura NÃO implantadas; NÃO pronta para produção.  
+**Status em 07/12:** Etapa 4.1 validada por testes automatizados e aceite de interface do editor; Etapa 4.2 iniciada com ferramentas offline de empacotamento mínimo e teste de acesso anônimo (novos 16 testes definidos, execução pendente). Autenticação real, hospedagem remota e persistência segura NÃO implantadas; NÃO pronta para produção.  
 **Branch dedicada:** `etapa4/homologacao-protegida`. Criada a partir da release aprovada de 06/12, sem tocar em `main`.  
 **Referência concluída:** `radarialabs/docs/encerramento-etapa3-2026-12-06.md`.
 
@@ -127,3 +127,11 @@ A `main` já possui uma área editorial `admin.html` com login ligado a Supabase
 O protótipo local foi importado seletivamente da branch `radarialabs` para `etapa4/homologacao-protegida`, incluindo UI responsiva, triagem, comparação ChatGPT/Claude, backup e testes de browser/Node. A página explicita que NÃO há autenticação. Arquivos externos de demo continuam fictícios. A verificação de 13 arquivos, 3 imports JavaScript e 5 carregamentos JSON foi concluída sem erros; execução funcional ainda depende do Codex.
 
 Roteiro e inventário: [inventario-primeiro-incremento-etapa4.md](inventario-primeiro-incremento-etapa4.md).
+
+## Atualização de 07/12 — passagem controlada à Etapa 4.2
+
+- O editor confirmou na conversa que o teste de interface realizado em Codex estava OK. Registrar como aceite do usuário, sem alegar inspeção independente de todos os cenários de IHC.
+- Novo pacote de segurança: `scripts/build_private_preview.py`, `scripts/check_private_access.py`, `tests/test_private_preview.py`, `tests/test_private_access.py`.
+- A implantação remota depende de proteção dos hostnames **antes** de qualquer exposição; não usar a pasta `radarialabs/` inteira como build output, pois contém documentos e relatórios de edição pública.
+- Procedimento e critérios: [seguranca-homologacao-etapa4-2.md](seguranca-homologacao-etapa4-2.md).
+- Nenhum código de publicação, hospedagem ou banco de produção foi modificado.
