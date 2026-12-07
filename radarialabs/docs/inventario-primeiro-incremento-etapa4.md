@@ -1,6 +1,6 @@
 # Etapa 4.1 — Inventário e primeiro incremento offline (06/12/2026)
 
-**Estado em 06/12: base importada e análise estática aprovada; os três comandos de testes foram relatados como PASSOU no commit 1dc9389c. Validação de UI no navegador ainda PENDENTE.**  
+**Estado em 07/12: o editor confirmou o teste de interface como OK; os três comandos de testes foram relatados como PASSOU no commit 1dc9389c. A Etapa 4.1 é aceita conforme evidência fornecida pelo usuário; login, hospedagem e testes de acesso ainda pendentes.**  
 **Branch:** `etapa4/homologacao-protegida`  
 **Origem selecionada:** arquivos reais da branch `radarialabs`, copiados individualmente. **Não houve merge** dessa branch e não houve alteração da `main`.
 
@@ -70,3 +70,7 @@ Se o ambiente não disponibilizar um proxy autenticado, faça os testes locais e
 ## Comprovação posterior — 06/12/2026
 
 Os três comandos de testes informados passaram no commit `1dc9389c2f218cb833dd30d447a1c1f5236d426d`, incluindo 17 testes Python. Registro detalhado: [resultado-testes-etapa4-2026-12-06.md](resultado-testes-etapa4-2026-12-06.md). O próximo marco é homologação de IHC no navegador com dados fictícios, sem autenticação pública ou acesso à produção.
+
+## Aceite de interface registrado em 07/12
+
+O usuário confirmou diretamente que o teste de interface está OK e autorizou seguir para as próximas etapas. O aceite cobre a interface experimental no ambiente testado; não equivale a aprovação de autenticação, hospedagem pública, persistência ou publicação. Seguir os bloqueios descritos em [seguranca-homologacao-etapa4-2.md](seguranca-homologacao-etapa4-2.md).
