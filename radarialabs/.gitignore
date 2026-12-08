@@ -1,0 +1,4 @@
+# Artefatos locais dos testes Python; não pertencem ao Radar IA Labs
+__pycache__/
+*.py[cod]
+.pytest_cache/
