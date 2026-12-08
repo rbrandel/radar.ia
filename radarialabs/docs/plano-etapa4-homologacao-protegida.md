@@ -1,7 +1,7 @@
 # Etapa 4 — Homologação protegida e painel editorial Radar IA Labs
 
 **Início:** 06/12/2026  
-**Status em 07/12:** Etapa 4.1 validada por testes automatizados e aceite de interface do editor; Etapa 4.2 iniciada com ferramentas offline de empacotamento mínimo e teste de acesso anônimo (novos 16 testes definidos, execução pendente). Autenticação real, hospedagem remota e persistência segura NÃO implantadas; NÃO pronta para produção.  
+**Status em 08/12:** Etapa 4.1 validada. Etapa 4.2 com 16 testes offline APROVADOS conforme resultado do editor, 11 arquivos demonstrativos revisados e bundle mínimo de 13 arquivos gerado no Codex. **Autenticação real, hospedagem privada e persistência segura NÃO implantadas; NÃO pronta para uso remoto privado ou produção.**  
 **Branch dedicada:** `etapa4/homologacao-protegida`. Criada a partir da release aprovada de 06/12, sem tocar em `main`.  
 **Referência concluída:** `radarialabs/docs/encerramento-etapa3-2026-12-06.md`.
 
@@ -135,3 +135,7 @@ Roteiro e inventário: [inventario-primeiro-incremento-etapa4.md](inventario-pri
 - A implantação remota depende de proteção dos hostnames **antes** de qualquer exposição; não usar a pasta `radarialabs/` inteira como build output, pois contém documentos e relatórios de edição pública.
 - Procedimento e critérios: [seguranca-homologacao-etapa4-2.md](seguranca-homologacao-etapa4-2.md).
 - Nenhum código de publicação, hospedagem ou banco de produção foi modificado.
+
+## Atualização 08/12 — aprovação offline e bloqueio de hospedagem
+
+O editor relatou execução bem-sucedida dos 16 testes de `test_private_*.py`, conferência de 11 arquivos fictícios e pacote offline com 13 arquivos na cópia do Codex no commit `b5306bea...`. Registro: [resultado-homologacao-offline-2026-12-08.md](resultado-homologacao-offline-2026-12-08.md). Foi adicionado `radarialabs/.gitignore` para ignorar `__pycache__` sem remover arquivos locais. **Próximo gate: autenticação e teste anônimo de hostname real; não criar site acessível sem Access previamente configurado e autorizado.**
