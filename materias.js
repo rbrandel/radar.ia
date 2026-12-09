@@ -19,6 +19,7 @@
         guia: { nome: 'Guia prático', emoji: '🛠️', de: '#047857', ate: '#0f766e', texto: '#a7f3d0' },
         novidade: { nome: 'Novidade', emoji: '📰', de: '#b45309', ate: '#c2410c', texto: '#fde68a' },
         analise: { nome: 'Análise', emoji: '🔎', de: '#1d4ed8', ate: '#4338ca', texto: '#bfdbfe' },
+        'analises-insights': { nome: 'Radar IA — Análises & Insights', emoji: '💡', de: '#1d4ed8', ate: '#0f766e', texto: '#bfdbfe' },
         bastidores: { nome: 'Bastidores', emoji: '🎬', de: '#9d174d', ate: '#6d28d9', texto: '#fbcfe8' }
     };
     function categoria(id) {
