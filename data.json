@@ -1,6 +1,6 @@
 {
-  "edicao": "6 de Dezembro de 2026",
-  "data_checagem": "2026-12-06",
+  "edicao": "13 de Dezembro de 2026",
+  "data_checagem": "2026-12-13",
   "categorias": [
     {
       "id": "modelos",
@@ -179,6 +179,186 @@
   },
   "lancamentos": [
     {
+      "d": "2026-12-11",
+      "n": "Embrapii e MCTI — IA industrial (anúncio)",
+      "o": "Embrapii / MCTI",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "nao-informada",
+      "s": "Anúncio de centro de competência em IA industrial com investimento previsto de até R$ 60 milhões e operação planejada até novembro de 2030. Não é lançamento de ferramenta.",
+      "a": "Oportunidade de pesquisa aplicada e formação de talentos industriais.",
+      "t": "Acompanhe chamadas oficiais e identifique problemas de produtividade mensuráveis.",
+      "f": {
+        "n": "Embrapii / MCTI — anúncio oficial",
+        "u": "https://embrapii.org.br/embrapii-e-mcti-investem-r-60-milhoes-em-novo-centro-de-competencia-em-inteligencia-artificial-para-produtividade-industrial/"
+      }
+    },
+    {
+      "d": "2026-12-11",
+      "n": "GPT-6.3 Astra",
+      "o": "OpenAI",
+      "c": "modelos",
+      "p": "dev",
+      "l": "proprietario",
+      "s": "Novo modelo na API para programação, pesquisa e análise. A API Responses incorpora áudio, leitura de vídeo e raciocínio persistente em beta.",
+      "a": "Possibilidade de delegar tarefas complexas, com supervisão. A documentação de segurança alerta para ações sem autorização.",
+      "t": "Teste em um repositório descartável, com permissões mínimas e revisão humana.",
+      "f": {
+        "n": "OpenAI — anúncio oficial",
+        "u": "https://help.openai.com/pt-br/articles/9624314-model-release-notes"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "Assistentes GOV.BR — MEI e INSS",
+      "o": "MGI / GOV.BR",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "nao-informada",
+      "s": "Anúncio de assistentes para cadastro de MEIs no Contrata+Brasil via WhatsApp e piloto de reagendamento de perícias do INSS.",
+      "a": "Possível redução de etapas no atendimento público.",
+      "t": "Consulte os canais oficiais e confirme disponibilidade; não envie dados pessoais a canais não verificados.",
+      "f": {
+        "n": "MGI / GOV.BR — anúncio oficial",
+        "u": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-apresenta-novas-medidas-que-ampliam-o-alcance-da-estrategia-digital-e-reforcam-a-soberania-nacional/"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "Cortex Framework 7.1",
+      "o": "Google Cloud",
+      "c": "agentes",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Atualização para conectar contexto empresarial de ERP, CRM e dados operacionais a agentes. O Operational Data Engine tem programa de prévia.",
+      "a": "Pode facilitar integração industrial com dados governados.",
+      "t": "Mapeie fontes e permissões em um cenário fictício antes de conectar sistemas reais.",
+      "f": {
+        "n": "Google Cloud — anúncio oficial",
+        "u": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-cortex-framework-ground-gemini-agents-faster"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "SynthID Detector e C2PA",
+      "o": "Google",
+      "c": "video",
+      "p": "criativo",
+      "l": "nao-informada",
+      "s": "Detector passa a consultar credenciais C2PA e marcas SynthID; Verify AI API chega à disponibilidade geral para imagens.",
+      "a": "Oferece sinais de procedência, sem garantir autenticidade absoluta.",
+      "t": "Compare arquivos com e sem credenciais e não trate ausência de marca como prova de origem humana.",
+      "f": {
+        "n": "Google — anúncio oficial",
+        "u": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "ZAYA1.5-8B-Diffusion",
+      "o": "Zyphra",
+      "c": "modelos",
+      "p": "dev",
+      "l": "aberto",
+      "s": "Modelo de pesos abertos voltado a programação e agentes, com técnica de decodificação especulativa.",
+      "a": "Possível redução do tempo de inferência; resultados dependem da infraestrutura.",
+      "t": "Compare latência e acertos em tarefas pequenas, verificando licença e requisitos.",
+      "f": {
+        "n": "Zyphra — anúncio oficial",
+        "u": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "Lumo Code e API",
+      "o": "Proton",
+      "c": "agentes",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Ferramenta de programação com código aberto e API do Lumo. A ferramenta lê e modifica arquivos e apresenta alterações para revisão.",
+      "a": "Pode apoiar desenvolvimento com foco em privacidade; código aberto do cliente não implica modelo aberto.",
+      "t": "Revise licença, tratamento de dados e diferenças de código em um projeto fictício.",
+      "f": {
+        "n": "Proton — anúncio oficial",
+        "u": "https://proton.me/pt/blog/lumo-code-api"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "Gemini Transcribe 1 e Live 1",
+      "o": "Google",
+      "c": "voz",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Modelos de reconhecimento de fala para gravações e transmissão em tempo real.",
+      "a": "Possível aplicação em acessibilidade e documentação técnica.",
+      "t": "Compare transcrições de áudios autorizados em português e meça erros.",
+      "f": {
+        "n": "Google — anúncio oficial",
+        "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      }
+    },
+    {
+      "d": "2026-12-10",
+      "n": "Muse para PMEs",
+      "o": "Meta",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "nao-informada",
+      "s": "Novas habilidades e conectores para pequenas empresas, distintos da chegada do Muse ao Brasil em 03/12. Testes de planos profissionais foram anunciados para as próximas semanas.",
+      "a": "Pode aproximar marketing e operações, mantendo aprovação humana.",
+      "t": "Simule uma campanha com dados fictícios, sem autorizar gastos ou publicações.",
+      "f": {
+        "n": "Meta — anúncio oficial",
+        "u": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+      }
+    },
+    {
+      "d": "2026-12-09",
+      "n": "Gemini Minis (prévia)",
+      "o": "Google",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "nao-informada",
+      "s": "Agentes especializados anunciados em prévia para atividades recorrentes no ambiente empresarial Gemini.",
+      "a": "Podem apoiar coordenação de equipes e relatórios.",
+      "t": "Verifique elegibilidade e simule um relatório semanal com dados fictícios e acesso mínimo.",
+      "f": {
+        "n": "Google — anúncio oficial",
+        "u": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+      }
+    },
+    {
+      "d": "2026-12-08",
+      "n": "Nano Banana 3",
+      "o": "Google",
+      "c": "video",
+      "p": "criativo",
+      "l": "nao-informada",
+      "s": "Nova geração de IA visual com controles de edição e consistência de imagens.",
+      "a": "Pode apoiar materiais didáticos e comunicação visual.",
+      "t": "Compare três edições de uma imagem própria e revise detalhes e direitos de uso.",
+      "f": {
+        "n": "Google — anúncio oficial",
+        "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      }
+    },
+    {
+      "d": "2026-12-07",
+      "n": "Cohere Transcribe 2 e Nano",
+      "o": "Cohere",
+      "c": "voz",
+      "p": "dev",
+      "l": "aberto",
+      "s": "Família de modelos de reconhecimento de fala com pesos abertos, incluindo variante compacta Nano.",
+      "a": "Possibilidade de transcrição em infraestrutura própria.",
+      "t": "Verifique suporte ao português e compare erros e recursos de execução com áudio autorizado.",
+      "f": {
+        "n": "Cohere — anúncio oficial",
+        "u": "https://cohere.com/blog/transcribe-2"
+      }
+    },
+    {
       "d": "2026-12-03",
       "n": "Meta Muse chega ao Brasil em português",
       "o": "Meta",
@@ -266,141 +446,6 @@
       "f": {
         "n": "Cognition (blog)",
         "u": "https://cognition.com/blog/swe-2-1"
-      }
-    },
-    {
-      "d": "2026-11-19",
-      "n": "FastFrames-L",
-      "o": "Apple",
-      "c": "video",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Modelo de texto para vídeo da Apple, com 14 bilhões de parâmetros. Usa difusão de vídeo autorregressiva em duas etapas e gera vídeos em 480p (832 por 480 pixels, 81 quadros a 16 quadros por segundo). Os pesos e a implementação estão no Hugging Face. A página oficial registra a publicação pública do repositório em 19/11; item mantido como reserva recente, não como lançamento novo da janela semanal.",
-      "a": "Exige Linux x86-64, GPU NVIDIA e driver compatível com CUDA 12.8. A página não informa a memória necessária nem a latência do modelo L. A tag de licença é apple-amlr.",
-      "t": "Com GPU NVIDIA, siga o guia do repositório: instale as dependências, baixe os checkpoints e gere um vídeo com o modelo ff-l usando um prompt próprio. Compare o resultado e o tempo de geração com o modelo de vídeo que você já usa.",
-      "f": {
-        "n": "Hugging Face (repositório oficial da Apple)",
-        "u": "https://huggingface.co/apple/FastFrames-L"
-      }
-    },
-    {
-      "d": "2026-11-19",
-      "n": "GPT-Live-1.1",
-      "o": "OpenAI",
-      "c": "voz",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Modelo de voz da OpenAI que ouve enquanto fala, para conversas em vários idiomas. Segundo a página do modelo, transcreve a fala com mais precisão e mantém sotaque e voz mais consistentes entre idiomas do que o GPT-Live-1. Aceita streaming e chamada de funções e permite delegar ao backend as tarefas que exigem raciocínio ou ferramentas. Está na API como gpt-live-1.1.",
-      "a": "A sessão ativa custa US$ 0,05 por minuto. O modo em espera, que vale em sessões WebRTC enquanto a inferência está pausada, custa US$ 0,02 por minuto. O uso do modelo de backend e das ferramentas é cobrado à parte. A página não traz data nem lista de idiomas.",
-      "t": "Monte uma sessão de teste com um roteiro curto no idioma que você usa. Peça que o agente repita um número de pedido e um código soletrado, e troque de idioma no meio da conversa para ver se sotaque e voz se mantêm. Deixe a sessão em silêncio por alguns minutos e compare o custo ativo com o de espera.",
-      "f": {
-        "n": "OpenAI (documentação)",
-        "u": "https://developers.openai.com/api/docs/models/gpt-live-1.1"
-      }
-    },
-    {
-      "d": "2026-11-19",
-      "n": "Hy4 Flash",
-      "o": "Tencent",
-      "c": "modelos",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Modelo de mistura de especialistas da Tencent com pesos para baixar: 220 bilhões de parâmetros no total e cerca de 12 bilhões ativos por token. Aceita texto e imagem, gera texto e tem contexto de 1 milhão de tokens. Os pesos estão no Hugging Face, no ModelScope e no GitCode, nas versões instruct, FP8 e base, e há uma versão GGUF para apps compatíveis com llama.cpp.",
-      "a": "A licença é a Tencent Hy License, própria da Tencent: leia o arquivo LICENSE antes de usar em produto. A página não informa a GPU necessária nem a data de lançamento; a data acima é a da notícia da abertura dos pesos. Os comparativos são da própria Tencent.",
-      "t": "Confira primeiro os requisitos de memória, porque a página não informa a GPU necessária. Com uma máquina de várias GPUs, rode a versão FP8 com vLLM ou SGLang, como nos exemplos da página. Teste um pedido seu com texto e imagem e compare o resultado com o modelo que você usa hoje.",
-      "f": {
-        "n": "Hugging Face (Tencent)",
-        "u": "https://huggingface.co/tencent/Hy4-flash"
-      }
-    },
-    {
-      "d": "2026-11-18",
-      "n": "Voice Isolator",
-      "o": "Inworld",
-      "c": "voz",
-      "p": "dev",
-      "l": "aberto",
-      "s": "Modelo da Inworld para remover ruído de fundo preservando a voz, incluindo timbre, respirações e risadas. Oferece dois checkpoints de 48 kHz: um para gravações existentes e outro para streaming em tempo real, com 20 ms de antecipação. O código e os pesos são disponibilizados sob Apache 2.0.",
-      "a": "A página da Inworld informa que o benchmark VIBE é privado e foi criado pela própria empresa; portanto, seus comparativos são dados do fornecedor. O modelo remove ruído, mas não restaura microfones ruins nem frequências ausentes. A página não informa tamanho do modelo nem preço de API.",
-      "t": "Instale com pip install inworld-voice-isolation e teste voice-isolate ruidoso.wav limpo.wav em uma gravação própria. Compare o áudio tratado com o original e avalie se o timbre e as respirações foram preservados. Para o modo em tempo real, consulte as opções de streaming do projeto.",
-      "f": {
-        "n": "Inworld (blog)",
-        "u": "https://inworld.ai/blog/introducing-voice-isolator"
-      }
-    },
-    {
-      "d": "2026-11-18",
-      "n": "Atlas AI e séries temporais (versão Q4 2026)",
-      "o": "Cognite",
-      "c": "agentes",
-      "p": "negocios",
-      "l": "nao-informada",
-      "s": "Versão do quarto trimestre da plataforma de dados industriais da Cognite, centrada no Atlas AI. Traz um novo agente padrão, em prévia privada, que responde sobre a frota de ativos e entrega relatórios e arquivos, e um agente com \"computador\" que analisa diagramas P&ID e imagens e faz cálculos, em prévia pública e só no Azure. Para dados de sensores, chegam séries temporais de estado e preenchimento de lacunas.",
-      "a": "O preenchimento de lacunas reconstrói sinais comprimidos de historiadores na hora da consulta e mantém as falhas de sensor visíveis. Há conector com o Grafana e com o Microsoft Copilot, em prévia pública. A página não informa preço nem licença, e os ganhos de tempo citados são da própria Cognite.",
-      "t": "Escolha um ativo seu com sensor e histórico e teste um recurso que já está em produção, como as séries temporais de estado, que calculam duração, transições e contagem de cada estado. Veja nas notas completas (docs.cognite.com/cdf/whatsnew) o que exige Atlas AI ou Azure antes de planejar o uso.",
-      "f": {
-        "n": "Cognite Hub",
-        "u": "https://hub.cognite.com/product-updates-494/q4-2026-product-release-industrial-intelligence-ready-for-work-7193"
-      }
-    },
-    {
-      "d": "2026-11-18",
-      "n": "Gemini 4 Neon",
-      "o": "Google",
-      "c": "modelos",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Modelo intermediário da família Gemini 4, entre o Carbon, para os projetos longos mais difíceis, e o Hydrogen, para a execução rápida do dia a dia. Tem contexto de 1 milhão de tokens. Está no Google AI Studio, na API Gemini paga, no Antigravity e no app Gemini para assinantes Google AI Pro e Ultra, e no Gemini for business.",
-      "a": "Na API, custa US$ 3 por milhão de tokens de entrada e US$ 15 de saída. Segundo o Google, custa 32% menos por tarefa que o Carbon no nível de raciocínio alto, que é o padrão. Os rankings e os resultados de testes citados na página são do próprio Google.",
-      "t": "No Google AI Studio, pegue uma tarefa de programação que você já fez e rode o mesmo pedido no Neon e no Hydrogen. Compare tempo, tokens gastos e acerto e estime o custo por tarefa com o preço de cada um (US$ 3 e US$ 15 no Neon). Use o resultado para decidir quando o Hydrogen basta.",
-      "f": {
-        "n": "Google (blog)",
-        "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
-      }
-    },
-    {
-      "d": "2026-11-18",
-      "n": "GPT-6.2 Astra e GPT-6.2 Sol",
-      "o": "OpenAI",
-      "c": "modelos",
-      "p": "dev",
-      "l": "nao-informada",
-      "s": "Dois modelos novos da OpenAI. O Astra é indicado para os projetos mais difíceis, e o Sol, para o trabalho do dia a dia, sucedendo o GPT-6.1 Sol. Estão no ChatGPT Work e no Codex para usuários Plus, Pro, Enterprise e Edu e na API, como gpt-6.2-astra e gpt-6.2-sol, ambos com o modo Ultrafast.",
-      "a": "Na API, o Astra custa US$ 8 por milhão de tokens de entrada e US$ 40 de saída; o Sol, US$ 2 e US$ 10. Os comparativos da página são da própria OpenAI, e ela não informa o tamanho do contexto. A página não traz data; a de 18/11 vem da cobertura do lançamento.",
-      "t": "Escolha de 5 a 10 pedidos reais seus, como corrigir um bug ou resumir um contrato, e rode os mesmos no Sol e no modelo que você usa hoje. Anote acertos, tokens gastos e custo por tarefa. Teste o Astra só onde o Sol falhar, porque ele custa quatro vezes mais por token.",
-      "f": {
-        "n": "OpenAI",
-        "u": "https://openai.com/index/introducing-gpt-6-2-astra-sol"
-      }
-    },
-    {
-      "d": "2026-11-17",
-      "n": "HeyGen Avatar 6",
-      "o": "HeyGen",
-      "c": "video",
-      "p": "criativo",
-      "l": "nao-informada",
-      "s": "Modelo de avatar da HeyGen que gera vídeo de uma pessoa falando a partir de um roteiro ou de um áudio, com gestos que seguem o contexto e o tom da fala. O avatar sai de cerca de 30 segundos de vídeo, e a geração é em 2K. Os avatares pessoais que já existem passam a usar o Avatar 6 sem nova gravação.",
-      "a": "O primeiro vídeo é grátis e sem cartão. Depois o uso é por créditos, com planos a partir de US$ 29 por mês por 600 créditos, segundo a página do modelo. Avatares realistas de pessoas exigem verificação de identidade ao vivo e consentimento. Os testes de realismo são da própria HeyGen.",
-      "t": "Gere o vídeo grátis com um roteiro seu de 30 segundos, sem usar a imagem de outra pessoa sem autorização. Grave o áudio em vez de digitar o texto e veja se os gestos acompanham o tom da fala. Antes de publicar, confira lábios e gestos e decida se vai avisar que o vídeo foi feito com IA.",
-      "f": {
-        "n": "HeyGen",
-        "u": "https://www.heygen.com/models/heygen-avatar-6"
-      }
-    },
-    {
-      "d": "2026-11-17",
-      "n": "Multiagent no Perplexity Computer",
-      "o": "Perplexity",
-      "c": "agentes",
-      "p": "negocios",
-      "l": "nao-informada",
-      "s": "Nível de esforço acima do Ultra no Perplexity Computer, para os trabalhos mais complexos. Um agente líder, o Claude Fable 5.2, planeja a tarefa e distribui partes a até 16 agentes que rodam em paralelo com modelos diferentes, trocam resultados e conferem o trabalho uns dos outros. A equipe padrão reúne Opus 5.5, GPT 6.1 Sol e Gemini 4 Carbon.",
-      "a": "Está disponível para todos os assinantes do Perplexity Max na web. A página não informa o preço nem o consumo de créditos e não traz números de desempenho.",
-      "t": "Se você tem o Perplexity Max, escolha uma tarefa que cruze várias fontes, como comparar fornecedores com preço e prazo, e rode no esforço Ultra e no Multiagent. Compare qualidade, tempo e consumo de créditos e confira cada número do relatório na fonte antes de usar.",
-      "f": {
-        "n": "Perplexity (blog)",
-        "u": "https://www.perplexity.ai/hub/blog/introducing-computer-multiagent"
       }
     }
   ],
