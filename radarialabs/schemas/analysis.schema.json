@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radar IA Labs — análises independentes ChatGPT e Claude (contrato do painel)",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 500,
+  "items": {
+    "type": "object",
+    "required": [
+      "candidate_id",
+      "provider",
+      "summary",
+      "verification",
+      "recommendation",
+      "scores",
+      "evidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "candidate_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120
+      },
+      "provider": {
+        "type": "string",
+        "enum": [
+          "chatgpt",
+          "claude"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 5000
+      },
+      "verification": {
+        "type": "string",
+        "enum": [
+          "nao_verificado",
+          "parcial",
+          "verificado"
+        ]
+      },
+      "recommendation": {
+        "type": "string",
+        "enum": [
+          "acompanhar",
+          "testar",
+          "descartar",
+          "verificar"
+        ]
+      },
+      "scores": {
+        "type": "object",
+        "required": [
+          "impacto",
+          "aplicabilidade",
+          "evidencia",
+          "novidade"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "impacto": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "aplicabilidade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "evidencia": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          },
+          "novidade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "evidence": {
+        "type": "array",
+        "maxItems": 30,
+        "items": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        }
+      }
+    }
+  }
+}
