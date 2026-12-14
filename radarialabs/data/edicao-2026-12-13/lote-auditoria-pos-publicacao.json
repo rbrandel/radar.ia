@@ -1,0 +1,144 @@
+{
+  "sample_only": false,
+  "publication_enabled": false,
+  "purpose": "auditoria_editorial_pos_publicacao",
+  "source": "novos-2026-12-13.json @ 3e3f02d5eac90bccc436ab7e898b40a6b4f5f31b",
+  "editorial_window": {
+    "start": "2026-12-07",
+    "end": "2026-12-13"
+  },
+  "candidates": [
+    {
+      "id": "RADAR-20261213-001",
+      "title": "GPT-6.3 Astra",
+      "source_url": "https://help.openai.com/pt-br/articles/9624314-model-release-notes",
+      "source_type": "primary",
+      "published_on": "2026-12-11",
+      "category": "modelos",
+      "summary": "Novo modelo na API para programação, pesquisa e análise. A API Responses incorpora áudio, leitura de vídeo e raciocínio persistente em beta.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-002",
+      "title": "Embrapii e MCTI — IA industrial (anúncio)",
+      "source_url": "https://embrapii.org.br/embrapii-e-mcti-investem-r-60-milhoes-em-novo-centro-de-competencia-em-inteligencia-artificial-para-produtividade-industrial/",
+      "source_type": "primary",
+      "published_on": "2026-12-11",
+      "category": "agentes",
+      "summary": "Anúncio de centro de competência em IA industrial com investimento previsto de até R$ 60 milhões e operação planejada até novembro de 2030. Não é lançamento de ferramenta.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-003",
+      "title": "Muse para PMEs",
+      "source_url": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "agentes",
+      "summary": "Novas habilidades e conectores para pequenas empresas, distintos da chegada do Muse ao Brasil em 03/12. Testes de planos profissionais foram anunciados para as próximas semanas.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-004",
+      "title": "Gemini Transcribe 1 e Live 1",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "voz",
+      "summary": "Modelos de reconhecimento de fala para gravações e transmissão em tempo real.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-005",
+      "title": "Lumo Code e API",
+      "source_url": "https://proton.me/pt/blog/lumo-code-api",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "agentes",
+      "summary": "Ferramenta de programação com código aberto e API do Lumo. A ferramenta lê e modifica arquivos e apresenta alterações para revisão.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-006",
+      "title": "ZAYA1.5-8B-Diffusion",
+      "source_url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "modelos",
+      "summary": "Modelo de pesos abertos voltado a programação e agentes, com técnica de decodificação especulativa.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-007",
+      "title": "SynthID Detector e C2PA",
+      "source_url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "video",
+      "summary": "Detector passa a consultar credenciais C2PA e marcas SynthID; Verify AI API chega à disponibilidade geral para imagens.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-008",
+      "title": "Cortex Framework 7.1",
+      "source_url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-cortex-framework-ground-gemini-agents-faster",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "agentes",
+      "summary": "Atualização para conectar contexto empresarial de ERP, CRM e dados operacionais a agentes. O Operational Data Engine tem programa de prévia.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-009",
+      "title": "Assistentes GOV.BR — MEI e INSS",
+      "source_url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-apresenta-novas-medidas-que-ampliam-o-alcance-da-estrategia-digital-e-reforcam-a-soberania-nacional/",
+      "source_type": "primary",
+      "published_on": "2026-12-10",
+      "category": "agentes",
+      "summary": "Anúncio de assistentes para cadastro de MEIs no Contrata+Brasil via WhatsApp e piloto de reagendamento de perícias do INSS.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-010",
+      "title": "Gemini Minis (prévia)",
+      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_type": "primary",
+      "published_on": "2026-12-09",
+      "category": "agentes",
+      "summary": "Agentes especializados anunciados em prévia para atividades recorrentes no ambiente empresarial Gemini.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-011",
+      "title": "Nano Banana 3",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "source_type": "primary",
+      "published_on": "2026-12-08",
+      "category": "video",
+      "summary": "Nova geração de IA visual com controles de edição e consistência de imagens.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    },
+    {
+      "id": "RADAR-20261213-012",
+      "title": "Cohere Transcribe 2 e Nano",
+      "source_url": "https://cohere.com/blog/transcribe-2",
+      "source_type": "primary",
+      "published_on": "2026-12-07",
+      "category": "voz",
+      "summary": "Família de modelos de reconhecimento de fala com pesos abertos, incluindo variante compacta Nano.",
+      "status": "under_review",
+      "notes": "Auditoria retroativa da edição já publicada em 13/12. Data e alegações vêm do catálogo e requerem rechecagem independente na fonte; NÃO republicar nem modificar a main."
+    }
+  ]
+}
