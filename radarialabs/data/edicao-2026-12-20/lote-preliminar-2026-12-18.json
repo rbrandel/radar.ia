@@ -1,0 +1,54 @@
+{
+  "sample_only": false,
+  "publication_enabled": false,
+  "edition": "2026-12-20",
+  "selection_status": "preliminar_sem_decisao_editorial",
+  "collected_at": "2026-12-18",
+  "source_context": "Fontes oficiais de 14–17/12; datas lidas dos anúncios, pendente checagem independente ChatGPT/Claude e revisão humana.",
+  "candidates": [
+    {
+      "id": "RADAR-20261220-001",
+      "title": "OpenAI Skydive — controle do computador em tempo real",
+      "source_url": "https://openai.com/index/meet-skydive/",
+      "source_type": "primary",
+      "published_on": "2026-12-14",
+      "status": "under_review",
+      "category": "agentes",
+      "summary": "A OpenAI anunciou Skydive em 14/12, interface de controle do computador por voz ou texto via app ChatGPT para macOS. Conferir disponibilidade por plano/região, condições de segurança e diferenciar alegações de desempenho de testes independentes.",
+      "notes": "Candidato para lançamento curto ou análise aplicada. Vantagem principal anunciada é velocidade de interação; números são do fornecedor. Comparar com experiência de computer use anterior."
+    },
+    {
+      "id": "RADAR-20261220-002",
+      "title": "Google Gemini Agent — assistente pessoal proativo",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source_type": "primary",
+      "published_on": "2026-12-14",
+      "status": "under_review",
+      "category": "agentes",
+      "summary": "Google apresentou em 14/12 novo agente pessoal no Gemini para tarefas em aplicativos e web. Disponibilidade inicial anunciada para EUA, Canadá, Austrália e Coreia do Sul; Gemini Live tem expansão global distinta.",
+      "notes": "Importante: edição 13/12 já incluiu Gemini Minis e Gemini Agent para empresas em 09/12; verificar que lançamento de 14/12 é produto/escopo consumer distinto, sem contar duplicado. Brasil não listado no início."
+    },
+    {
+      "id": "RADAR-20261220-003",
+      "title": "Anthropic + Arm — avanço no Model Hardware Standard",
+      "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source_type": "primary",
+      "published_on": "2026-12-16",
+      "status": "under_review",
+      "category": "agentes",
+      "summary": "Anthropic informou em 16/12 avanços com Arm e HHMI Janelia no Model Hardware Standard para agentes operarem sensores, robôs e outros dispositivos físicos com limites definidos. O padrão continua em research preview.",
+      "notes": "Potencial editorial para indústria/manufatura. Não apresentar MHS como padrão lançado em 16/12: é atualização de uma iniciativa anterior. Reexaminar segurança industrial, evidência e maturidade."
+    },
+    {
+      "id": "RADAR-20261220-004",
+      "title": "Anthropic Claude Conjectures — hipóteses científicas assistidas por agentes",
+      "source_url": "https://www.anthropic.com/conjectures",
+      "source_type": "primary",
+      "published_on": "2026-12-17",
+      "status": "under_review",
+      "category": "agentes",
+      "summary": "Anthropic publicou em 17/12 catálogo de hipóteses candidatas obtidas por equipes de agentes aplicados a dados públicos de genômica, com ferramentas e pesquisa associadas. Hipóteses não equivalem a descobertas validadas.",
+      "notes": "Avaliar como candidata à seção Análises & Insights, ou lançamento curto apenas se houver recurso público concreto distinto. Diferenciar hipóteses, evidências preliminares e resultados reproduzíveis."
+    }
+  ]
+}
