@@ -1,0 +1,92 @@
+{
+  "edition": "2026-12-20",
+  "selection_approved_by_editor": true,
+  "selection_approval_scope": "pauta_dos_quatro_candidatos_com_ressalvas",
+  "draft_only": true,
+  "editorial_texts_approved_for_simulation": false,
+  "publication_enabled": false,
+  "publication_authorized": false,
+  "created_on": "2026-12-19",
+  "sources": "Comunicados oficiais de OpenAI, Google, Anthropic; confirmação de 19/12/2026",
+  "editorial_warnings": "Todos os quatro itens foram classificados em agentes. Revisar diversidade da edição, eventual acréscimo e duplicatas antes de autorizar publicação.",
+  "items_for_review": [
+    {
+      "d": "2026-12-14",
+      "n": "OpenAI Skydive: IA controla aplicativos por voz ou texto",
+      "o": "OpenAI",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "proprietario",
+      "s": "Anunciado em 14/12, o Skydive executa ações no computador a partir de comandos por voz ou texto no app desktop do ChatGPT. Estreou no macOS e passou a oferecer suporte ao Windows em 18/12. Acesso condicionado a plano e região; a oferta promocional para usuários elegíveis é temporária.",
+      "a": "Pode apoiar tarefas de escritório e demonstrações de software, com o usuário supervisionando cliques, alterações e mensagens. Ganhos de velocidade divulgados são medições da própria OpenAI.",
+      "t": "Confira no aplicativo se sua conta é elegível. Em ambiente de testes, sem dados de clientes, peça uma tarefa de 5 passos e registre duração, intervenções e erros. Revise toda ação sensível antes de confirmar.",
+      "f": {
+        "n": "OpenAI — Meet Skydive",
+        "u": "https://openai.com/index/meet-skydive/"
+      }
+    },
+    {
+      "d": "2026-12-14",
+      "n": "Gemini Agent: Google apresenta assistente pessoal proativo",
+      "o": "Google",
+      "c": "agentes",
+      "p": "negocios",
+      "l": "proprietario",
+      "s": "O Google anunciou em 14/12 um agente pessoal no aplicativo Gemini para organizar tarefas, agenda e e-mails em uma conversa contínua. O lançamento inicial abrange EUA, Canadá, Austrália e Coreia do Sul, sem o Brasil. A expansão global do Gemini Live é distinta desse lançamento.",
+      "a": "A proposta antecipa assistentes que acompanham compromissos e executam tarefas entre aplicativos. No Brasil, a utilidade imediata depende da liberação regional do agente.",
+      "t": "Consulte a página oficial de disponibilidade antes de testar. Enquanto não houver acesso no Brasil, mapeie um fluxo de agenda e e-mails que poderia ser delegado a um agente, com etapas de autorização humana.",
+      "f": {
+        "n": "Google — New Gemini agent",
+        "u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+      }
+    },
+    {
+      "d": "2026-12-16",
+      "n": "Anthropic e Arm ampliam o Model Hardware Standard",
+      "o": "Anthropic / Arm",
+      "c": "agentes",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Em 16/12, Anthropic e Arm detalharam a expansão do Model Hardware Standard (MHS), especificação para conectar agentes a sensores e robôs sob limites por dispositivo. É evolução de iniciativa anterior, ainda em prévia de pesquisa; a disponibilização ampla como código aberto está em preparação.",
+      "a": "Aponta caminhos para interoperabilidade entre agentes e equipamentos na manufatura e na pesquisa, mas não representa tecnologia industrial homologada para uso indiscriminado.",
+      "t": "Explore o conceito em simulação de sensores e robôs, com limites de operação definidos. Não conecte agentes a equipamentos reais sem avaliação de riscos, intertravamentos e supervisão de especialistas.",
+      "f": {
+        "n": "Anthropic — MHS with Arm",
+        "u": "https://www.anthropic.com/news/model-hardware-standard-arm"
+      }
+    },
+    {
+      "d": "2026-12-17",
+      "n": "Claude Conjectures: agentes investigam hipóteses em biologia",
+      "o": "Anthropic",
+      "c": "agentes",
+      "p": "dev",
+      "l": "nao-informada",
+      "s": "Em 17/12, a Anthropic apresentou Claude Conjectures, catálogo aberto de centenas de conjecturas em biologia produzidas com apoio de agentes e revisão humana. A empresa relata evidências experimentais preliminares para quatro casos; as conjecturas ainda requerem confirmação científica.",
+      "a": "Mostra como agentes podem ampliar a exploração de dados científicos e apoiar ensino de investigação. Conjecturas com evidências não equivalem a descobertas validadas ou reproduzidas externamente.",
+      "t": "Abra o catálogo e escolha uma conjectura. Separe a alegação, os dados citados, o tipo de evidência e o experimento necessário para testá-la. Use como exercício de pensamento crítico, não como resultado científico consolidado.",
+      "f": {
+        "n": "Anthropic — Claude Conjectures",
+        "u": "https://www.anthropic.com/conjectures"
+      }
+    }
+  ],
+  "review_notes": [
+    {
+      "candidate_id": "RADAR-20261220-001",
+      "caveat": "Windows incluído em atualização de 18/12; ofertas e limites variam conforme plano/região; desempenho é alegação do fabricante."
+    },
+    {
+      "candidate_id": "RADAR-20261220-002",
+      "caveat": "Não disponível inicialmente no Brasil; distinguir do Gemini Minis empresarial da edição anterior."
+    },
+    {
+      "candidate_id": "RADAR-20261220-003",
+      "caveat": "Atualização de projeto existente, em research preview; padrão ainda não liberado amplamente sob licença aberta; segurança industrial não homologada."
+    },
+    {
+      "candidate_id": "RADAR-20261220-004",
+      "caveat": "Catálogo científico de conjecturas sujeitas a validação; não chamar descoberta comprovada; licença da plataforma não declarada."
+    }
+  ]
+}
