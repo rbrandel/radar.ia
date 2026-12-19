@@ -3,7 +3,7 @@
   "selection_approved_by_editor": true,
   "selection_approval_scope": "pauta_dos_quatro_candidatos_com_ressalvas",
   "draft_only": true,
-  "editorial_texts_approved_for_simulation": false,
+  "editorial_texts_approved_for_simulation": true,
   "publication_enabled": false,
   "publication_authorized": false,
   "created_on": "2026-12-19",
@@ -88,5 +88,6 @@
       "candidate_id": "RADAR-20261220-004",
       "caveat": "Catálogo científico de conjecturas sujeitas a validação; não chamar descoberta comprovada; licença da plataforma não declarada."
     }
-  ]
+  ],
+  "editorial_texts_approval_context": "Usuário respondeu 'De acordo, pode seguir' à proposta de seguir com os quatro textos e passar à simulação. Aprovação limitada aos textos para simulação; publicação não autorizada."
 }
