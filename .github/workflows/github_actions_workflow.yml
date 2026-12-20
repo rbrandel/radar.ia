@@ -1,58 +1,92 @@
 name: Atualização Semanal do Radar de IA
 
-# Como funciona: você (ou o Claude) coloca na raiz do repositório um arquivo novos-AAAA-MM-DD.json
-# com os lançamentos da semana. Todo domingo, 08:00 em Brasília, este fluxo junta o arquivo ao data.json,
-# apaga o novos-*.json já usado e publica o resultado. Sem arquivo novos-*.json, nada muda.
 on:
   schedule:
-    - cron: '0 11 * * 0'   # domingo, 11:00 UTC = 08:00 em Brasília
-  workflow_dispatch:       # também dá para rodar à mão, na aba Actions
+    - cron: '0 11 * * 0'  # domingo, 08:00 BRT (UTC-3)
+    - cron: '7,17,37 11 * * 0'
+    - cron: '7 12,13,16,22 * * 0'
+    - cron: '17 11 * * 1'  # auditoria independente na segunda, 08:17 BRT
+  push:
+    branches: [main]
+    paths:
+      - 'publicacao/aprovacoes/*.json'
+      - 'novos-*.json'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'publicar_radar.py'
+      - 'tests/test_publicar_radar.py'
+      - 'mesclar.py'
+      - '.github/workflows/github_actions_workflow.yml'
 
 permissions:
-  contents: write
+  contents: read
 
-concurrency:
-  group: radar-atualizacao
-  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
 
 jobs:
-  update-radar:
+  homologar:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
     runs-on: ubuntu-latest
-
     steps:
-      - name: Baixar o repositório
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Testar sem publicar
+        run: python3 -m unittest discover -s tests -p 'test_publicar_radar.py' -v
 
-      - name: Juntar os lançamentos da semana
+  update-radar:
+    if: github.ref == 'refs/heads/main' && ((github.event_name == 'schedule' && github.event.schedule != '17 11 * * 1') || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: radar-atualizacao
+      cancel-in-progress: false
+    steps:
+      - name: Baixar a main atual
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Testes do portão editorial
+        run: python3 -m unittest discover -s tests -p 'test_publicar_radar.py' -v
+      - name: Validar aprovação e processar somente a edição de hoje
+        run: python3 publicar_radar.py
+      - name: Publicar as alterações autorizadas
         run: |
-          shopt -s nullglob
-          arquivos=(novos-*.json)
-          if [ ${#arquivos[@]} -eq 0 ]; then
-            echo "Nenhum arquivo novos-*.json encontrado. Nada a fazer."
+          set -euo pipefail
+          if git diff --quiet && git diff --cached --quiet; then
+            echo "Nenhuma alteração para publicar."
             exit 0
           fi
-          # Em ordem de nome (a data vai no nome), do mais antigo ao mais novo.
-          # Se algum arquivo tiver erro, o mesclar.py não grava nada e este passo falha.
-          while IFS= read -r arquivo; do
-            echo "Processando $arquivo"
-            python3 mesclar.py "$arquivo"
-            rm -f "$arquivo"
-          done < <(printf '%s\n' "${arquivos[@]}" | sort)
-
-      - name: Publicar as alterações
-        run: |
           git config user.name "Radar de IA (automático)"
           git config user.email "actions@users.noreply.github.com"
-          git add -A
-          if git diff --staged --quiet; then
-            echo "Nenhuma alteração para publicar."
-          else
-            git commit -m "chore(auto): atualização semanal do Radar de IA"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
-          fi
+          git add -A -- data.json arquivo_historico.json index.html 'novos-*.json' publicacao/recibos
+          git commit -m "chore(auto): atualização semanal aprovada do Radar de IA"
+          # Sem rebase automático: se a main avançou, falhar sem enviar e repetir depois.
+          git push origin HEAD:main
+      - name: Confirmar publicação pública
+        run: python3 publicar_radar.py --verificar-publico
+
+  auditar-segunda:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.event.schedule == '17 11 * * 1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Auditar edição aprovada de domingo sem publicar
+        run: python3 publicar_radar.py --auditar-segunda
