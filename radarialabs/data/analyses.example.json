@@ -1,0 +1,128 @@
+[
+  {
+    "candidate_id": "EXAMPLE-001",
+    "provider": "chatgpt",
+    "summary": "A execução local pode reduzir o custo de triagem. Testaria latência e acurácia com documentos próprios.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 5,
+      "aplicabilidade": 4,
+      "evidencia": 3,
+      "novidade": 4
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-001",
+    "provider": "claude",
+    "summary": "O formato compacto é promissor, mas falta confirmar a memória mínima e as condições do benchmark.",
+    "verification": "nao_verificado",
+    "recommendation": "verificar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 3,
+      "evidencia": 2,
+      "novidade": 4
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-002",
+    "provider": "chatgpt",
+    "summary": "O caso de uso é concreto. Convém medir palavras omitidas em salas ruidosas.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 4,
+      "evidencia": 3,
+      "novidade": 3
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-002",
+    "provider": "claude",
+    "summary": "O piloto justifica um teste pequeno com sotaques distintos e revisão de consentimento.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 4,
+      "evidencia": 3,
+      "novidade": 2
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-003",
+    "provider": "chatgpt",
+    "summary": "As citações podem acelerar a busca. Falta medir se o trecho citado realmente sustenta a resposta.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 3,
+      "evidencia": 2,
+      "novidade": 3
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-004",
+    "provider": "chatgpt",
+    "summary": "Sem metodologia pública, o benchmark tem pouco valor para comparar ferramentas.",
+    "verification": "nao_verificado",
+    "recommendation": "descartar",
+    "scores": {
+      "impacto": 2,
+      "aplicabilidade": 1,
+      "evidencia": 0,
+      "novidade": 2
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-005",
+    "provider": "chatgpt",
+    "summary": "A avaliação descrita oferece um ponto de partida para testar documentos em português.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 5,
+      "evidencia": 4,
+      "novidade": 3
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-004",
+    "provider": "claude",
+    "summary": "Sem metodologia pública, o benchmark tem pouco valor para comparar ferramentas.",
+    "verification": "nao_verificado",
+    "recommendation": "descartar",
+    "scores": {
+      "impacto": 2,
+      "aplicabilidade": 1,
+      "evidencia": 0,
+      "novidade": 2
+    },
+    "evidence": []
+  },
+  {
+    "candidate_id": "EXAMPLE-005",
+    "provider": "claude",
+    "summary": "A avaliação descrita oferece um ponto de partida para testar documentos em português.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 5,
+      "evidencia": 4,
+      "novidade": 3
+    },
+    "evidence": []
+  }
+]

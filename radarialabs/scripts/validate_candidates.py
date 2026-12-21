@@ -26,7 +26,8 @@ def validate(path):
             continue
         if not isinstance(c["id"], str) or not c["id"].strip() or c["id"] in ids:
             errors.append(f"{prefix}: id inválido ou duplicado")
-        ids.add(c["id"])
+        else:
+            ids.add(c["id"])
         if not isinstance(c["title"], str) or not c["title"].strip():
             errors.append(f"{prefix}: título vazio")
         url = urlparse(c["source_url"]) if isinstance(c["source_url"], str) else None
@@ -34,7 +35,7 @@ def validate(path):
             errors.append(f"{prefix}: URL HTTPS inválida")
         if c["source_type"] not in ("primary", "secondary"):
             errors.append(f"{prefix}: tipo de fonte inválido")
-        if c["status"] not in STATES:
+        if not isinstance(c["status"], str) or c["status"] not in STATES:
             errors.append(f"{prefix}: status inválido")
         try:
             datetime.date.fromisoformat(c["published_on"])

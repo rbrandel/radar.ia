@@ -3,14 +3,63 @@
   "candidates": [
     {
       "id": "EXAMPLE-001",
-      "title": "Exemplo fictício: atualização de ferramenta de IA",
-      "source_url": "https://example.org/announcement",
-      "source_type": "secondary",
+      "title": "Aurora libera modelo compacto para uso local",
+      "category": "Modelos",
+      "summary": "Protótipo de modelo para triagem de documentos em máquinas sem GPU dedicada.",
+      "source_url": "https://example.org/radar-demo/1",
+      "source_type": "primary",
       "published_on": "2026-11-28",
-      "category": "ferramentas",
-      "summary": "Item demonstrativo. Não corresponde a um anúncio real.",
-      "status": "collected",
-      "notes": "Substituir por fonte primária verificada antes de analisar."
+      "status": "under_review"
+    },
+    {
+      "id": "EXAMPLE-002",
+      "title": "Estúdio Lume testa legendas em tempo real",
+      "category": "Voz e áudio",
+      "summary": "Piloto de legendagem em português para oficinas de formação profissional.",
+      "source_url": "https://example.org/radar-demo/2",
+      "source_type": "primary",
+      "published_on": "2026-11-27",
+      "status": "under_review"
+    },
+    {
+      "id": "EXAMPLE-003",
+      "title": "Atlas apresenta assistente para manuais técnicos",
+      "category": "Agentes",
+      "summary": "Assistente experimental que cita trechos dos manuais fornecidos pela equipe.",
+      "source_url": "https://example.org/radar-demo/3",
+      "source_type": "primary",
+      "published_on": "2026-11-26",
+      "status": "collected"
+    },
+    {
+      "id": "EXAMPLE-004",
+      "title": "Farol divulga benchmark de vídeo sintético",
+      "category": "Vídeo e imagem",
+      "summary": "Comunicado sobre um benchmark interno sem metodologia pública.",
+      "source_url": "https://example.org/radar-demo/4",
+      "source_type": "primary",
+      "published_on": "2026-11-25",
+      "status": "rejected"
+    },
+    {
+      "id": "EXAMPLE-005",
+      "title": "Íris documenta avaliação de OCR em português",
+      "category": "Modelos",
+      "summary": "Amostra de avaliação com conjunto de documentos e passos de reprodução.",
+      "source_url": "https://example.org/radar-demo/5",
+      "source_type": "primary",
+      "published_on": "2026-11-24",
+      "status": "approved"
+    },
+    {
+      "id": "EXAMPLE-006",
+      "title": "Trama anuncia edição de imagem em lote",
+      "category": "Vídeo e imagem",
+      "summary": "Prévia de um editor voltado a pequenos catálogos de produtos.",
+      "source_url": "https://example.org/radar-demo/6",
+      "source_type": "primary",
+      "published_on": "2026-11-23",
+      "status": "collected"
     }
   ]
 }

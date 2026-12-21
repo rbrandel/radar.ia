@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "candidate_id",
+      "score",
+      "consensus",
+      "divergences"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "candidate_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "score": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 100
+      },
+      "consensus": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "field",
+            "chatgpt",
+            "claude"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "chatgpt": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "claude": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        }
+      },
+      "divergences": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "field",
+            "chatgpt",
+            "claude"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "chatgpt": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "claude": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
