@@ -1,0 +1,53 @@
+{
+  "edition": "2026-12-06",
+  "date_of_authorization": "2026-12-04",
+  "user_approval_text": "Sim, autorizo avançar para a preparação da publicação dos três lançamentos na main, utilizando o workflow de domingo, 06/12, às 8h",
+  "authorization_scope": "criar exclusivamente novos-2026-12-06.json na raiz da main, para processamento pelo workflow dominical existente",
+  "short_items": [
+    {
+      "name": "ChatGPT Dots: acesso ampliado ao Plus",
+      "date": "2026-12-02"
+    },
+    {
+      "name": "Meta Muse chega ao Brasil em português",
+      "date": "2026-12-03"
+    },
+    {
+      "name": "Clipstral: modelo multimodal aberto da Mistral",
+      "date": "2026-11-30"
+    }
+  ],
+  "excluded": [
+    "DeepL Aure v2",
+    "duas matérias completas",
+    "merge do Pull Request #8",
+    "dispatch manual",
+    "alteração de workflow",
+    "alteração direta de data.json",
+    "alteração de noticias.json",
+    "publicação via Supabase"
+  ],
+  "scheduled_workflow": {
+    "path": ".github/workflows/github_actions_workflow.yml",
+    "cron": "0 11 * * 0",
+    "time_brasilia": "2026-12-06T08:00:00-03:00",
+    "start_time_guaranteed": false
+  },
+  "executed_action": {
+    "branch": "main",
+    "path": "novos-2026-12-06.json",
+    "commit": "1e4cce27b975fdcabb9a400c93fde9ff331fae92",
+    "files_changed": [
+      "novos-2026-12-06.json"
+    ],
+    "content_count": 3
+  },
+  "verification": {
+    "data_json_unchanged": true,
+    "articles_remain_drafts": true,
+    "workflow_manually_dispatched": false,
+    "release_branch_merged": false
+  },
+  "publication_status": "awaiting_scheduled_workflow",
+  "note": "O arquivo adicionado na main é público no GitHub; o conteúdo ainda não foi processado em data.json. GitHub Actions agendado pode sofrer atraso ou falha."
+}
