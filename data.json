@@ -1,5 +1,5 @@
 {
-  "edicao": "20 de Dezembro de 2026",
+  "edicao": "especial de 27 de Dezembro de 2026",
   "data_checagem": "2026-12-20",
   "categorias": [
     {
@@ -475,5 +475,22 @@
       "u": "https://www.abcdacomunicacao.com.br/chatgpt-e-gemini-impulsionam-alta-de-176-e-501-nas-visitas-a-ias-no-pais-aponta-relatorio-da-comscore/"
     },
     "conferido": "2026-11-13"
+  },
+  "edicao_especial": {
+    "data": "2026-12-27",
+    "base_data_checagem": "2026-12-20",
+    "titulo": "O melhor do Radar de IA — rumo a 2027",
+    "nota": "Seleção retrospectiva de oito destaques do catálogo de 20/12/2026, sem nova coleta em 27/12. As datas originais foram preservadas. Os indicadores e a enquete mantêm a referência de 20/12; esta seleção não é um ranking.",
+    "selecionados": [
+      "ChatGPT Dots: acesso ampliado ao Plus",
+      "Muse para PMEs",
+      "Nano Banana 3",
+      "Gemini Minis (prévia)",
+      "GPT-6.3 Astra",
+      "OpenAI Skydive: IA controla aplicativos por voz ou texto",
+      "Anthropic e Arm ampliam o Model Hardware Standard",
+      "Cohere Transcribe 2 e Nano"
+    ],
+    "destaque_estrategico": "Embrapii e MCTI — IA industrial (anúncio)"
   }
 }

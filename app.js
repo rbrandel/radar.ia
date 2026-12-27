@@ -86,6 +86,16 @@
         const items = (Array.isArray(d.lancamentos) ? d.lancamentos : [])
             .filter((it) => it && typeof it.n === 'string' && parseISO(it.d));
         items.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+        // Curadoria especial: somente enquanto a data-base do catálogo não mudar.
+        const special = d.edicao_especial;
+        const names = special && Array.isArray(special.selecionados) ? special.selecionados : [];
+        const curated = items.filter((it) => names.includes(it.n));
+        const strategic = special && items.find((it) => it.n === special.destaque_estrategico);
+        const activeSpecial = special && special.base_data_checagem === d.data_checagem &&
+            parseISO(special.data) && special.data >= d.data_checagem &&
+            names.length > 0 && new Set(names).size === names.length &&
+            curated.length === names.length && strategic && !names.includes(strategic.n)
+            ? Object.assign({}, special, { destaque: strategic }) : null;
         const list = (v, padrao) => (Array.isArray(v) && v.length ? v : padrao);
         return Object.assign({}, d, {
             categorias: list(d.categorias, DEFAULT_CATEGORIES),
@@ -94,7 +104,8 @@
             diretorios_volume: list(d.diretorios_volume, []),
             fontes: list(d.fontes, []),
             especialista: d.especialista && typeof d.especialista === 'object' ? d.especialista : {},
-            lancamentos: items
+            edicao_especial_ativa: activeSpecial,
+            lancamentos: activeSpecial ? curated : items
         });
     }
 
@@ -159,6 +170,31 @@
         });
     }
 
+    /* ---------- curadoria especial ---------- */
+    function renderSpecialEdition() {
+        const special = appData.edicao_especial_ativa;
+        ['edicaoEspecialPanorama', 'edicaoEspecialLancamentos'].forEach((id) => {
+            const el = $(id);
+            if (!el) return;
+            el.classList.toggle('hidden', !special);
+            if (!special) { el.innerHTML = ''; return; }
+            const item = special.destaque;
+            const source = item.f && safeUrl(item.f.u);
+            el.innerHTML = '<div class="space-y-3 rounded-2xl border border-indigo-500/30 bg-slate-900 p-4 sm:p-6">' +
+                '<p class="text-xs font-semibold uppercase tracking-wide text-indigo-300">Curadoria especial · ' + esc(fmtDay(special.data)) + '</p>' +
+                '<h2 class="text-lg sm:text-xl font-bold text-white">' + esc(special.titulo) + '</h2>' +
+                '<p class="text-sm text-slate-300">' + esc(special.nota) + '</p>' +
+                '<article class="space-y-2 rounded-xl border border-slate-700 bg-slate-950 p-4">' +
+                '<p class="text-xs font-semibold uppercase text-amber-300">Destaque estratégico nacional — anúncio, não lançamento de ferramenta</p>' +
+                '<h3 class="text-base font-bold text-white">' + esc(item.n) + '</h3>' +
+                '<p class="text-xs text-slate-400">Data original: ' + esc(fmtDay(item.d)) + '</p>' +
+                '<p class="text-sm text-slate-300">' + esc(item.s) + '</p>' +
+                (source ? '<a class="inline-flex min-h-[44px] items-center text-sm font-semibold text-indigo-300 hover:text-white" href="' + esc(source) +
+                    '" target="_blank" rel="noopener noreferrer">Fonte: ' + esc(item.f.n) + '</a>' : '') +
+                '</article></div>';
+        });
+    }
+
     /* ---------- inicialização ---------- */
     function init() {
         windowDays = Number(appData.janela_dias) > 0 ? Number(appData.janela_dias) : 21;
@@ -167,6 +203,7 @@
         $('headerAutor').textContent = appData.especialista.nome || 'Rodrigo Brandelero';
         state.selectedDay = appData.lancamentos[0] ? appData.lancamentos[0].d : refISO();
         state.selectedItem = appData.lancamentos[0] || null;
+        renderSpecialEdition();
         renderVolume();
         renderSources();
         renderAuthorMeta();
