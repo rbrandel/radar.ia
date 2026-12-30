@@ -2,7 +2,7 @@
 /* Radar de IA: lógica da página. Os dados vêm do data.json (com cópia de segurança dentro do index.html). */
 (function () {
     const DAY_MS = 86400000;
-    const VOTE_KEY = 'radar_ai_votes_v2';
+    const VOTE_KEY = 'radar_ai_vote_v3';
     const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
     const DEFAULT_CATEGORIES = [
         { id: 'modelos', name: 'Modelos', short: 'Modelos', color: '#3b82f6' },
@@ -34,7 +34,7 @@
         openOnly: false,
         selectedItem: null,
         selectedDay: null,
-        votes: {}
+        localVote: null
     };
 
     /* Enquete com Supabase (só se o config.js estiver preenchido; senão vale o voto local). */
@@ -61,7 +61,7 @@
         const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
         if (!m) return null;
         const d = new Date(+m[1], +m[2] - 1, +m[3], 12);
-        return d.getMonth() === +m[2] - 1 ? d : null;
+        return toISO(d) === iso ? d : null;
     }
     function toISO(d) {
         const p = (n) => String(n).padStart(2, '0');
@@ -123,36 +123,54 @@
         return toISO(new Date());
     }
 
+    const calendar = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' });
+    const hoje = () => calendar.format(new Date());
+    const dataBR = (iso) => iso.split('-').reverse().join('/');
+
     function setSync(live) {
-        const text = $('syncText');
-        const badge = $('dataSyncBadge');
-        if (!text || !badge) return;
-        text.textContent = live ? 'Dados atualizados' : 'Cópia embutida (sem conexão)';
-        badge.className = 'flex items-center gap-1.5 text-xs font-mono-code border px-3 py-1.5 rounded-lg ' +
-            (live ? 'bg-slate-900 border-slate-800 text-slate-300' : 'bg-amber-950/80 border-amber-800 text-amber-300');
-        const dot = badge.querySelector('span');
-        if (dot) dot.className = 'h-2 w-2 rounded-full animate-pulse ' + (live ? 'bg-emerald-400' : 'bg-amber-400');
+        const ref = appData.data_checagem;
+        const age = parseISO(ref) ? daysBetween(hoje(), ref) : -1;
+        const special = appData.edicao_especial_ativa;
+        const prefix = !live ? 'Cópia local' : special ? 'Retrospectiva' :
+            age < 0 ? 'Data inválida' : age >= 7 ? 'Aguardando edição' : 'Em dia';
+        $('syncText').textContent = prefix + (age >= 0 ? ' · Checagem ' + dataBR(ref) : '');
+        const ok = live && age >= 0 && age < 7 && !special;
+        $('dataSyncBadge').querySelector('span').className = 'h-2 w-2 flex-shrink-0 rounded-full ' +
+            (ok ? 'bg-emerald-400' : 'bg-amber-400');
     }
 
     async function loadAppData() {
         let live = true;
+        let timer;
         try {
             if (location.protocol === 'file:') throw new Error('abrindo como arquivo local');
             const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 8000);
+            timer = setTimeout(() => ctrl.abort(), 8000);
             const resp = await fetch('data.json', { cache: 'no-cache', signal: ctrl.signal });
-            clearTimeout(timer);
             if (!resp.ok) throw new Error('HTTP ' + resp.status);
             const json = await resp.json();
-            if (!Array.isArray(json.lancamentos)) throw new Error('formato inesperado');
+            if (!parseISO(json.data_checagem) || !Array.isArray(json.lancamentos)) throw new Error('formato inesperado');
             appData = normalize(json);
         } catch (error) {
             console.warn('Usando a cópia embutida dos dados:', error.message);
             live = false;
             appData = normalize(readFallback());
+        } finally {
+            clearTimeout(timer);
         }
         setSync(live);
         init();
+        // Reavaliar a validade se a aba atravessar a meia-noite em Brasília.
+        let day = hoje();
+        const checkDay = () => {
+            if (day === hoje()) return;
+            day = hoje();
+            setSync(live);
+            renderVoting();
+            syncStickyOffset();
+        };
+        window.setInterval(checkDay, 60000);
+        document.addEventListener('visibilitychange', checkDay);
     }
 
     function getCategory(id) {
@@ -203,6 +221,10 @@
         $('headerAutor').textContent = appData.especialista.nome || 'Rodrigo Brandelero';
         state.selectedDay = appData.lancamentos[0] ? appData.lancamentos[0].d : refISO();
         state.selectedItem = appData.lancamentos[0] || null;
+        state.localVote = loadVote();
+        $('btnOpenOnly').disabled = false;
+        $('searchInput').disabled = false;
+        syncStickyOffset();
         renderSpecialEdition();
         renderVolume();
         renderSources();
@@ -212,6 +234,7 @@
     }
 
     function updateApp() {
+        if (!appData) return;
         const filtered = getFilteredData();
         if (!filtered.includes(state.selectedItem)) state.selectedItem = filtered[0] || null;
         renderFilters();
@@ -274,7 +297,13 @@
         return t.getUTCFullYear() + '-W' + String(week).padStart(2, '0');
     }
     const votingRound = () => isoWeek(refISO());
-    const remoteActive = () => !!DB && !!appData && appData.candidatos_semana.length > 0 && !!votingRound();
+    function pollActive() {
+        if (!appData || !appData.candidatos_semana.length) return false;
+        const start = appData.enquete_inicio;
+        return !!parseISO(start) && start === appData.data_checagem &&
+            start <= hoje() && hoje() < addDays(start, 7);
+    }
+    const remoteActive = () => !!DB && pollActive();
 
     async function refreshVotes() {
         if (!remoteActive()) return;
@@ -321,21 +350,21 @@
         }
     }
 
-    function loadVotes() {
+    function loadVote() {
         try {
-            const v = JSON.parse(localStorage.getItem(VOTE_KEY) || '{}');
-            return v && typeof v === 'object' ? v : {};
-        } catch (e) {
-            return {};
-        }
+            const v = JSON.parse(localStorage.getItem(VOTE_KEY) || 'null');
+            if (v && v.inicio === appData.enquete_inicio && ID_RE.test(v.id)) return v.id;
+        } catch (e) { /* armazenamento indisponível */ }
+        return null;
     }
-    function saveVotes() {
-        try { localStorage.setItem(VOTE_KEY, JSON.stringify(state.votes)); } catch (e) { /* sem armazenamento: o voto vale só nesta visita */ }
-    }
+
     function toggleVote(id) {
+        if (!pollActive() || !appData.candidatos_semana.some(c => c.id === id)) return renderVoting();
         if (remoteActive()) return toggleRemote(id);
-        if (state.votes[id]) delete state.votes[id]; else state.votes[id] = 1;
-        saveVotes();
+        state.localVote = state.localVote === id ? null : id;
+        try {
+            localStorage.setItem(VOTE_KEY, JSON.stringify({ inicio: appData.enquete_inicio, id: state.localVote }));
+        } catch (e) { /* o voto vale só nesta visita */ }
         renderVoting();
     }
 
@@ -344,10 +373,14 @@
         const topCard = $('topWinnerCard');
         const list = $('votingCandidatesList');
         const scores = $('topWinnerScores');
-        if (!candidates.length) {
-            topCard.innerHTML = '<p class="text-xs text-slate-400">Sem destaque definido nesta edição.</p>';
+        const active = pollActive();
+        $('pollPanel').classList.toggle('hidden', !active);
+        $('cycleLabel').textContent = active ? 'Até ' + dataBR(addDays(appData.enquete_inicio, 6)) : 'Sem votação';
+        if (!active) {
+            topCard.innerHTML = '<p class="text-sm text-slate-300">Não há enquete aberta para esta edição. Consulte os lançamentos e suas fontes.</p>' +
+                '<button type="button" data-go="lancamentos" class="min-h-[44px] text-sm font-semibold text-indigo-300">Ver lançamentos →</button>';
             list.innerHTML = '';
-            if (scores) scores.innerHTML = '';
+            scores.innerHTML = '';
             return;
         }
         /* A IA da Semana é o primeiro candidato que não é do grupo "uso" (mais usadas). */
@@ -374,14 +407,14 @@
         if (scope) scope.textContent = online ? 'Enquete informal' : 'Enquete neste aparelho';
         if (note) {
             note.textContent = online
-                ? 'Um voto por pessoa e por semana; você pode trocar ou retirar. Não pedimos nome nem e-mail: o site guarda só um identificador anônimo neste aparelho. Enquete informal, sem verificação de identidade.'
+                ? 'Um voto por sessão anônima nesta rodada; você pode trocar ou retirar. Não pedimos nome nem e-mail: o site guarda só um identificador anônimo neste aparelho. Enquete informal, sem verificação de identidade.'
                 : 'Seu voto fica salvo só neste aparelho e não entra em ranking.';
         }
         if (status) status.textContent = online ? (remote.busy ? 'Registrando seu voto...' : remote.error) : '';
 
         /* Cada candidato pode trazer: grupo ("uso" = bloco "mais usadas"), url (https, para testar) e teste (sugestão curta). */
         const linhaCandidato = (c) => {
-            const voted = online ? remote.myVote === c.id : !!state.votes[c.id];
+            const voted = online ? remote.myVote === c.id : state.localVote === c.id;
             const total = online && remote.totals ? Number(remote.totals[c.id]) || 0 : null;
             const sub = esc(c.badge || c.org) + (total == null ? '' : ' · ' + fmtNumber(total) + (total === 1 ? ' voto' : ' votos'));
             const wait = online && remote.busy;
@@ -438,7 +471,7 @@
     /* ---------- indicadores ---------- */
     function renderKPIs(filtered) {
         const ref = refISO();
-        const last7 = filtered.filter((i) => { const d = daysBetween(ref, i.d); return d >= 0 && d <= 7; }).length;
+        const last7 = filtered.filter((i) => { const d = daysBetween(ref, i.d); return d >= 0 && d < 7; }).length;
         const open = filtered.filter((i) => i.l === 'aberto').length;
         const orgs = new Set(filtered.map((i) => i.o)).size;
         const tile = (label, value, color, hint, extra) =>
@@ -823,13 +856,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        state.votes = loadVotes();
 
         document.addEventListener('click', (e) => {
             const go = e.target.closest('[data-tab],[data-go]');
             if (go) return switchTab(go.dataset.tab || go.dataset.go);
             const vote = e.target.closest('[data-vote]');
-            if (vote) return toggleVote(vote.dataset.vote);
+            if (vote && appData) return toggleVote(vote.dataset.vote);
             const focus = e.target.closest('[data-focus]');
             if (focus) return focusCard(focus.dataset.focus);
         });

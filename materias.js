@@ -306,11 +306,15 @@
     }
 
     let cacheArquivo = null;
+    let copiaGeradaEm = '';
+    const avisoCopia = () => 'Exibindo a cópia das matérias' +
+        (copiaGeradaEm ? ' de ' + dataCurta(copiaGeradaEm) : '') + '. Pode haver alterações mais recentes.';
     async function lerArquivo() {
         if (location.protocol === 'file:') throw new Error('abrindo como arquivo local');
         if (!cacheArquivo) {
             const json = await pedir(BASE + 'noticias.json', { Accept: 'application/json' });
             if (!json || !Array.isArray(json.materias)) throw new Error('noticias.json em formato inesperado');
+            copiaGeradaEm = parseData(json.gerado_em) ? json.gerado_em : '';
             cacheArquivo = json.materias.map((m) => normalizar(Object.assign({ status: 'publicado' }, m))).filter(Boolean);
         }
         return ordenar(cacheArquivo.filter(jaPublicada));
@@ -332,7 +336,7 @@
         }
         try {
             const itens = (await lerArquivo()).map((m) => Object.assign({}, m, { corpo: '' }));
-            return { itens: itens, fonte: 'arquivo', aviso: motivo ? 'Mostrando a cópia salva das matérias (o banco não respondeu).' : '' };
+            return { itens: itens, fonte: 'arquivo', aviso: motivo ? avisoCopia() : '' };
         } catch (e) {
             return { itens: [], fonte: 'indisponivel', aviso: 'Não consegui carregar as matérias agora.' };
         }
@@ -354,7 +358,7 @@
         }
         try {
             const m = (await lerArquivo()).find((x) => x.slug === slug) || null;
-            return { materia: m, fonte: 'arquivo', aviso: motivo ? 'Mostrando a cópia salva desta matéria (o banco não respondeu).' : '' };
+            return { materia: m, fonte: 'arquivo', aviso: motivo ? avisoCopia() : '' };
         } catch (e) {
             return { materia: null, fonte: 'indisponivel', aviso: 'Não consegui carregar a matéria agora.' };
         }

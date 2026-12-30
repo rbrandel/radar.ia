@@ -3,3 +3,7 @@
 node_modules/
 *.tmp
 .DS_Store
+__pycache__/
+_site/
+radarialabs/data/*.local.json
+_preview-*/

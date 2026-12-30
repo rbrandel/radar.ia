@@ -4,6 +4,7 @@
 Lê o endereço e a chave pública do config.js e faz uma consulta leve de leitura (a mesma que o site faz).
 Se o config.js estiver vazio, não faz nada. Uso: python3 manter_ativo.py
 """
+import datetime
 import json
 import re
 import sys
@@ -57,27 +58,31 @@ def main():
         return 0
     url = normalizar_url(url_bruta)
     if re.fullmatch(r"https://(seu-?projeto|meu-?projeto|codigo(-do-projeto)?|projeto|abcdefghijklmnopqrst|x{4,})\.supabase\.co", url):
-        print("::warning::config.js ainda tem um endereço de EXEMPLO em supabaseUrl; não consultei o Supabase.")
-        return 0
-    if not url or not chave:
-        print("::warning::config.js com supabaseUrl/supabaseKey inválidos; não consultei o Supabase.")
-        return 0
-    if chave.startswith("sb_secret_"):
-        print("::error::supabaseKey é uma chave SECRETA. Troque pela publishable e gere outra secreta no Supabase.")
+        print("::error::config.js ainda tem um endereço de EXEMPLO em supabaseUrl; não consultei o Supabase.")
         return 1
-    corpo = json.dumps({"p_rodada": "0000-W00", "p_candidatos": ["ping"]}).encode()
+    if not url or not chave:
+        print("::error::config.js com supabaseUrl/supabaseKey inválidos; não consultei o Supabase.")
+        return 1
+    if not chave.startswith("sb_publishable_"):
+        print("::error::É necessária a chave pública publishable.")
+        return 1
+    ano, semana, _ = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).isocalendar()
+    corpo = json.dumps({"p_rodada": f"{ano}-W{semana:02}", "p_candidatos": ["ping"]}).encode()
     req = urllib.request.Request(url + "/rest/v1/rpc/estado_votos", data=corpo, method="POST",
                                  headers={"apikey": chave, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
+            dados = json.load(resp)
+            if not isinstance(dados, dict) or not isinstance(dados.get("totais"), dict):
+                print("::error::Resposta inválida de estado_votos.")
+                return 1
             print("Supabase respondeu (HTTP %d). Projeto ativo." % resp.status)
         return 0
     except urllib.error.HTTPError as e:
-        # Qualquer resposta HTTP prova que o projeto está de pé; só avisa se não for sucesso.
-        print("::warning::Supabase respondeu HTTP %d. Confira se o projeto não está pausado (painel do Supabase) e se o 01-enquete.sql foi executado." % e.code)
-        return 0 if e.code < 500 else 1
+        print("::error::Supabase respondeu HTTP %d. Confira se o projeto não está pausado (painel do Supabase) e se o 01-enquete.sql foi executado." % e.code)
+        return 1
     except Exception as e:  # rede, DNS, tempo esgotado
-        print("::warning::Não consegui falar com o Supabase: %s" % e)
+        print("::error::Não consegui falar com o Supabase: %s" % e)
         return 1
 
 

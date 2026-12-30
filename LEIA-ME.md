@@ -4,12 +4,9 @@ Site estático (GitHub Pages): `index.html`, `app.js`, `styles.css` e `data.json
 Não precisa de servidor. Os dados do radar (lançamentos, enquete da semana) ficam no `data.json`.
 As **matérias** (aba Matérias e bloco Novidades da capa) ficam no Supabase, com cópia de segurança em `noticias.json` (seção 5.1).
 
-## 1. Antes de publicar (só uma vez): ligar o formulário de contato ao Formspree
+## 1. Preparação e operação
 
-1. Crie o formulário em https://formspree.io e copie o ID (algo como `xyzabcde`).
-2. Abra o `index.html`, procure `SEU_ID` e troque por esse ID:
-   `action="https://formspree.io/f/xyzabcde"`
-3. Enquanto o `SEU_ID` estiver lá, o formulário avisa "ainda não está configurado" e não envia nada.
+Consulte o [roteiro de 2027](rotina/OPERACAO.md) para instalação, ensaio, autorização de publicação pelo Pages e recuperação.
 
 ## 2. Rotina semanal (sábado você gera, domingo 08:00 em Brasília publica)
 
@@ -47,10 +44,10 @@ Cuidados:
 
 ### 2.2 Publicação (domingo)
 
-1. Copie `novos.modelo.json` para `novos-AAAA-MM-DD.json` (a data do dia, por exemplo `novos-2026-11-08.json`).
+1. Copie `novos.modelo.json` para `novos-AAAA-MM-DD.json` (a data do dia, por exemplo `novos-2027-01-03.json`).
 2. Apague o item de exemplo e preencha os lançamentos reais. Cada item precisa de fonte (`f`) com link http(s).
 3. Coloque o arquivo na raiz do repositório e faça o commit.
-4. No domingo o GitHub Actions junta o arquivo ao `data.json`, apaga o `novos-*.json` usado e publica.
+4. No domingo o GitHub Actions processa só o lote da data de Brasília, grava os dados, remove o lote utilizado e chama a validação. Um lote ausente gera erro se a edição ainda não foi processada. A entrega pelo Pages depende da configuração da seção 1.
    Para rodar na hora: aba **Actions** → "Atualização Semanal do Radar de IA" → **Run workflow**.
 5. Semana sem novidade: use um arquivo com `[]`. Isso registra que você checou e atualiza a edição.
 
@@ -77,7 +74,7 @@ Use `nao-informada` quando a fonte não disser a licença. Não chute.
 ## 3. Testar no seu computador antes de enviar
 
 ```
-python3 mesclar.py novos-2026-11-08.json --simular
+python3 mesclar.py novos-2027-01-03.json --hoje 2027-01-03 --simular
 ```
 
 Mostra o que entraria e não grava nada. Sem `--simular`, grava no `data.json` e na cópia embutida do `index.html`.
@@ -106,8 +103,7 @@ Arquivos desta parte:
 |---|---|
 | `config.js` | Endereço e chave **pública** do seu projeto Supabase. Vazio = sem Supabase. |
 | `db.js` | Faz o site conversar com o Supabase (sem bibliotecas externas). |
-| `supabase/01-enquete.sql` | Cria a tabela de votos e as regras de segurança. Você cola no SQL Editor do Supabase. |
-| `supabase/02-assinantes-opcional.sql` | Opcional e ainda sem uso no site: lista de e-mails para um resumo semanal. |
+| `supabase/01-enquete.sql` | Cria a tabela de votos e as regras de segurança. Somente em banco novo. |
 | `manter_ativo.py` e `.github/workflows/manter-supabase-ativo.yml` | Consulta leve toda quinta para o Supabase grátis não pausar. Sem Supabase configurado, não faz nada. |
 
 Arquivos do lembrete de sábado (seção 2.1):
@@ -118,11 +114,11 @@ Arquivos do lembrete de sábado (seção 2.1):
 | `coletar_candidatos.py` | Busca candidatos da semana (OpenRouter, Hugging Face, GitHub) e monta o texto da issue. Só usa a biblioteca padrão do Python. |
 | `rotina/PEDIDO-SABADO.md` | Modelo da issue: os passos de sábado e o pedido pronto para o Claude. |
 
-Cada candidato da enquete (`candidatos_semana` no `data.json`) precisa de um `id` curto em minúsculas, como `c1`. A enquete recomeça a cada semana.
+Cada candidato da enquete (`candidatos_semana` no `data.json`) precisa de um `id` curto em minúsculas, como `c1`. Só uma lista explícita abre a rodada por sete datas. Repetir uma novidade da lista anterior exige revisão humana e `"confirmar_repeticao": true` no objeto do lote.
 
 ## 5.2 Teste e vote: destaque das mais usadas
 
-A enquete agora se chama **Teste e vote na melhor IA** e tem dois blocos: **Novidades da semana** (os candidatos de sempre) e **Destaque: mais usadas** (ferramentas de uso amplo, com a fonte e a data de conferência). Cada linha pode ter o botão **Testar** (abre o site da ferramenta em outra aba) e uma linha **Teste:** com uma sugestão curta. O voto continua sendo um por pessoa e por semana, valendo para qualquer linha.
+A enquete agora se chama **Teste e vote na melhor IA** e tem dois blocos: **Novidades da semana** (os candidatos de sempre) e **Destaque: mais usadas** (ferramentas de uso amplo, com a fonte e a data de conferência). Cada linha pode ter o botão **Testar** (abre o site da ferramenta em outra aba) e uma linha **Teste:** com uma sugestão curta. O voto é único por sessão anônima e rodada, valendo para qualquer linha.
 
 Tudo vem do `data.json`, pelo mesmo arquivo `novos-AAAA-MM-DD.json` da semana, que pode ser um objeto em vez de uma lista:
 
@@ -145,14 +141,14 @@ Tudo vem do `data.json`, pelo mesmo arquivo `novos-AAAA-MM-DD.json` da semana, q
 
 | Campo | Regra |
 |---|---|
-| `candidatos_semana` | De 1 a 20 candidatos. A lista inteira é trocada a cada envio. Sem essa chave, a enquete não muda. |
+| `candidatos_semana` | De 1 a 20 candidatos. A lista inteira é trocada a cada envio. Sem essa chave, uma nova edição não abre votação. |
 | `id` | Minúsculas, números, `-` ou `_`; único. Sugestão: `c1`, `c2` para novidades e `u1`, `u2` para mais usadas. |
 | `grupo` | `"uso"` coloca a linha no bloco "mais usadas". Sem `grupo`, vai para "novidades". |
 | `url` | Opcional. Precisa começar com `https://`. Aparece como botão Testar. |
 | `teste` | Opcional, até 200 caracteres. |
 | `destaque_uso` | Obrigatório se houver candidato com `grupo: "uso"`: título, fonte (`n` e `u` com `https://`) e `conferido` (data da conferência, não no futuro). `nota` e `teste` são opcionais. |
 
-A IA da Semana (cartão do topo) é o primeiro candidato que não é do grupo `uso`. O `mesclar.py` valida tudo antes de gravar; se algo estiver errado, nada é alterado e ele diz o que corrigir.
+Com enquete ativa, a IA da Semana é o primeiro candidato que não é do grupo `uso`. O `mesclar.py` valida tudo antes de gravar; se algo estiver errado, nada é alterado e ele diz o que corrigir.
 O bloco "mais usadas" fica no `data.json` e continua nas semanas seguintes. Reconfira a fonte e atualize `conferido` quando sair um relatório novo, ou a cada trimestre. Para tirar o bloco, envie `candidatos_semana` sem nenhum `grupo: "uso"`.
 
 ## 5.1 Matérias e novidades (Supabase, com histórico)
@@ -163,8 +159,7 @@ Passo a passo para ligar e usar: **`supabase/GUIA-MATERIAS.md`**.
 
 | Arquivo | Para que serve |
 |---|---|
-| `supabase/03-materias.sql` | Cria as tabelas de matérias, o histórico de versões, a lista de administradores e as regras de segurança. Você cola no SQL Editor. |
-| `supabase/04-materias-iniciais.sql` | Coloca no banco as duas primeiras matérias. |
+| `supabase/03-materias.sql` | Cria as tabelas de matérias, o histórico de versões, a lista de administradores e as regras de segurança. Somente em banco novo. |
 | `materias.js` | Busca as matérias (Supabase, com reserva no `noticias.json`) e transforma o texto em página, com proteção contra HTML malicioso. |
 | `novidades.js` | Desenha o bloco Novidades da capa e a aba Matérias. |
 | `materia.html` e `materia.js` | Página de uma matéria, com fontes, "conferido em" e botões de compartilhar. |
@@ -182,5 +177,5 @@ Sem Supabase configurado (`config.js` vazio), o site mostra só as matérias do 
   e coloque o item num `novos-*.json`.
 - Sem o Supabase ligado, a enquete "Vote na melhor IA" guarda o voto só no aparelho de quem votou e não tem total de votos.
   Com ele ligado (seção 5), é uma enquete informal: não verifica identidade.
-- Se o aviso "Mostrando a cópia salva" aparecer nas matérias, o Supabase não respondeu. Veja se o projeto está pausado no painel dele.
+- Se o aviso "Exibindo a cópia" aparecer nas matérias, o Supabase não respondeu. Veja se o projeto está pausado no painel dele.
 - A página tem uma cópia dos dados dentro do `index.html`, usada se o `data.json` não carregar (abrir o arquivo direto no navegador ou sem conexão).

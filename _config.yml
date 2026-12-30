@@ -1,0 +1,18 @@
+# Proteção para Pages com Jekyll enquanto a publicação por Actions não for ativada.
+exclude:
+  - app-financas-da-casa.html
+  - radarialabs
+  - supabase
+  - tests
+  - rotina
+  - src
+  - node_modules
+  - LEIA-ME.md
+  - a-verificar.json
+  - arquivo_historico.json
+  - "novos-*.json"
+  - novos.modelo.json
+  - "*.py"
+  - package.json
+  - package-lock.json
+  - tailwind.config.js

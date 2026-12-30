@@ -21,6 +21,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+import urllib.parse
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -28,7 +29,7 @@ sys.path.insert(0, str(AQUI))
 from manter_ativo import ler_config, normalizar_url  # noqa: E402  (mesmo leitor do config.js)
 
 ARQUIVO = AQUI / "noticias.json"
-COLUNAS = "slug,titulo,chamada,corpo,categoria,tags,capa_url,fontes,autor,publicada_em,conferido_em,destaque"
+COLUNAS = "status,slug,titulo,chamada,corpo,categoria,tags,capa_url,fontes,autor,publicada_em,conferido_em,destaque"
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 EXEMPLO_RE = re.compile(r"https://(seu-?projeto|meu-?projeto|codigo(-do-projeto)?|projeto|abcdefghijklmnopqrst|x{4,})\.supabase\.co")
 
@@ -65,16 +66,50 @@ def limpar(linha):
 
 
 def buscar(url, chave):
-    consulta = "/rest/v1/materias?select=%s&status=eq.publicado&order=publicada_em.desc&limit=500" % COLUNAS
-    req = urllib.request.Request(url + consulta, method="GET", headers={"apikey": chave, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    # Congela o limite temporal e exige a contagem exata para detectar resposta truncada.
+    corte = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    linhas, total = [], None
+    while total is None or len(linhas) < total:
+        consulta = urllib.parse.urlencode({
+            "select": COLUNAS, "status": "eq.publicado", "publicada_em": "lte." + corte,
+            "order": "publicada_em.desc,slug.asc", "limit": 200, "offset": len(linhas)
+        })
+        req = urllib.request.Request(url + "/rest/v1/materias?" + consulta, headers={
+            "apikey": chave, "Accept": "application/json", "Prefer": "count=exact"
+        })
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            pagina = json.load(resp)
+            contagem = int(resp.headers["Content-Range"].split("/")[-1])
+        if total is not None and contagem != total:
+            raise ValueError("Total alterado durante a exportação")
+        total = contagem
+        if not isinstance(pagina, list) or (not pagina and total) or len(pagina) + len(linhas) > total:
+            raise ValueError("Página de matérias inválida ou incompleta")
+        linhas.extend(pagina)
+    return linhas
+
+
+def preparar(linhas, agora):
+    materias, slugs = [], set()
+    for linha in linhas:
+        if not isinstance(linha, dict) or linha.get("status") != "publicado":
+            raise ValueError("Conteúdo não público")
+        data = datetime.datetime.fromisoformat(str(linha.get("publicada_em")).replace("Z", "+00:00"))
+        if data.tzinfo is None or data > agora:
+            raise ValueError("Data de publicação futura ou sem fuso")
+        m = limpar(linha)
+        if not m or m["slug"] in slugs or not isinstance(m["corpo"], str) or not m["corpo"].strip():
+            raise ValueError("Matéria incompleta ou repetida")
+        slugs.add(m["slug"])
+        materias.append(m)
+    return materias
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Atualiza o noticias.json com as matérias publicadas no Supabase.")
     ap.add_argument("--simular", action="store_true", help="mostra o que mudaria e não grava")
     ap.add_argument("--permitir-vazio", action="store_true", help="aceita esvaziar o noticias.json se o Supabase vier sem matérias")
+    ap.add_argument("--permitir-reducao", action="store_true", help="confirma retiradas de matérias após revisão")
     args = ap.parse_args(argv)
 
     url_bruta, chave = ler_config()
@@ -82,14 +117,8 @@ def main(argv=None):
         print("config.js sem Supabase configurado: nada a fazer.")
         return 0
     url = normalizar_url(url_bruta)
-    if EXEMPLO_RE.fullmatch(url or ""):
-        print("::warning::config.js ainda tem um endereço de EXEMPLO em supabaseUrl; não consultei o Supabase.")
-        return 0
-    if not url or not chave:
-        print("::warning::config.js com supabaseUrl/supabaseKey inválidos; não consultei o Supabase.")
-        return 0
-    if chave.startswith("sb_secret_"):
-        print("::error::supabaseKey é uma chave SECRETA. Troque pela publishable e gere outra secreta no Supabase.")
+    if not url or EXEMPLO_RE.fullmatch(url) or not chave.startswith("sb_publishable_"):
+        print("::error::Confira a configuração pública do Supabase.")
         return 1
 
     try:
@@ -100,25 +129,18 @@ def main(argv=None):
     except Exception as e:  # rede, DNS, tempo esgotado, resposta que não é JSON
         print("::error::Não consegui ler as matérias do Supabase (%s). A cópia noticias.json não foi alterada." % e)
         return 1
-    if not isinstance(linhas, list):
-        print("::error::Resposta inesperada do Supabase (não é uma lista). A cópia noticias.json não foi alterada.")
+    try:
+        materias = preparar(linhas, datetime.datetime.now(datetime.timezone.utc))
+        antigas = json.loads(ARQUIVO.read_text(encoding="utf-8"))["materias"] if ARQUIVO.exists() else []
+        if not isinstance(antigas, list):
+            raise ValueError("Arquivo atual inválido")
+        removidas = {m["slug"] for m in antigas} - {m["slug"] for m in materias}
+    except (ValueError, KeyError, TypeError) as e:
+        print("::error::Exportação recusada. Confira a cópia e os registros publicados.", type(e).__name__)
         return 1
-
-    materias = []
-    for linha in linhas:
-        m = limpar(linha)
-        if m is None:
-            print("::warning::Ignorei uma linha inválida (endereço ou título fora do padrão).")
-        else:
-            materias.append(m)
-
-    antigo = {}
-    if ARQUIVO.exists():
-        try:
-            antigo = json.loads(ARQUIVO.read_text(encoding="utf-8"))
-        except ValueError:
-            print("::warning::O noticias.json atual não é um JSON válido; vou substituí-lo.")
-    antigas = antigo.get("materias") if isinstance(antigo, dict) and isinstance(antigo.get("materias"), list) else []
+    if removidas and materias and not args.permitir_reducao:
+        print(f"::error::{len(removidas)} retirada(s). Revise e confirme com --permitir-reducao.")
+        return 1
 
     if not materias and antigas and not args.permitir_vazio:
         print("::error::O Supabase veio sem matérias publicadas, mas o noticias.json tem %d. Não apaguei a cópia (pode ser um erro). Se for de propósito, rode com --permitir-vazio." % len(antigas))
@@ -139,7 +161,9 @@ def main(argv=None):
         return 0
 
     agora = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
-    ARQUIVO.write_text(json.dumps({"gerado_em": agora, "materias": materias}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = ARQUIVO.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps({"gerado_em": agora, "materias": materias}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(ARQUIVO)
     print("noticias.json atualizado.")
     return 0
 

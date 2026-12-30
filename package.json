@@ -3,8 +3,13 @@
   "private": true,
   "version": "1.2.0",
   "scripts": {
-    "dev": "npx serve .",
-    "start": "npx serve .",
-    "build:css": "npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i src/input.css -o styles.css --minify"
+    "dev": "python3 -B publicar.py --local",
+    "start": "python3 -B publicar.py --local",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o styles.css --minify",
+    "test": "python3 -B -m unittest discover -s tests && node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "tailwindcss": "3.4.17"
   }
 }

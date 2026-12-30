@@ -135,9 +135,9 @@
     {
       "name": "Hugging Face Hub",
       "type": "API documentada",
-      "desc": "Modelos, datasets e Spaces publicados, com filtro por tarefa e ordenação. Ainda não há coleta automática ligada a ela.",
-      "status": "Prevista",
-      "ok": false,
+      "desc": "Modelos, datasets e Spaces publicados, com filtro por tarefa e ordenação. Incluída na coleta de candidatos para revisão editorial.",
+      "status": "Coleta de candidatos",
+      "ok": true,
       "url": "https://huggingface.co/docs/huggingface_hub/en/guides/search"
     },
     {
@@ -151,17 +151,17 @@
     {
       "name": "OpenRouter",
       "type": "API REST",
-      "desc": "Catálogo de modelos disponíveis por API, com preço e contexto. Ainda não há coleta automática ligada a ela.",
-      "status": "Prevista",
-      "ok": false,
+      "desc": "Catálogo de modelos disponíveis por API, com preço e contexto. Incluída na coleta de candidatos para revisão editorial.",
+      "status": "Coleta de candidatos",
+      "ok": true,
       "url": "https://openrouter.ai/models"
     },
     {
       "name": "GitHub",
       "type": "API de busca de repositórios",
-      "desc": "Repositórios novos por tópico (llm, agentes), filtrados por data de criação. Ainda não testada nem ligada ao Radar.",
-      "status": "Prevista",
-      "ok": false,
+      "desc": "Repositórios novos por tópico (llm, agentes), filtrados por data de criação. Incluída na coleta de candidatos para revisão editorial.",
+      "status": "Coleta de candidatos",
+      "ok": true,
       "url": "https://docs.github.com/en/rest/search/search#search-repositories"
     }
   ],

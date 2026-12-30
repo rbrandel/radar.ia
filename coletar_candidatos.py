@@ -207,7 +207,7 @@ def montar_candidatos(inicio, fim, sem_rede, token):
 
 def montar_corpo(hoje, sem_rede=False, token=None):
     fim = hoje
-    inicio = hoje - datetime.timedelta(days=7)
+    inicio = hoje - datetime.timedelta(days=6)
     domingo = hoje + datetime.timedelta(days=1)
     candidatos = montar_candidatos(inicio, fim, sem_rede, token)
     try:
@@ -237,7 +237,7 @@ def main():
     with open(args.saida, "w", encoding="utf-8") as f:
         f.write(corpo if corpo.endswith("\n") else corpo + "\n")
     print("Lembrete gravado em %s (%d caracteres), janela %s a %s." % (
-        args.saida, len(corpo), fmt(hoje - datetime.timedelta(days=7)), fmt(hoje)))
+        args.saida, len(corpo), fmt(hoje - datetime.timedelta(days=6)), fmt(hoje)))
     return 0
 
 

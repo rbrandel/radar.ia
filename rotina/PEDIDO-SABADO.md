@@ -21,6 +21,7 @@ Lançamentos reais de IA nessa janela, nas categorias modelos, agentes, voz e vi
 COMO ESCOLHER
 - De 5 a 8 itens. Menos é melhor do que item fraco. Se não houve novidade, devolva [].
 - Só entra item com fonte confiável e link que abre, e com data de lançamento dentro da janela.
+- Prefira a fonte primária em HTTPS e registre na tabela a seção que comprova o anúncio. Separe testes próprios, alegações do fornecedor e comparações independentes.
 - Não repita nada que já esteja no data.json (nem no a-verificar.json, se eu anexei).
 - Diversifique: evite concentrar tudo em um fornecedor ou em uma categoria quando houver alternativas relevantes.
 - Prefira o que muda o trabalho de alguém (recurso novo, preço, licença aberta, integração) ao que só repete divulgação.
@@ -36,6 +37,7 @@ O QUE DEVOLVER
 3. "Considerados e descartados", com o motivo de cada um, para eu ver o que ficou de fora.
 4. Itens incertos (fonte fraca ou data duvidosa) em uma lista separada, para o a-verificar.json. Não os coloque no arquivo principal.
 5. Opcional: a enquete "Teste e vote". Se eu pedir, devolva o arquivo no formato objeto { "lancamentos": [...], "candidatos_semana": [...], "destaque_uso": {...} } (descrito no topo do mesclar.py): 2 candidatos novos da semana (id c1 e c2, name, org, badge, url para testar e teste de uma linha) e, se eu quiser manter o bloco "mais usadas", os candidatos com "grupo": "uso" (id u1, u2...) mais o destaque_uso (titulo, nota, teste, fonte {n, u} e conferido). Para "mais usadas", use só dados de uma fonte pública que abra, cite a fonte e a data da conferência e não monte ranking sem fonte.
+Sem candidatos novos, omita a enquete. Nunca marque confirmar_repeticao em nome do editor.
 6. Opcional: uma legenda de Instagram com o resumo da edição, convidando a testar e votar.
 
 LISTA COLETADA AUTOMATICAMENTE

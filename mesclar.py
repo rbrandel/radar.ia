@@ -4,9 +4,9 @@ Atualização semanal do Radar de IA.
 
 Uso:
   python3 mesclar.py novos-2026-11-08.json            junta os lançamentos novos ao data.json
-  python3 mesclar.py novos-a.json novos-b.json        vários arquivos, na ordem informada
+  python3 mesclar.py a.json b.json        vários arquivos, na ordem informada
   python3 mesclar.py novos-2026-11-08.json --simular  mostra o resultado sem gravar nada
-  python3 mesclar.py novos-2026-11-08.json --hoje 2026-11-08   usa essa data como dia da checagem
+  python3 mesclar.py novos-2027-01-03.json --simular --hoje 2027-01-03   usa essa data como dia da checagem
   python3 mesclar.py --so-copia-embutida              só refaz a cópia de segurança dentro do index.html
 
 O arquivo de novos é uma lista JSON (veja novos.modelo.json). Uma lista vazia ([]) registra
@@ -16,7 +16,7 @@ O arquivo também pode ser um objeto { "lancamentos": [ ... ] } e, junto, trazer
   "candidatos_semana": [ {id, name, org, badge, grupo, url, teste}, ... ]   (de 1 a 20; troca a lista inteira)
   "destaque_uso": {titulo, nota, teste, fonte: {n, u}, conferido}            (bloco "mais usadas")
 Candidatos com "grupo": "uso" exigem o destaque_uso, com fonte e data de conferência.
-Endereços (url e fonte.u) precisam começar com https://. Sem essas duas chaves, a enquete não muda.
+Endereços (url e fonte.u) precisam começar com https://. Só uma lista explícita abre a enquete por sete datas.
 
 Regras (se algo falhar, NADA é gravado):
   - todos os campos são obrigatórios: d, n, o, c, p, l, s, a, t e f (fonte: {"n": nome, "u": endereço});
@@ -26,6 +26,7 @@ Regras (se algo falhar, NADA é gravado):
   - o que ficar mais velho que a janela (21 dias) vai para arquivo_historico.json.
 Só usa a biblioteca padrão do Python 3.
 """
+import argparse
 import copy
 import datetime
 import json
@@ -77,7 +78,7 @@ def ler_json(caminho, padrao=None):
 
 
 def gravar_json(caminho, dados):
-    tmp = caminho + ".tmp"
+    tmp = os.fspath(caminho) + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
     os.replace(tmp, caminho)
@@ -143,7 +144,7 @@ def validar_item(bruto, rotulo, hoje, janela):
         erros.append("%s: a data \"%s\" não existe ou não está no formato AAAA-MM-DD." % (rotulo, item["d"]))
     elif d > hoje:
         erros.append("%s: a data %s é depois de hoje (%s). Confira o ano e o mês." % (rotulo, item["d"], hoje.isoformat()))
-    elif d < hoje - datetime.timedelta(days=janela):
+    elif d < hoje - datetime.timedelta(days=janela - 1):
         avisos.append("%s: a data %s está fora da janela de %d dias; o item irá direto para o arquivo." % (rotulo, item["d"], janela))
 
     f = item["f"]
@@ -241,77 +242,69 @@ def validar_candidatos(bruto, rotulo):
     return limpos, erros
 
 
-def embutir_copia(dados):
-    """Grava no index.html a cópia dos dados usada quando o data.json não carrega."""
-    if not os.path.exists(INDEX_FILE):
-        return False
+def preparar_copia(dados):
+    """Prepara no index.html a cópia dos dados usada quando o data.json não carrega."""
     with open(INDEX_FILE, "r", encoding="utf-8") as f:
         html = f.read()
     if len(RE_COPIA.findall(html)) != 1:
-        print("AVISO: o bloco <script id=\"radar-fallback\"> não foi encontrado no index.html; a cópia embutida não foi atualizada.")
-        return False
+        sys.exit("Bloco radar-fallback ausente ou duplicado. Publicação cancelada.")
     carga = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    novo = RE_COPIA.sub(lambda m: m.group(1) + carga + m.group(3), html, count=1)
+    return RE_COPIA.sub(lambda m: m.group(1) + carga + m.group(3), html, count=1)
+
+
+def gravar_copia(novo):
     tmp = INDEX_FILE + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(novo)
     os.replace(tmp, INDEX_FILE)
-    return True
 
 
 def main(argv):
-    args = argv[1:]
-    if "-h" in args or "--help" in args:
-        print(__doc__)
-        return 0
-
-    def opcao(nome):
-        if nome in args:
-            i = args.index(nome)
-            if i + 1 >= len(args):
-                sys.exit("A opção %s precisa de um valor." % nome)
-            return args[i + 1]
-        return None
-
-    simular = "--simular" in args
-    so_copia = "--so-copia-embutida" in args
-    texto_hoje = opcao("--hoje")
-    if texto_hoje:
-        hoje = data_valida(texto_hoje)
-        if hoje is None:
-            sys.exit("--hoje precisa ser uma data real no formato AAAA-MM-DD.")
-    else:
-        hoje = hoje_brasilia()
-
-    valores = {texto_hoje} if texto_hoje else set()
-    arquivos = [a for a in args if not a.startswith("--") and a not in valores]
-
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arquivos", nargs="*")
+    parser.add_argument("--simular", action="store_true")
+    parser.add_argument("--so-copia-embutida", action="store_true")
+    parser.add_argument("--hoje", type=data_valida, default=hoje_brasilia())
+    args = parser.parse_args(argv[1:])
+    hoje, arquivos, simular = args.hoje, args.arquivos, args.simular
+    if not hoje:
+        parser.error("Data inválida.")
+    if hoje > hoje_brasilia() and not simular:
+        parser.error("Para uma edição futura, use --simular.")
     dados = ler_json(DATA_FILE)
-    if not isinstance(dados, dict):
-        sys.exit("data.json precisa ser um objeto JSON { ... }.")
-    if not isinstance(dados.get("lancamentos"), list):
-        dados["lancamentos"] = []
-
-    if so_copia:
-        if embutir_copia(dados):
-            print("Cópia embutida do index.html atualizada com o data.json atual.")
+    if not isinstance(dados, dict) or not isinstance(dados.get("lancamentos"), list):
+        sys.exit("Catálogo inválido.")
+    if args.so_copia_embutida:
+        html = preparar_copia(dados)
+        if not simular:
+            gravar_copia(html)
         return 0
-
     if not arquivos:
-        print(__doc__)
-        return 2
+        parser.error("Informe um lote de lançamentos.")
+    if not data_valida(dados.get("data_checagem")) or hoje < data_valida(dados["data_checagem"]):
+        sys.exit("A data da edição não pode retroceder.")
+    for caminho in arquivos:
+        nome = os.path.basename(caminho)
+        if nome.startswith("novos-") and nome != f"novos-{hoje.isoformat()}.json":
+            sys.exit(f"{nome}: a data do lote deve coincidir com a edição ({hoje}).")
 
     janela = int(dados.get("janela_dias") or JANELA_PADRAO)
 
     # 1) lê e valida tudo antes de mexer em qualquer coisa
     novos, erros, avisos, ignorados = [], [], [], 0
-    votacao = {}  # candidatos_semana e destaque_uso vindos dos arquivos (o último arquivo vence)
+    votacao = {}
+    repetir = False
     destaque_com_erro = False
     for arq in arquivos:
         lista = ler_json(arq)
         if isinstance(lista, dict) and isinstance(lista.get("lancamentos"), list):
             nome_arq = os.path.basename(arq)
+            if "destaque_uso" in lista and "candidatos_semana" not in lista:
+                erros.append("Envie a lista de candidatos junto com destaque_uso.")
             if "candidatos_semana" in lista:
+                if "candidatos_semana" in votacao:
+                    erros.append("Há mais de uma enquete para a mesma edição.")
+                repetir = lista.get("confirmar_repeticao") is True
                 cands, e = validar_candidatos(lista["candidatos_semana"], nome_arq)
                 erros += e
                 if not e:
@@ -337,7 +330,19 @@ def main(argv):
             if not e:
                 novos.append(item)
     # regra: candidatos do grupo "uso" só valem com o bloco destaque_uso (fonte e data de conferência)
-    cands_final = votacao.get("candidatos_semana", dados.get("candidatos_semana") or [])
+    if ignorados and not novos:
+        erros.append("Lote apenas com exemplos. Envie [] para confirmar semana sem novidades.")
+    cands_final = votacao.get("candidatos_semana", [])
+    if cands_final:
+        anteriores = dados.get("candidatos_semana", [])
+        def novidades(lista):
+            return {c["name"].casefold() for c in lista if c.get("grupo") != "uso"}
+        inicio = data_valida(dados.get("enquete_inicio"))
+        if inicio and 0 <= (hoje - inicio).days < 7:
+            if inicio != hoje or cands_final != anteriores:
+                erros.append("Uma rodada aberta não pode ser substituída.")
+        elif novidades(cands_final) & novidades(anteriores) and not repetir:
+            erros.append("Revise os candidatos repetidos e use confirmar_repeticao: true se intencional.")
     dest_final = votacao.get("destaque_uso", dados.get("destaque_uso"))
     if "candidatos_semana" in votacao or "destaque_uso" in votacao:
         tem_uso = any(isinstance(c, dict) and c.get("grupo") == "uso" for c in cands_final)
@@ -368,8 +373,9 @@ def main(argv):
             adicionados += 1
     base["lancamentos"].sort(key=lambda x: x["d"], reverse=True)
 
-    # 2b) enquete da semana (só muda se o arquivo trouxe candidatos_semana ou destaque_uso)
+    # Sem nova lista, o início antigo não acompanha a nova edição.
     if "candidatos_semana" in votacao:
+        base["enquete_inicio"] = hoje.isoformat()
         base["candidatos_semana"] = votacao["candidatos_semana"]
     if "destaque_uso" in votacao:
         base["destaque_uso"] = votacao["destaque_uso"]
@@ -383,7 +389,7 @@ def main(argv):
     base["janela_dias"] = janela
 
     # 4) o que passou da janela vai para o arquivo
-    corte = hoje - datetime.timedelta(days=janela)
+    corte = hoje - datetime.timedelta(days=janela - 1)
     ativos, saem = [], []
     for it in base["lancamentos"]:
         d = data_valida(it.get("d"))
@@ -391,7 +397,7 @@ def main(argv):
     base["lancamentos"] = ativos
     arquivo = ler_json(ARCHIVE_FILE, [])
     if not isinstance(arquivo, list):
-        arquivo = []
+        sys.exit("Histórico inválido. Nada foi gravado.")
     ja = {(str(x.get("n", "")).casefold(), x.get("d"), str(x.get("o", "")).casefold()) for x in arquivo}
     for it in saem:
         if (it["n"].casefold(), it["d"], it["o"].casefold()) not in ja:
@@ -402,13 +408,14 @@ def main(argv):
     if sem_fonte:
         print("AVISO: %d item(ns) ativo(s) sem fonte: %s" % (len(sem_fonte), "; ".join(sem_fonte)))
 
+    html = preparar_copia(base)
     if not simular:
         gravar_json(DATA_FILE, base)
         gravar_json(ARCHIVE_FILE, arquivo)
-        embutir_copia(base)
+        gravar_copia(html)
 
     abertos = sum(1 for i in ativos if i.get("l") == "aberto")
-    ult7 = sum(1 for i in ativos if (hoje - data_valida(i["d"])).days <= 7)
+    ult7 = sum(1 for i in ativos if (hoje - data_valida(i["d"])).days < 7)
     print("\n%sEdição: %s (checagem em %s)" % ("[SIMULAÇÃO] " if simular else "", base["edicao"], base["data_checagem"]))
     print("  novos: %d | atualizados: %d | enviados ao arquivo: %d" % (adicionados, atualizados, len(saem)))
     print("  ativos no radar: %d | arquivados no total: %d" % (len(ativos), len(arquivo)))

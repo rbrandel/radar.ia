@@ -1,0 +1,53 @@
+name: Conferir cópia pública das matérias
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+    inputs:
+      confirmar_retiradas:
+        description: Retiradas de matérias revisadas pelo editor
+        type: boolean
+        default: false
+permissions:
+  contents: read
+
+jobs:
+  copiar:
+    if: github.ref == 'refs/heads/main'
+    concurrency: radar-dados
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      mudou: ${{ steps.copia.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: copia
+        env:
+          CONFIRMAR: ${{ inputs.confirmar_retiradas }}
+        run: |
+          opcoes=()
+          if [[ "$CONFIRMAR" == true ]]; then opcoes+=(--permitir-reducao); fi
+          python3 -B exportar_materias.py "${opcoes[@]}"
+          git diff --quiet -- noticias.json && exit 0
+          python3 -B publicar.py
+          git config user.name "Radar de IA (automático)"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- noticias.json
+          git commit -m "chore(auto): atualizar cópia das matérias publicadas"
+          git push origin HEAD:main
+          echo "mudou=true" >> "$GITHUB_OUTPUT"
+  validar:
+    needs: copiar
+    if: needs.copiar.outputs.mudou == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

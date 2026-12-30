@@ -3,16 +3,123 @@
   "title": "Radar IA Labs - Candidato",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "title", "source_url", "source_type", "published_on", "status"],
+  "required": [
+    "id",
+    "title",
+    "source_url",
+    "source_type",
+    "published_on",
+    "status"
+  ],
   "properties": {
-    "id": {"type": "string", "minLength": 1},
-    "title": {"type": "string", "minLength": 1},
-    "source_url": {"type": "string", "format": "uri"},
-    "source_type": {"enum": ["primary", "secondary"]},
-    "published_on": {"type": "string", "format": "date"},
-    "category": {"type": "string"},
-    "summary": {"type": "string"},
-    "status": {"enum": ["collected", "under_review", "approved", "rejected"]},
-    "notes": {"type": "string"}
-  }
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "source_type": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "published_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "category": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "collected",
+        "under_review",
+        "approved",
+        "rejected"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_on": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date"
+    },
+    "evidence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versions": {
+      "type": "string",
+      "minLength": 1
+    },
+    "method": {
+      "type": "string",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reviewed_on",
+          "reviewed_by",
+          "evidence"
+        ],
+        "properties": {
+          "source_type": {
+            "const": "primary"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "category"
+        ],
+        "properties": {
+          "category": {
+            "const": "comparacao"
+          },
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "versions",
+          "method",
+          "limitations"
+        ]
+      }
+    }
+  ]
 }
