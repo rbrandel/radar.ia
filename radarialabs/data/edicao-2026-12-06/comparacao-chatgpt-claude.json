@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "edition": "2026-12-06",
+  "status": "comparison_only",
+  "publication_enabled": false,
+  "editorial_approval_required": true,
+  "notes": [
+    "O texto da analise do Claude foi fornecido pelo editor; recomendações não equivalem à decisão do editor.",
+    "URL oficial da DeepL foi confirmada em 04/12; anúncio em 26/11, fora da janela semanal.",
+    "Diferenças na classificação de verificacao refletem alcance de cada análise, nao a veracidade integral de alegacoes de fornecedor."
+  ],
+  "candidates": [
+    {
+      "candidate_id": "RADAR-20261206-DOTS",
+      "title": "ChatGPT Dots: expansão de acesso aos planos Plus",
+      "source_url": "https://openai.com/pt-BR/index/bringing-dots-to-more-people-in-chatgpt/",
+      "source_date": "2026-12-02",
+      "chatgpt_score": 93,
+      "claude_score": 76,
+      "combined_score": 85,
+      "score_gap": 17,
+      "consensus": [
+        {
+          "field": "evidencia",
+          "chatgpt": 4,
+          "claude": 4
+        },
+        {
+          "field": "recommendation",
+          "chatgpt": "testar",
+          "claude": "testar"
+        }
+      ],
+      "divergences": [
+        {
+          "field": "impacto",
+          "chatgpt": 5,
+          "claude": 4
+        },
+        {
+          "field": "aplicabilidade",
+          "chatgpt": 5,
+          "claude": 4
+        },
+        {
+          "field": "novidade",
+          "chatgpt": 4,
+          "claude": 2
+        },
+        {
+          "field": "verification",
+          "chatgpt": "parcial",
+          "claude": "verificado"
+        }
+      ],
+      "chatgpt_recommendation": "testar",
+      "claude_recommendation": "testar",
+      "editorial_decision": "pending",
+      "publication_enabled": false
+    },
+    {
+      "candidate_id": "RADAR-20261206-MUSE",
+      "title": "Meta Muse: chegada oficial ao Brasil",
+      "source_url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+      "source_date": "2026-12-03",
+      "chatgpt_score": 95,
+      "claude_score": 72,
+      "combined_score": 84,
+      "score_gap": 23,
+      "consensus": [
+        {
+          "field": "evidencia",
+          "chatgpt": 4,
+          "claude": 4
+        },
+        {
+          "field": "verification",
+          "chatgpt": "parcial",
+          "claude": "parcial"
+        },
+        {
+          "field": "recommendation",
+          "chatgpt": "testar",
+          "claude": "testar"
+        }
+      ],
+      "divergences": [
+        {
+          "field": "impacto",
+          "chatgpt": 5,
+          "claude": 4
+        },
+        {
+          "field": "aplicabilidade",
+          "chatgpt": 5,
+          "claude": 3
+        },
+        {
+          "field": "novidade",
+          "chatgpt": 5,
+          "claude": 3
+        }
+      ],
+      "chatgpt_recommendation": "testar",
+      "claude_recommendation": "testar",
+      "editorial_decision": "pending",
+      "publication_enabled": false
+    },
+    {
+      "candidate_id": "RADAR-20261206-CLIPSTRAL",
+      "title": "Mistral Multimodal Embed (Clipstral): modelo aberto multimodal",
+      "source_url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "source_date": "2026-11-30",
+      "chatgpt_score": 80,
+      "claude_score": 73,
+      "combined_score": 77,
+      "score_gap": 7,
+      "consensus": [
+        {
+          "field": "aplicabilidade",
+          "chatgpt": 4,
+          "claude": 4
+        },
+        {
+          "field": "evidencia",
+          "chatgpt": 4,
+          "claude": 4
+        },
+        {
+          "field": "novidade",
+          "chatgpt": 4,
+          "claude": 4
+        },
+        {
+          "field": "recommendation",
+          "chatgpt": "testar",
+          "claude": "testar"
+        }
+      ],
+      "divergences": [
+        {
+          "field": "impacto",
+          "chatgpt": 4,
+          "claude": 3
+        },
+        {
+          "field": "verification",
+          "chatgpt": "parcial",
+          "claude": "verificado"
+        }
+      ],
+      "chatgpt_recommendation": "testar",
+      "claude_recommendation": "testar",
+      "editorial_decision": "pending",
+      "publication_enabled": false
+    },
+    {
+      "candidate_id": "RADAR-20261206-AUREV2",
+      "title": "DeepL Aure v2: atualização da tradução de voz",
+      "source_url": "https://www.deepl.com/en/press-release/aure-v2",
+      "source_date": "2026-11-26",
+      "chatgpt_score": 54,
+      "claude_score": 28,
+      "combined_score": 41,
+      "score_gap": 26,
+      "consensus": [
+        {
+          "field": "aplicabilidade",
+          "chatgpt": 2,
+          "claude": 2
+        }
+      ],
+      "divergences": [
+        {
+          "field": "impacto",
+          "chatgpt": 3,
+          "claude": 2
+        },
+        {
+          "field": "evidencia",
+          "chatgpt": 3,
+          "claude": 0
+        },
+        {
+          "field": "novidade",
+          "chatgpt": 3,
+          "claude": 1
+        },
+        {
+          "field": "verification",
+          "chatgpt": "parcial",
+          "claude": "nao_verificado"
+        },
+        {
+          "field": "recommendation",
+          "chatgpt": "acompanhar",
+          "claude": "descartar"
+        }
+      ],
+      "chatgpt_recommendation": "acompanhar",
+      "claude_recommendation": "descartar",
+      "editorial_decision": "pending",
+      "publication_enabled": false
+    }
+  ]
+}

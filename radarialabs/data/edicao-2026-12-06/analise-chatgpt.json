@@ -1,0 +1,71 @@
+[
+  {
+    "candidate_id": "RADAR-20261206-DOTS",
+    "provider": "chatgpt",
+    "summary": "O fato verificável é a expansão global dos Dots ao Plus em 02/12, não o lançamento original. O fabricante descreve assistência contínua, ferramentas conectadas e aprovações para ações sensíveis. O uso efetivo, limites e consistência ainda devem ser testados; Carteira está restrita aos EUA.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 5,
+      "aplicabilidade": 5,
+      "evidencia": 4,
+      "novidade": 4
+    },
+    "evidence": [
+      "https://openai.com/pt-BR/index/bringing-dots-to-more-people-in-chatgpt/",
+      "https://openai.com/index/introducing-dots/"
+    ]
+  },
+  {
+    "candidate_id": "RADAR-20261206-MUSE",
+    "provider": "chatgpt",
+    "summary": "A Meta confirma lançamento do Muse no Brasil em 03/12, em português, para maiores de 18 anos, no navegador, Android, iOS e WhatsApp. Há integrações anunciadas com mais de 20 parceiros, disponibilizadas gradualmente. Alegações de segurança e execução precisam ser distinguidas de testes independentes.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 5,
+      "aplicabilidade": 5,
+      "evidencia": 4,
+      "novidade": 5
+    },
+    "evidence": [
+      "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+      "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/"
+    ]
+  },
+  {
+    "candidate_id": "RADAR-20261206-CLIPSTRAL",
+    "provider": "chatgpt",
+    "summary": "O anúncio de 30/11 e a ficha do Hugging Face confirmam modelo multimodal de 1,24B parâmetros com pesos sob Apache 2.0, aplicável a busca visual, vídeo e texto. Melhorias em benchmarks são alegações da Mistral, não confirmadas por avaliação independente nesta pesquisa. Testes práticos devem considerar custo e confiabilidade de execução local.",
+    "verification": "parcial",
+    "recommendation": "testar",
+    "scores": {
+      "impacto": 4,
+      "aplicabilidade": 4,
+      "evidencia": 4,
+      "novidade": 4
+    },
+    "evidence": [
+      "https://mistral.ai/news/mistral-multimodal-embed/",
+      "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "https://docs.mistral.ai/models/mistral-multimodal-embed"
+    ]
+  },
+  {
+    "candidate_id": "RADAR-20261206-AUREV2",
+    "provider": "chatgpt",
+    "summary": "DeepL confirma o anúncio em 26/11 de Aure v2. Redução de 50% da latência é de benchmark interno do fornecedor; seis idiomas iniciais não incluem português. Como a data antecede a janela editorial desta edição, recomendamos acompanhamento ou artigo temático futuro, não lançamento desta semana.",
+    "verification": "parcial",
+    "recommendation": "acompanhar",
+    "scores": {
+      "impacto": 3,
+      "aplicabilidade": 2,
+      "evidencia": 3,
+      "novidade": 3
+    },
+    "evidence": [
+      "https://www.deepl.com/en/press-release/aure-v2",
+      "https://www.deepl.com/en/products/voice/aure"
+    ]
+  }
+]
