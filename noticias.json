@@ -1,6 +1,751 @@
 {
-  "gerado_em": "2026-11-04T17:00:00-03:00",
+  "gerado_em": "2026-12-30T20:56:13+00:00",
   "materias": [
+    {
+      "slug": "retrospectiva-2026-top-10-ias",
+      "titulo": "Retrospectiva 2026 | As 10 IAs que marcaram o ano e levaria para 2027",
+      "chamada": "O Radar Mundial de IA fecha o ano com uma curadoria de adoção, eficiência e potencial estratégico para educação, indústria e negócios.",
+      "corpo": "2026 foi um ano em que a inteligência artificial deixou de ser percebida apenas como um lugar para conversar. Modelos, agentes, ferramentas de programação e plataformas de pesquisa passaram a fazer parte de fluxos de trabalho. Mas a tecnologia só faz sentido quando está associada a um problema concreto, a evidências e à responsabilidade humana.\n\nEsta retrospectiva é um TOP 10 editorial do Radar Mundial de IA. Inclui produtos consolidados que evoluíram no ano, agentes novos e famílias de modelos. Não classifica apenas lançamentos e não pretende identificar a melhor IA para toda tarefa.\n\n## TOP 10 de 2026\n\n1. **ChatGPT — 4,80/5.** Amplitude de tarefas e adoção web; evolução dos modelos e agentes de trabalho contínuo. [Acessar](https://chatgpt.com/).\n2. **Gemini — 4,65/5.** Forte alcance e multimodalidade, com atenção a planos e disponibilidade regional. [Acessar](https://gemini.google.com/).\n3. **Claude — 4,50/5.** Análise, raciocínio, documentação e código; modelos premium exigem adequação de custo. [Acessar](https://claude.ai/).\n4. **Microsoft 365 Copilot — 4,35/5.** Inteligência integrada a documentos e rotinas empresariais; depende de licenças, dados e permissões. [Acessar](https://www.microsoft.com/en-us/microsoft-365/copilot).\n5. **Gemini Notebook — 4,20/5.** Antigo NotebookLM; leitura, síntese e aprendizagem baseada em fontes, com verificação humana. [Acessar](https://notebook.google.com/).\n6. **GitHub Copilot — 4,15/5.** Apoio ao desenvolvimento e revisão de código; testes e segurança continuam indispensáveis. [Acessar](https://github.com/features/copilot).\n7. **Qwen — 4,00/5.** Ecossistema de modelos e pesos públicos, favorável à experimentação técnica; requer infraestrutura adequada. [Acessar](https://github.com/QwenLM/Qwen4).\n8. **DeepSeek — 4,00/5.** Alternativas em API e pesos disponíveis; custo completo, conformidade e requisitos precisam ser avaliados. [Acessar](https://www.deepseek.com/).\n9. **Perplexity — 3,85/5.** Pesquisa e referências verificáveis, combinadas com agentes; sempre conferir a origem da informação. [Acessar](https://www.perplexity.ai/).\n10. **Muse — 3,80/5.** Entrada no Brasil e proposta de assistência proativa, com integrações e maturidade ainda em avaliação. [Acessar](https://muse.ai/).\n\nQwen e DeepSeek empataram na pontuação global; Qwen ficou à frente no critério potencial para 2027. ChatGPT inclui sua família de modelos e Dots/Codex; Gemini não inclui Gemini Notebook, que permanece um produto autônomo de pesquisa. Microsoft 365 Copilot e GitHub Copilot são ferramentas de trabalhos distintos. Não são posições de modelos subjacentes usados por outras plataformas.\n\n## Por que esses nomes?\n\nEm novembro, estimativas da Similarweb indicaram 5,89 bilhões de visitas ao ChatGPT, 2,51 bilhões ao Gemini e 1,41 bilhão ao Claude. Visitas não equivalem a pessoas, assinaturas ou uso em APIs. Já a Microsoft informou mais de 30 milhões de assentos pagos de M365 Copilot e 50 milhões de usuários do GitHub Copilot em FY2026, duas métricas diferentes. O Google informou em julho mais de 30 milhões de pessoas usando Gemini Notebook; a janela de medição não foi informada.\n\nNo ecossistema de modelos, a análise Apollo de 16/12, com base no Hugging Face, destacou 170 milhões de downloads oficiais Qwen e 26 milhões DeepSeek nos 30 dias até 9/12. São downloads, e não usuários únicos. Para Perplexity, Muse e outras plataformas, a pesquisa CCIA/Morning Consult dos EUA oferece um indicador complementar de assinatura declarada por usuários de IA, sem representar a população mundial.\n\n**Atualização de fechamento (18/12, dentro do corte):** o [Gemini Helium, anunciado pelo Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/), busca reduzir latência e custo em fluxos complexos; os ganhos divulgados em testes internos não demonstram superioridade sobre as demais IAs. Na mesma data, a [Anthropic anunciou novas salvaguardas](https://www.anthropic.com/news/expanding-safeguards-ai-research) que preveem restringir pesquisas de pré-treinamento de LLMs a partir do próximo Opus, sem bloquear toda pesquisa em IA. O Radar mantém a classificação e as notas editoriais, incorporando essas evidências como contexto de eficiência e governança.\n\n## Quatro tendências para 2027\n\n- **Agentes supervisionados.** Dots, Muse e outras experiências mostram o deslocamento da pergunta isolada para tarefas acompanhadas. Ações externas devem ter autorização, limites, logs e possibilidade de interrupção.\n- **Aprender com IA.** Cadernos baseados em fontes, simulação, tutoria e desenvolvimento de código podem enriquecer a educação profissional. A avaliação deve exigir competência demonstrada, não apenas texto produzido.\n- **Mais autonomia tecnológica.** Pesos disponíveis e opções de execução local permitem experimentar arquiteturas diferentes, quando houver viabilidade, infraestrutura e governança. Não confundir licença aberta com operação gratuita.\n- **IA dentro do processo empresarial.** A adoção só produz valor quando dados, processos, responsabilidades e métricas estão definidos. Comece com tarefas de baixo risco, mensuráveis e sujeitas à revisão.\n\n## Como escolher a IA certa?\n\nPara um educador: comece com um roteiro didático, fontes autorizadas e rubrica de aprendizagem. Para uma indústria: escolha um processo não crítico, mensure seu tempo atual e faça piloto com dados fictícios. Para uma PME: organize o atendimento e as responsabilidades antes de automatizar. Para um desenvolvedor: use branch isolada, testes e revisão. Em todos os casos, compare o resultado aceitável, o retrabalho, o custo, os riscos e a satisfação do usuário.\n\n## Metodologia e transparência\n\nPopularidade e adoção pesam 30%; eficiência estimada por aplicação, 40%; potencial estratégico para 2027, 30%. Cada dimensão recebe nota de 1 a 5 com base em evidências e julgamento editorial. Na igualdade da média, prevalece eficiência e depois potencial futuro. Diferentes métricas de adoção são proxies; não foram convertidas artificialmente em usuários. Não foi executado um ensaio uniforme das dez IAs, e benchmarks de configurações distintas não foram combinados. As notas não são medição de desempenho. O Radar consultou seu catálogo de outubro a dezembro e fontes externas referentes a 2026; o histórico interno não representa coleta de janeiro a dezembro.\n\n**Corte editorial: 20/12/2026.** Dados do mercado publicados até o corte, com períodos identificados. Novidades posteriores ficam para as próximas edições.\n\n## Uma pergunta para 2027\n\nQual dessas IAs você realmente usaria para resolver um problema — e qual resultado esperaria medir? A Rota.IA e o Radar seguirão investigando essa conexão entre tecnologia, competências, governança e transformação.\n\nObrigado por acompanhar o Radar Mundial de IA. Que 2027 seja um ano de aprendizado, prosperidade e inovação responsável.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "TOP 10",
+        "2027",
+        "Radar Mundial de IA",
+        "Indústria",
+        "Educação"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Similarweb — visitas globais em novembro de 2026, atualização em dezembro",
+          "u": "https://www.similarweb.com/blog/research/market-research/most-visited-websites/"
+        },
+        {
+          "n": "CCIA/Morning Consult — SPICE Report 2026, figura 6",
+          "u": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13"
+        },
+        {
+          "n": "Apollo — downloads oficiais no Hugging Face Hub, p. 59",
+          "u": "https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf#page=59"
+        },
+        {
+          "n": "Microsoft — Annual Report FY2026",
+          "u": "https://www.microsoft.com/investor/reports/ar26/"
+        },
+        {
+          "n": "Google — NotebookLM passa a ser Gemini Notebook",
+          "u": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"
+        },
+        {
+          "n": "Hugging Face — apresentação Qwen4, em colaboração com a equipe Qwen",
+          "u": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "n": "DeepSeek — model card V4.1 Flash",
+          "u": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+        },
+        {
+          "n": "Google — Gemini 4 Neon",
+          "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        },
+        {
+          "n": "Anthropic — Claude Fable 5.2 e Mythos 5.2",
+          "u": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "n": "OpenAI — Dots, atualização de acesso",
+          "u": "https://openai.com/index/introducing-dots/"
+        },
+        {
+          "n": "Meta — Muse no Brasil",
+          "u": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/"
+        },
+        {
+          "n": "METR — revisão do desenho do estudo de produtividade de desenvolvedores",
+          "u": "https://metr.org/blog/2026-02-24-uplift-update/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-27T11:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "retrospectiva-2026-2-1-gemini-chatgpt",
+      "titulo": "Retrospectiva 2026 | 2º e 1º: Gemini e ChatGPT — da conversa à colaboração",
+      "chamada": "No Natal, revelamos as duas primeiras posições e uma mensagem sobre a inteligência artificial que vale levar para 2027.",
+      "corpo": "Hoje chegamos às duas primeiras posições da nossa retrospectiva. A escolha não significa que uma plataforma supere todas as demais em qualquer tarefa. Significa que, nas evidências disponíveis, duas experiências reuniram forte adoção, versatilidade e perspectivas de uso em cenários variados.\n\n## 2º lugar — Gemini (Google)\n\nNota editorial: 4,65/5 (popularidade 4,5; eficiência 4,5; levaria para 2027 5).\n\nEm novembro, a Similarweb estimou 2,51 bilhões de visitas ao domínio gemini.google.com. No levantamento CCIA/Morning Consult, 67% dos usuários de IA entrevistados nos EUA indicaram uma assinatura gratuita ou paga do Gemini. Em 18 de novembro, o Google apresentou Gemini 4 Neon, voltado a tarefas complexas.\n\nO anúncio de 14 de dezembro de um novo agente pessoal amplia a visão de assistência proativa, mas a disponibilidade inicial foi restrita a Estados Unidos, Canadá, Austrália e Coreia do Sul. Não confundir esse lançamento com a expansão de Gemini Live.\n\nEm 18 de dezembro, o Google também apresentou o Gemini Helium, voltado à eficiência em tarefas complexas e de alto volume. Segundo testes internos da empresa, o modelo reduziu custos estimados em algumas tarefas de código em 20% a 30% e, em determinada configuração, completou etapas de programação até duas vezes mais rápido que o Gemini Hydrogen. São resultados anunciados pelo fornecedor, não uma comparação independente com as demais IAs do TOP 10. A nota editorial permanece inalterada. [Google — anúncio de Gemini Helium (18/12)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/).\n\n**Aplicação:** em uma empresa que utiliza Google Workspace, experimente sintetizar materiais autorizados e montar uma proposta de ação, com conferência dos dados e permissões. Na educação, investigue conteúdos multimodais e proponha exercícios que exijam explicação e análise crítica, mantendo o professor no processo.\n\n**Limites:** disponibilidade regional, planos elegíveis, privacidade, limites de execução e possíveis erros. Gemini Notebook foi avaliado à parte por ser um produto standalone de pesquisa; não foi usado para somar adoção ao Gemini.\n\n[Conheça o Gemini](https://gemini.google.com/) · [Similarweb — visitas globais em novembro de 2026, atualização em dezembro](https://www.similarweb.com/blog/research/market-research/most-visited-websites/) | [CCIA/Morning Consult — SPICE Report 2026, figura 6](https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13) | [Google — Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/) | [Google — agente pessoal Gemini](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) | [Google — agente Gemini Live](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/).\n\n## 1º lugar — ChatGPT (OpenAI)\n\nNota editorial: 4,80/5 (popularidade 5; eficiência 4,5; levaria para 2027 5).\n\nA estimativa Similarweb de novembro foi de 5,89 bilhões de visitas ao chatgpt.com, e a pesquisa CCIA/Morning Consult registrou 71% dos usuários de IA entrevistados com assinatura gratuita ou paga. Essas métricas mostram alcance, não superioridade técnica.\n\nO Radar registrou GPT-6.3 Astra na API em 11 de dezembro. A ampliação dos Dots, anunciados em setembro, e Skydive, em dezembro, reforça a trajetória em direção a tarefas continuadas e interfaces multimodais. Skydive teve anúncio em 14/12 e atualização de suporte Windows em 18/12; o acesso depende da conta elegível.\n\n**Aplicação:** combine pesquisa com fontes, estruturação de documentos, programação e acompanhamento de projetos. Por exemplo, para o Radar, peça que um agente prepare uma lista de novidades, registre evidências e deixe itens controversos para revisão. Para educação e indústria, use dados sintéticos nas experiências e só amplie permissões mediante validação.\n\n**Limites:** as respostas podem conter erros, agentes podem agir fora da intenção e não existe ganho universal de eficiência. Medir retrabalho, custo, tempo e resultados aceitos é mais importante do que aceitar um benchmark como garantia.\n\n[Conheça o ChatGPT](https://chatgpt.com/) · [Similarweb — visitas globais em novembro de 2026, atualização em dezembro](https://www.similarweb.com/blog/research/market-research/most-visited-websites/) | [CCIA/Morning Consult — SPICE Report 2026, figura 6](https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13) | [OpenAI — notas de lançamento de modelos](https://help.openai.com/pt-br/articles/9624314-model-release-notes) | [OpenAI — Dots, atualização de acesso](https://openai.com/index/introducing-dots/) | [OpenAI — Meet Skydive](https://openai.com/index/meet-skydive/).\n\n## A tecnologia a serviço das pessoas\n\nNeste Natal, desejo que a inovação nos ajude a dedicar mais tempo ao que importa: aprender, criar, cuidar das pessoas e construir oportunidades. A IA deve ampliar a capacidade humana, não substituir nossa responsabilidade.\n\nNo domingo, 27 de dezembro, a retrospectiva consolidada reunirá as dez posições e os caminhos para 2027.\n\nO Ranking é editorial, não um benchmark: adoção 30%, eficiência 40% e potencial para 2027 30%. As notas refletem evidências públicas, utilidade, maturidade e limites; não medi ganhos em testes próprios. Recorte editorial: até 20/12/2026.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "Modelos",
+        "Agentes",
+        "Natal"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Similarweb — visitas globais em novembro de 2026, atualização em dezembro",
+          "u": "https://www.similarweb.com/blog/research/market-research/most-visited-websites/"
+        },
+        {
+          "n": "CCIA/Morning Consult — SPICE Report 2026, figura 6",
+          "u": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13"
+        },
+        {
+          "n": "Google — Gemini 4 Neon",
+          "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+        },
+        {
+          "n": "Google — agente pessoal Gemini",
+          "u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        },
+        {
+          "n": "Google — agente Gemini Live",
+          "u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+        },
+        {
+          "n": "OpenAI — notas de lançamento de modelos",
+          "u": "https://help.openai.com/pt-br/articles/9624314-model-release-notes"
+        },
+        {
+          "n": "OpenAI — GPT-6.3 Astra (API e produto)",
+          "u": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "n": "OpenAI — Dots, atualização de acesso",
+          "u": "https://openai.com/index/introducing-dots/"
+        },
+        {
+          "n": "OpenAI — Meet Skydive",
+          "u": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "n": "Google — Gemini Helium (18/12/2026)",
+          "u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-25T11:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "retrospectiva-2026-4-3-microsoft-copilot-claude",
+      "titulo": "Retrospectiva 2026 | 4º e 3º: Microsoft 365 Copilot e Claude — inteligência no trabalho",
+      "chamada": "Na véspera de Natal, duas plataformas ilustram a evolução da IA na análise estratégica e nos fluxos de trabalho empresariais.",
+      "corpo": "Quando a IA começa a interagir com documentos, rotinas e ferramentas de uma empresa, o desafio muda. Não é apenas escrever um bom prompt, mas organizar processos, dados e responsabilidades. Duas das plataformas mais relevantes de 2026 ajudam a pensar essa transformação.\n\n## 4º lugar — Microsoft 365 Copilot\n\nNota editorial: 4,35/5 (popularidade 4; eficiência 4,5; levaria para 2027 4,5).\n\nA Microsoft registrou mais de 30 milhões de assentos pagos do Microsoft 365 Copilot em seu relatório fiscal de 2026. No Ignite de 17 de novembro, anunciou evolução de experiências de trabalho com Office e Cowork, roteamento entre modelos e Autopilot em implantação para clientes Frontier. Assentos pagos comprovam aquisição, não frequência ou resultados.\n\n**Aplicação:** uma equipe de educação pode transformar atas e documentos autorizados em uma lista de ações, responsáveis e próximos passos. Uma indústria pode testar síntese de indicadores administrativos em um workspace aprovado, preservando segregação de dados e revisão da liderança.\n\n**Limites:** a qualidade depende de como a organização estrutura seus documentos e permissões. Licença, políticas e compatibilidade dos recursos variam. Um piloto deve verificar acesso indevido, erros de interpretação, tempo de revisão e custo total. A adoção não justifica adquirir licenças para toda a empresa sem avaliar o processo.\n\n[Conheça o Microsoft 365 Copilot](https://www.microsoft.com/en-us/microsoft-365/copilot) · [Microsoft — Annual Report FY2026](https://www.microsoft.com/investor/reports/ar26/) | [Microsoft — DEF 14A na SEC](https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm) | [Microsoft — Copilot no Ignite](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/).\n\n## 3º lugar — Claude (Anthropic)\n\nNota editorial: 4,50/5 (popularidade 4; eficiência 4,5; levaria para 2027 5).\n\nClaude Fable 5.2 e Mythos 5.2 foram anunciados em 9 de novembro; Mythos não é uma opção aberta a todos, e Fable tem acesso condicionado. A Similarweb estimou 1,41 bilhão de visitas ao claude.ai em novembro, com crescimento de cerca de 12% frente ao mês anterior, sinal de tração significativa no canal web.\n\n**Aplicação:** na análise estratégica do Radar, o Claude pode receber o mesmo pacote de evidências que outra IA e produzir uma avaliação independente. A comparação deve examinar datas, fontes, qualidade da conclusão e riscos, sem votação automática. Em engenharia e formação, projetos de código e documentação são bons pilotos em ambientes isolados.\n\n**Limites:** modelos avançados podem consumir mais recursos; nem toda tarefa exige o maior modelo. Os anúncios do Model Hardware Standard com Arm, em 16 de dezembro, e Claude Conjectures, em 17, são interessantes, mas ainda exigem validação especializada. Não representam controle industrial homologado ou resultados científicos consolidados.\n\nEm 18 de dezembro, a Anthropic comunicou que, a partir do próximo modelo Opus, pretende bloquear pesquisas de pré-treinamento de grandes modelos de linguagem (LLMs). A medida é futura e específica; não equivale a bloquear toda pesquisa em IA ou todo trabalho de programação. A empresa reconhece que seus controles podem produzir falsos positivos. Para laboratórios que pesquisam LLMs, a mudança merece atenção; não altera a nota editorial para os cenários de aplicação avaliados nesta retrospectiva. [Anthropic — anúncio de novas salvaguardas (18/12)](https://www.anthropic.com/news/expanding-safeguards-ai-research).\n\n[Conheça o Claude](https://claude.ai/) · [Anthropic — Claude Fable 5.2 e Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) | [Anthropic — disponibilidade e preços Claude Fable](https://www.anthropic.com/claude/fable) | [Similarweb — visitas globais em novembro de 2026, atualização em dezembro](https://www.similarweb.com/blog/research/market-research/most-visited-websites/) | [Anthropic — Model Hardware Standard com Arm](https://www.anthropic.com/news/model-hardware-standard-arm) | [Anthropic — Claude Conjectures](https://www.anthropic.com/conjectures).\n\n## O que fica para 2027\n\nA empresa deve escolher IA pela adequação ao fluxo, pela segurança e pelo resultado medido, não por prestígio de marca. Para raciocínio complexo, auditoria e integração, Claude e Copilot são complementares. Amanhã, no Natal, revelamos as duas primeiras posições.\n\nO Ranking é editorial, não um benchmark: adoção 30%, eficiência 40% e potencial para 2027 30%. As notas refletem evidências públicas, utilidade, maturidade e limites; não medi ganhos em testes próprios. Recorte editorial: até 20/12/2026.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "Produtividade",
+        "Indústria",
+        "Governança"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Microsoft — Annual Report FY2026",
+          "u": "https://www.microsoft.com/investor/reports/ar26/"
+        },
+        {
+          "n": "Microsoft — DEF 14A na SEC",
+          "u": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+        },
+        {
+          "n": "Microsoft — Copilot no Ignite",
+          "u": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/"
+        },
+        {
+          "n": "Anthropic — Claude Fable 5.2 e Mythos 5.2",
+          "u": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "n": "Anthropic — disponibilidade e preços Claude Fable",
+          "u": "https://www.anthropic.com/claude/fable"
+        },
+        {
+          "n": "Similarweb — visitas globais em novembro de 2026, atualização em dezembro",
+          "u": "https://www.similarweb.com/blog/research/market-research/most-visited-websites/"
+        },
+        {
+          "n": "Anthropic — Model Hardware Standard com Arm",
+          "u": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        },
+        {
+          "n": "Anthropic — Claude Conjectures",
+          "u": "https://www.anthropic.com/conjectures"
+        },
+        {
+          "n": "Menlo Ventures — The State of Enterprise AI 2026",
+          "u": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+        },
+        {
+          "n": "Anthropic — novos mecanismos de proteção para pesquisas de IA (18/12/2026)",
+          "u": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-24T11:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "retrospectiva-2026-6-5-github-copilot-gemini-notebook",
+      "titulo": "Retrospectiva 2026 | 6º e 5º: GitHub Copilot e Gemini Notebook — aprender e construir",
+      "chamada": "Ferramentas especializadas mostram que a IA pode transformar a maneira de desenvolver software e trabalhar com conhecimento.",
+      "corpo": "Nem toda IA precisa ser um assistente universal. Muitas vezes, o melhor resultado vem de uma ferramenta desenhada para um contexto: o repositório de código ou o conjunto de materiais de estudo. É isso que diferencia as duas tecnologias de hoje.\n\n## 6º lugar — GitHub Copilot\n\nNota editorial: 4,15/5 (popularidade 4; eficiência 4; levaria para 2027 4,5).\n\nO relatório anual FY2026 da Microsoft informou 50 milhões de usuários do GitHub Copilot; não especifica que todos sejam ativos ou pagantes. Em setembro, o GitHub descreveu melhorias na revisão de grandes pull requests no aplicativo Copilot. O agente de código e a integração com PRs já existiam anteriormente, e 2026 ampliou o fluxo colaborativo.\n\n**Aplicação na educação:** proponha aos alunos uma tarefa pequena, como validar entradas de um formulário. Peça que usem a IA para propor uma implementação e testes unitários, mas exija explicação do código, identificação de falhas e uma revisão manual antes da entrega.\n\n**Aplicação na indústria:** em software de manutenção, qualidade ou integração, o agente pode ajudar a criar testes, documentação e pequenas correções em uma branch separada. O processo continua exigindo revisão de código, varredura de segurança e CI. Não conectar a sistemas críticos ou liberar mudanças diretamente em produção.\n\n**Limites:** um estudo da METR sobre trabalho de desenvolvedores indicou dificuldades para medir aceleração em contextos reais; a atualização metodológica de fevereiro de 2026 reforça a necessidade de testar o próprio ambiente. O aceite dos testes e a quantidade de retrabalho importam tanto quanto a velocidade de geração.\n\n[Conheça o GitHub Copilot](https://github.com/features/copilot) · [Microsoft — Annual Report FY2026](https://www.microsoft.com/investor/reports/ar26/) | [GitHub — revisão de grandes PRs no app Copilot](https://github.blog/engineering/user-experience/rendering-huge-pull-requests-in-the-github-copilot-app/) | [METR — revisão do desenho do estudo de produtividade de desenvolvedores](https://metr.org/blog/2026-02-24-uplift-update/).\n\n## 5º lugar — Gemini Notebook (antigo NotebookLM)\n\nNota editorial: 4,20/5 (popularidade 3,5; eficiência 4,5; levaria para 2027 4,5).\n\nEm 16 de julho, o Google anunciou a mudança de nome para Gemini Notebook. A empresa comunicou que mais de 30 milhões de pessoas e mais de 600 mil organizações utilizavam a ferramenta, sem informar uma janela de usuários ativos. O produto permanece independente, centrado em pesquisa, apesar da integração com outras experiências Gemini.\n\n**Aplicação na educação profissional:** organize um caderno com material técnico autorizado, objetivos de aprendizagem e exercícios. Solicite perguntas diagnósticas, explicações referenciadas e um roteiro de revisão. Depois, confirme trechos no material original e discuta ambiguidades com o estudante.\n\n**Aplicação na indústria:** reúna procedimentos públicos ou aprovados, crie um guia de integração de novos colaboradores e peça ao especialista responsável que confira cada orientação. Um caderno não é fonte normativa nem substitui treinamento obrigatório.\n\n**Limites:** verificar permissões, documentos desatualizados, citações e plano elegível. O ambiente não garante veracidade ou autorização de uso. A nota destaca o fluxo específico de pesquisa e aprendizagem, não soma novamente as funções do Gemini.\n\n[Conheça o Gemini Notebook](https://notebook.google.com/) · [Google — NotebookLM passa a ser Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/) | [Google Workspace — cadernos individuais no Classroom](https://workspaceupdates.googleblog.com/2026/04/students-can-now-create-personal-class-notebooks-with-NotebookLM-in-Google-Classroom.html?hl=it_SM).\n\n## O que fica para 2027\n\nEnsinar com IA não é entregar respostas prontas. É criar ambientes em que o aluno possa investigar, construir, explicar e revisar. Para negócios e indústria vale a mesma premissa: ferramentas especializadas, objetivos claros e evidências de qualidade.\n\nO Ranking é editorial, não um benchmark: adoção 30%, eficiência 40% e potencial para 2027 30%. As notas refletem evidências públicas, utilidade, maturidade e limites; não medi ganhos em testes próprios. Recorte editorial: até 20/12/2026.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "Educação",
+        "Programação",
+        "Conhecimento"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Microsoft — Annual Report FY2026",
+          "u": "https://www.microsoft.com/investor/reports/ar26/"
+        },
+        {
+          "n": "Microsoft — DEF 14A na SEC",
+          "u": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+        },
+        {
+          "n": "GitHub — revisão de grandes PRs no app Copilot",
+          "u": "https://github.blog/engineering/user-experience/rendering-huge-pull-requests-in-the-github-copilot-app/"
+        },
+        {
+          "n": "GitHub — agente de código e templates de PRs",
+          "u": "https://github.blog/changelog/2025-11-05-copilot-coding-agent-now-supports-pull-request-templates/"
+        },
+        {
+          "n": "METR — revisão do desenho do estudo de produtividade de desenvolvedores",
+          "u": "https://metr.org/blog/2026-02-24-uplift-update/"
+        },
+        {
+          "n": "Google — NotebookLM passa a ser Gemini Notebook",
+          "u": "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/"
+        },
+        {
+          "n": "Google Workspace — cadernos individuais no Classroom",
+          "u": "https://workspaceupdates.googleblog.com/2026/04/students-can-now-create-personal-class-notebooks-with-NotebookLM-in-Google-Classroom.html?hl=it_SM"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-23T11:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "retrospectiva-2026-8-7-deepseek-qwen",
+      "titulo": "Retrospectiva 2026 | 8º e 7º: DeepSeek e Qwen — mais caminhos para construir",
+      "chamada": "Duas famílias de modelos desafiam a dependência de uma única plataforma e abrem oportunidades de experimentação técnica.",
+      "corpo": "A contagem regressiva chega a uma questão estratégica: o futuro das organizações dependerá apenas de consumir IA na nuvem ou também de entender, integrar e, quando viável, executar modelos em ambientes próprios? DeepSeek e Qwen representam caminhos relevantes, com diferentes requisitos.\n\n## 8º lugar — DeepSeek\n\nNota editorial: 4,00/5 (popularidade 4; eficiência 4; levaria para 2027 4).\n\nA documentação oficial registra o DeepSeek V4.1 Flash em 10 de setembro de 2026; atualizações posteriores podem explicar registros posteriores do modelo no Radar. A Similarweb estimou aproximadamente 352 milhões de visitas ao domínio deepseek.com em novembro. O relatório Apollo, usando dados do Hugging Face, contabilizou cerca de 26 milhões de downloads de repositórios oficiais DeepSeek nos 30 dias até 9 de dezembro. Cada indicador mede algo diferente.\n\nO model card do V4.1 Flash disponibiliza pesos sob licença MIT. Essa abertura permite estudar a arquitetura e avaliar configurações adequadas, mas não torna a implantação necessariamente simples: trata-se de um modelo de grande porte.\n\n**Aplicação:** num laboratório de IA, compare a API com outra alternativa usando textos sintéticos, uma tarefa bem definida e três métricas: acerto, duração e custo por saída aproveitável. Para uma indústria, comece com classificação offline de chamados fictícios; só avance a dados reais após análise de segurança.\n\n**Limites:** preço por token não é custo total. Parâmetros de geração, tokens de raciocínio, hardware, latência, conformidade e revisão mudam a conta. Não presumir que o modelo Flash completo rode em um notebook comum.\n\n[Conheça o DeepSeek](https://www.deepseek.com/) · [DeepSeek — V4.1 Flash (API changelog)](https://api-docs.deepseek.com/news/news260910/) | [DeepSeek — model card V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | [DeepSeek — modelos e preços da API](https://api-docs.deepseek.com/quick_start/pricing/) | [Similarweb — visitas globais em novembro de 2026, atualização em dezembro](https://www.similarweb.com/blog/research/market-research/most-visited-websites/) | [Apollo — downloads oficiais no Hugging Face Hub, p. 59](https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf#page=59).\n\n## 7º lugar — Qwen\n\nNota editorial: 4,00/5 (popularidade 3,5; eficiência 4; levaria para 2027 4,5).\n\nEm 4 de dezembro foi publicado Qwen4-35B-A3B, com suporte multimodal e licença Apache 2.0 para esse checkpoint. O relatório Apollo identificou cerca de 170 milhões de downloads dos repositórios oficiais da família Qwen no Hugging Face no mesmo recorte de 30 dias. São eventos de download, que podem se repetir, e não usuários ativos.\n\n**Aplicação:** para formação técnica e engenharia de software, vale comparar variantes e quantizações em um ambiente isolado: testar extração de campos em documentos sintéticos, medir memória e latência e documentar erros. Essa experiência ajuda a compreender quando uma aplicação pode permanecer local ou deve usar infraestrutura remota.\n\n**Limites:** pesagem do modelo não é o único requisito; verifique memória, runtime, compatibilidade de hardware e licença de cada checkpoint. Dados de desempenho dos fornecedores ou parceiros devem ser validados na sua tarefa.\n\n[Repositório Qwen4](https://github.com/QwenLM/Qwen4) · [Hugging Face — apresentação Qwen4, em colaboração com a equipe Qwen](https://huggingface.co/blog/qwen4) | [Qwen4-35B-A3B — licença do modelo](https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE) | [Apollo — downloads oficiais no Hugging Face Hub, p. 59](https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf#page=59).\n\n## O que fica para 2027\n\nDeepSeek e Qwen terminaram empatados na nota agregada; Qwen ficou à frente pela perspectiva editorial de experimentação e ecossistema técnico. A recomendação não é instalar o maior modelo, mas escolher a menor solução que resolva o problema com qualidade suficiente, contas transparentes e controle de dados.\n\nO Ranking é editorial, não um benchmark: adoção 30%, eficiência 40% e potencial para 2027 30%. As notas refletem evidências públicas, utilidade, maturidade e limites; não medi ganhos em testes próprios. Recorte editorial: até 20/12/2026.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "Modelos abertos",
+        "IA local",
+        "Engenharia"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "DeepSeek — V4.1 Flash (API changelog)",
+          "u": "https://api-docs.deepseek.com/news/news260910/"
+        },
+        {
+          "n": "DeepSeek — model card V4.1 Flash",
+          "u": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+        },
+        {
+          "n": "DeepSeek — modelos e preços da API",
+          "u": "https://api-docs.deepseek.com/quick_start/pricing/"
+        },
+        {
+          "n": "Similarweb — visitas globais em novembro de 2026, atualização em dezembro",
+          "u": "https://www.similarweb.com/blog/research/market-research/most-visited-websites/"
+        },
+        {
+          "n": "Apollo — downloads oficiais no Hugging Face Hub, p. 59",
+          "u": "https://www.apollo.com/content/dam/apolloaem/pdf/daily-spark/2026/dec/16/121626-DataCenters.pdf#page=59"
+        },
+        {
+          "n": "Alibaba Qwen — repositório Qwen4",
+          "u": "https://github.com/QwenLM/Qwen4"
+        },
+        {
+          "n": "Hugging Face — apresentação Qwen4, em colaboração com a equipe Qwen",
+          "u": "https://huggingface.co/blog/qwen4"
+        },
+        {
+          "n": "Qwen4-35B-A3B — licença do modelo",
+          "u": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/main/LICENSE"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-22T11:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "retrospectiva-2026-10-9-muse-perplexity",
+      "titulo": "Retrospectiva 2026 | 10º e 9º: Muse e Perplexity — da resposta à ação",
+      "chamada": "Abrimos a contagem regressiva com dois caminhos para a IA pessoal e profissional: organizar tarefas e pesquisar com evidências.",
+      "corpo": "A melhor maneira de saber se uma IA merece nossa atenção em 2027 não é perguntar quantas funções ela tem. É identificar um problema real e avaliar o que ela consegue fazer, com que custo, sob quais limites e quanto precisamos revisar. A retrospectiva do Radar começa com duas ferramentas que mostram como a busca de informações e a execução de tarefas estão se aproximando.\n\n## 10º lugar — Muse (Meta)\n\nNota editorial: 3,80/5 (popularidade 3,5; eficiência 3,5; levaria para 2027 4,5).\n\nEm 3 de dezembro, a Meta anunciou a chegada do Muse ao Brasil em português, para maiores de 18 anos, com experiências no aplicativo, web e WhatsApp. Em 10 de dezembro, apresentou novos cenários e conectores para pequenas empresas; no dia 16, comunicou a expansão da interação por voz. A ambição é apoiar objetivos contínuos em vez de encerrar o trabalho após uma resposta.\n\n**Onde faz sentido:** imagine uma pequena empresa preparando campanhas de fim de ano. Em vez de delegar a publicação irrestrita, o responsável pode pedir um plano, comparar sugestões e revisar cada ação comercial. Na educação profissional, a ferramenta pode apoiar a organização de um projeto de aprendizagem de um adulto; não substitui a mediação docente.\n\n**O que precisa provar:** alcance potencial do ecossistema Meta não é adoção efetiva do Muse. Os conectores chegam gradualmente, e o uso de contas comerciais requer cuidado com dados, permissões e decisões irreversíveis. Não entregar acesso a informações de clientes sem política e autorização adequadas.\n\n[Conheça o Muse](https://muse.ai/) · [Meta — Muse no Brasil](https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/) | [Meta — Muse para PMEs](https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/).\n\n## 9º lugar — Perplexity\n\nNota editorial: 3,85/5 (popularidade 3,5; eficiência 4; levaria para 2027 4).\n\nO Perplexity reforçou a passagem do buscador com IA para o trabalho contínuo: Teammates e Multiagent apareceram em novembro, incluindo coordenação de tarefas e revisão de resultados. Na pesquisa CCIA/Morning Consult realizada entre setembro e outubro nos EUA, 23% dos respondentes que utilizavam IA indicaram uma assinatura gratuita ou paga do Perplexity. Isso não é percentual da população mundial.\n\n**Onde faz sentido:** para mapear uma tendência tecnológica, peça uma síntese de três fontes primárias, com datas, divergências e links verificáveis. A colaboração entre analistas começa pela qualidade do material encontrado, não pela quantidade de páginas.\n\n**O que precisa provar:** referências podem estar incompletas, incorretas ou mal interpretadas. O leitor precisa abrir as fontes e verificar o que elas de fato sustentam. Não confundir recurso anunciado de agente com disponibilidade gratuita ou benefício comprovado.\n\n[Conheça o Perplexity](https://www.perplexity.ai/) · [Perplexity — Teammates](https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work) | [Perplexity — índice de notícias com Multiagent](https://www.perplexity.ai/en-GB/hub/blog/category/news?page=1) | [CCIA/Morning Consult — SPICE Report 2026, figura 6](https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13).\n\n## O que fica para 2027\n\nPesquisar e agir exige um processo de revisão. O melhor agente é aquele que permite ao usuário entender o que está sendo feito e assumir a decisão final. Amanhã a contagem prossegue com duas famílias de modelos que impulsionam a autonomia tecnológica.\n\nO Ranking é editorial, não um benchmark: adoção 30%, eficiência 40% e potencial para 2027 30%. As notas refletem evidências públicas, utilidade, maturidade e limites; não medi ganhos em testes próprios. Recorte editorial: até 20/12/2026.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Retrospectiva 2026",
+        "Agentes",
+        "Pesquisa",
+        "PMEs"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Meta — Muse no Brasil",
+          "u": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/"
+        },
+        {
+          "n": "Meta — Muse para PMEs",
+          "u": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+        },
+        {
+          "n": "Perplexity — Teammates",
+          "u": "https://www.perplexity.ai/en-GB/hub/blog/teammates-are-agents-for-complex-ongoing-work"
+        },
+        {
+          "n": "Perplexity — índice de notícias com Multiagent",
+          "u": "https://www.perplexity.ai/en-GB/hub/blog/category/news?page=1"
+        },
+        {
+          "n": "CCIA/Morning Consult — SPICE Report 2026, figura 6",
+          "u": "https://ccianet.org/wp-content/uploads/securepdfs/2026/11/2026-SPICE-Report_Final.pdf#page=13"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-21T15:00:00+00:00",
+      "conferido_em": "2026-12-21",
+      "destaque": true
+    },
+    {
+      "slug": "cinco-tendencias-ia-empresas-2027",
+      "titulo": "Em 2027, sua empresa precisará de mais IA ou de melhores resultados?",
+      "chamada": "Cinco tendências para transformar inteligência artificial em valor empresarial, com exemplos e um roteiro de implantação para PMEs.",
+      "corpo": "O desafio de 2027 não será simplesmente adquirir novas ferramentas. Será decidir quais problemas merecem investimento e demonstrar que a tecnologia melhora o trabalho. Uma análise publicada pela Exame em 14 de dezembro, baseada na visão de Mateus Magno, executivo da Magnotech, identifica cinco movimentos empresariais. São tendências e interpretações de mercado, não previsões garantidas. A seguir, apresentamos uma leitura própria voltada às pequenas e médias empresas.\n\n## 1. Retorno mensurável: da demonstração ao resultado\n\nAntes de automatizar o atendimento, registre volume, tempo de resposta, retrabalho e conversão. Compare esses indicadores após um piloto, incluindo revisão humana, manutenção e licenças. Exemplo hipotético: 300 atendimentos mensais, com redução de oito para três minutos de trabalho humano, liberariam 25 horas. A R$ 35 por hora, isso representa R$ 875 de capacidade de trabalho; descontando R$ 150 em ferramentas, restariam R$ 725 de benefício operacional estimado. Não é necessariamente economia de caixa. O ganho depende do aproveitamento das horas liberadas.\n\n## 2. Integração: conectar processos, não acumular aplicativos\n\nUma revenda pode organizar contatos, estoque e acompanhamento comercial em um fluxo comum. Comece com identificadores consistentes, regras de atualização e uma fonte confiável para preços e disponibilidade. Use APIs quando adequadas e evite duplicar cadastros. Indicadores: registros duplicados, tempo de transferência e erros de sincronização.\n\n## 3. Liderança de equipes humanas e digitais\n\nO gestor passa a distribuir atividades entre pessoas e sistemas. Um agente pode sugerir a classificação de contatos; o vendedor confirma condições comerciais e conduz negociações. Defina responsáveis, permissões, escalonamento e critérios de interrupção. Na educação profissional, proponha desafios em que o estudante precisa supervisionar e explicar as decisões da IA. Indicadores: qualidade das entregas, escalonamentos corretos e autonomia humana.\n\n## 4. Desenvolvimento assistido por IA: velocidade com engenharia\n\nO chamado vibe coding facilita a criação de protótipos por linguagem natural, mas uma demonstração funcional não é um sistema pronto para produção. Uma PME pode criar um painel interno com dados sintéticos, versionar o código, testar permissões e validar acessibilidade antes de utilizar dados reais. Exija revisão técnica, testes automatizados, proteção de segredos e plano de reversão. Indicadores: defeitos, tempo de correção e cobertura dos requisitos.\n\n## 5. Governança: confiança como requisito operacional\n\nInventarie ferramentas e dados, classifique riscos, estabeleça regras de uso e defina quem autoriza ações críticas. Uma empresa que utiliza IA para responder clientes deve evitar promessas comerciais inventadas e exposição de dados pessoais. Considere a LGPD e as normas aplicáveis ao setor, sem confundir projetos legislativos com obrigações vigentes. Indicadores: incidentes, ações não autorizadas e rastreabilidade.\n\n## Um roteiro de 90 dias para PMEs\n\nDias 1 a 30: mapear um processo, estabelecer indicadores de referência e escolher um problema de baixo risco. Dias 31 a 60: executar um piloto controlado, capacitar os envolvidos e registrar custos e falhas. Dias 61 a 90: comparar resultados, corrigir fragilidades e decidir entre ampliar, ajustar ou interromper.\n\n## Conexão com a ROTA-IA\n\nO diagnóstico deve anteceder a escolha da ferramenta. A proposta é avaliar conjuntamente maturidade dos processos, pessoas, dados, integração, segurança e viabilidade econômica. O relatório TechnoVision da Capgemini também aponta sistemas multiagentes e segurança como áreas de atenção para 2027, embora suas categorias sejam diferentes das cinco tendências da Exame.\n\n## Conclusão\n\nA inteligência artificial não precisa estar em todos os processos. Precisa estar onde faz sentido. Em 2027, uma organização preparada será aquela capaz de demonstrar por que utiliza IA, quais resultados espera e como preserva a responsabilidade humana. Os exemplos e o roteiro deste artigo são propostas de aplicação, não resultados de consultorias já realizadas.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Tendências 2027",
+        "PMEs",
+        "ROTA-IA",
+        "Governança",
+        "Produtividade"
+      ],
+      "capa_url": "https://rodrigobrandelero.ia.br/materiais/capa-tendencias-ia-2027.webp",
+      "fontes": [
+        {
+          "n": "Exame — Cinco tendências de IA, 14/12/2026",
+          "u": "https://exame.com/inteligencia-artificial/cinco-tendencias-de-ia-que-marcaram-2026-e-o-que-deve-ganhar-forca-nas-empresas-em-2027/"
+        },
+        {
+          "n": "Capgemini — TechnoVision 2027, 17/11/2026",
+          "u": "https://www.capgemini.com/br-pt/noticias/press-release/technovision-as-cinco-principais-tendencias-tecnologicas-para-2027/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-15T10:26:22.093802+00:00",
+      "conferido_em": "2026-12-15",
+      "destaque": false
+    },
+    {
+      "slug": "skydive-voz-interface-computador",
+      "titulo": "A próxima interface do computador pode ser a sua voz",
+      "chamada": "O Skydive inaugura uma nova etapa da interação humano-computador. O desafio é transformar capacidade de execução em colaboração segura.",
+      "corpo": "Em 14 de dezembro de 2026, a OpenAI apresentou o Skydive, uma experiência de operação do computador por instruções faladas ou escritas. O recurso permite acompanhar a interação com aplicativos e intervir durante a execução. A novidade não elimina o teclado ou o mouse: acrescenta uma forma de trabalhar com sistemas digitais.\n\n## Da conversa à execução\n\nUm chatbot tradicional entrega uma resposta; um agente operacional pode agir sobre uma interface. Isso abre possibilidades para navegar entre aplicações, preencher formulários e orientar usuários em softwares desconhecidos. A OpenAI afirma velocidade superior a dez vezes a de suas capacidades anteriores de computer use. É uma comparação do fornecedor, não uma medição independente de produtividade empresarial.\n\nA implantação inicial ocorre no aplicativo ChatGPT para macOS, para usuários Pro elegíveis fora do Espaço Econômico Europeu, Reino Unido e Suíça, e usuários Business Premium. Windows ainda está nos planos de expansão. Não pressupomos disponibilidade no Plus.\n\n## Onde a tecnologia pode gerar valor\n\nUma pequena empresa poderia experimentar a organização de registros fictícios em um sistema legado. Uma equipe de desenvolvimento poderia demonstrar uma interface de homologação. Na educação profissional, o agente poderia orientar o estudante na utilização de um software, enquanto o docente verifica se ele consegue repetir a atividade de forma independente.\n\nNa indústria, o ponto de partida deve ser administrativo ou simulado, não o controle de equipamentos ou operações críticas.\n\n## Escolher a arquitetura certa\n\nUma API documentada tende a oferecer uma integração mais estruturada. A automação por regras pode atender tarefas repetitivas. Agentes que interpretam interfaces merecem avaliação quando há variabilidade ou ausência de integração adequada. Essas alternativas podem coexistir.\n\n## Segurança e responsabilidade\n\nDefina permissões mínimas, ambientes separados, registros de execução e aprovação humana antes de ações irreversíveis. Instruções maliciosas exibidas em páginas e documentos, erros de interpretação e mudanças de interface são riscos que precisam ser testados. Não disponibilize credenciais ou dados de clientes em pilotos sem avaliação de segurança.\n\n## Um experimento para o Radar IA Labs\n\nPropomos comparar 30 tarefas fictícias de atendimento em três condições: execução manual, automação por regras e agente supervisionado. Meça acertos, tempo total incluindo revisão, custo e ações indevidas. Repita com uma alteração controlada na interface. Exija zero ações não autorizadas e pelo menos 90% de acertos como critérios preliminares. O experimento ainda não foi executado.\n\n## Reflexão\n\nA competência digital do futuro inclui saber delegar, interromper e verificar. Para a ROTA-IA, o objetivo não é substituir interfaces por novidade, mas escolher a tecnologia que resolve um problema com segurança e eficiência.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Skydive",
+        "Agentes de IA",
+        "Educação digital",
+        "ROTA-IA"
+      ],
+      "capa_url": "https://rodrigobrandelero.ia.br/materiais/capa-voz-interface.webp",
+      "fontes": [
+        {
+          "n": "OpenAI — Meet Skydive, 14/12/2026",
+          "u": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "n": "OpenAI Developer Community — disponibilidade",
+          "u": "https://community.openai.com/t/meet-skydive-use-your-computer-at-the-speed-of-thought/1431315"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-15T10:26:22.093802+00:00",
+      "conferido_em": "2026-12-15",
+      "destaque": false
+    },
+    {
+      "slug": "autonomia-digital-responsabilidade-humana",
+      "titulo": "GPT-6.3 Astra: quanto mais autonomia, maior a responsabilidade humana",
+      "chamada": "Delegar tarefas à IA exige processos claros, limites e evidências de qualidade.",
+      "corpo": "A discussão desta semana não é apenas sobre qual modelo responde melhor. É sobre o que acontece quando um sistema recebe ferramentas e passa a executar tarefas em nosso nome.\n\nO anúncio do GPT-6.3 Astra aponta para aplicações em programação, pesquisa e análise. Recursos da API não devem ser confundidos com disponibilidade no ChatGPT, e capacidades em beta precisam ser avaliadas separadamente.\n\n## Da resposta à execução\n\nUma empresa pode experimentar a delegação de uma revisão de código ou de uma análise documental. Mas autonomia não equivale a autorização: enviar mensagens, modificar sistemas e assumir compromissos são decisões que exigem limites explícitos.\n\n## Um experimento de 30 minutos\n\nEscolha um repositório descartável ou documentos fictícios. Defina uma tarefa, critérios de aceitação e ferramentas permitidas. Solicite um plano antes da execução e compare o resultado com um gabarito humano. Registre erros, tempo de revisão e ações não solicitadas. Não conceda acesso à produção.\n\n## Educação e trabalho\n\nO desafio educacional é ensinar a formular problemas, verificar evidências e supervisionar resultados. Na indústria, a mesma lógica exige rastreabilidade e segregação de permissões. A produtividade só é real quando o ganho permanece depois da revisão e do controle de riscos.\n\nMinha proposta para o Radar e a ROTA-IA é avaliar a autonomia pelo resultado verificável, não pela promessa de substituir pessoas. Antes de delegar mais, precisamos saber o que não deve ser delegado.",
+      "categoria": "analises-insights",
+      "tags": [
+        "IA",
+        "Radar IA",
+        "ROTA-IA"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "OpenAI — anúncio oficial",
+          "u": "https://help.openai.com/pt-br/articles/9624314-model-release-notes"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-13T13:19:10.150635+00:00",
+      "conferido_em": "2026-12-12",
+      "destaque": false
+    },
+    {
+      "slug": "colegas-digitais-pmes",
+      "titulo": "Muse e Gemini Minis: sua próxima equipe terá colegas digitais?",
+      "chamada": "Agentes empresariais ampliam possibilidades, mas processos e responsabilidades precisam vir primeiro.",
+      "corpo": "A expansão do Muse para pequenas empresas e a prévia dos Gemini Minis apontam para uma tendência: assistentes especializados em atividades recorrentes. Os anúncios não garantem disponibilidade universal, nem integração imediata com todos os sistemas de uma empresa.\n\n## Comece pelo processo, não pelo agente\n\nUma revenda de veículos, por exemplo, pode receber contatos por vários canais. Antes de automatizar, precisa definir o que caracteriza um lead qualificado, quem responde e em quanto tempo. Sem isso, a IA pode apenas acelerar a desorganização.\n\n## Piloto de duas semanas\n\nNa primeira semana, desenhe a régua de atendimento e teste com contatos fictícios. Na segunda, avalie sugestões de classificação e respostas em ambiente controlado, com revisão humana. Meça tempo de primeira resposta, percentual de contatos acompanhados e erros de classificação.\n\n## Governança desde o início\n\nLimite os dados acessíveis, defina quando encaminhar para uma pessoa e exija autorização para mensagens externas, compras e mudanças de cadastro. Verifique disponibilidade regional, custos e termos antes de contratar.\n\nA proposta da ROTA-IA é partir do diagnóstico para chegar a um piloto mensurável. Colegas digitais podem ajudar equipes pequenas, mas a responsabilidade pelo atendimento e pelas decisões continua humana.",
+      "categoria": "analises-insights",
+      "tags": [
+        "IA",
+        "Radar IA",
+        "ROTA-IA"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Meta — anúncio oficial",
+          "u": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+        },
+        {
+          "n": "Google — anúncio oficial",
+          "u": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-13T13:19:10.150635+00:00",
+      "conferido_em": "2026-12-12",
+      "destaque": false
+    },
+    {
+      "slug": "ia-industrial-embrapii-produtividade",
+      "titulo": "IA industrial: o Brasil precisa transformar investimento em produtividade",
+      "chamada": "Centro de competência anunciado pela Embrapii e pelo MCTI aproxima pesquisa aplicada e formação profissional.",
+      "corpo": "O anúncio de investimento previsto de até R$ 60 milhões em um centro de competência em inteligência artificial para produtividade industrial merece atenção. Trata-se de uma iniciativa anunciada, não de recursos integralmente desembolsados nem de uma ferramenta já disponível.\n\n## Oportunidades concretas\n\nA indústria pode explorar IA para organizar documentação técnica, apoiar análise de qualidade e reduzir retrabalho administrativo. Aplicações que interferem em máquinas ou decisões críticas exigem validação específica, controles de segurança e especialistas responsáveis.\n\n## O papel da educação profissional\n\nFormar talentos significa combinar conhecimento do processo produtivo com letramento em dados, avaliação de modelos e segurança. Uma jornada prática pode começar com dados sintéticos, avançar para um piloto supervisionado e terminar com uma demonstração de resultados mensuráveis.\n\n## Como uma PME pode começar\n\nMapeie um gargalo, meça seu custo atual e escolha um caso de baixo risco. Compare tempo, taxa de erro e retrabalho antes e depois do piloto. Acompanhe os editais oficiais para entender critérios e oportunidades de participação, sem presumir acesso aos recursos anunciados.\n\nO investimento em pesquisa será mais relevante quando se converter em competências e melhorias sustentáveis no chão de fábrica. Essa é uma agenda que conecta educação, tecnologia e competitividade.",
+      "categoria": "analises-insights",
+      "tags": [
+        "IA",
+        "Radar IA",
+        "ROTA-IA"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Embrapii / MCTI — anúncio oficial",
+          "u": "https://embrapii.org.br/embrapii-e-mcti-investem-r-60-milhoes-em-novo-centro-de-competencia-em-inteligencia-artificial-para-produtividade-industrial/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-13T13:19:10.150635+00:00",
+      "conferido_em": "2026-12-12",
+      "destaque": true
+    },
+    {
+      "slug": "antes-da-ia-organize-os-processos",
+      "titulo": "Antes da IA, organize os processos: o desafio das pequenas e médias empresas",
+      "chamada": "A expansão dos agentes empresariais e da IA nos serviços públicos reforça uma questão para as PMEs: melhorar processos antes de automatizá-los.",
+      "corpo": "## Antes de investir em inteligência artificial, sua empresa está preparada para utilizá-la?\n\nEm 10 de dezembro de 2026, a Meta anunciou novas funcionalidades do Muse voltadas às pequenas e médias empresas. Paralelamente, o Governo Federal apresentou iniciativas de IA para facilitar o acesso dos microempreendedores individuais às contratações públicas, incluindo o cadastro no Contrata+Brasil pelo Chat GOV.BR no WhatsApp.\n\nSão movimentos que sinalizam a democratização da inteligência artificial nos negócios.\n\nMas existe um desafio anterior à adoção da tecnologia: a organização dos processos empresariais.\n\nDe que adianta implantar agentes inteligentes se a empresa ainda possui informações dispersas, tarefas duplicadas, atendimento desorganizado e responsabilidades indefinidas?\n\n**Automatizar um processo ineficiente pode simplesmente acelerar sua ineficiência.**\n\n## Cinco etapas para transformar processos com IA\n\nNa minha perspectiva, a jornada de transformação de uma pequena ou média empresa passa por cinco etapas:\n\n1. Diagnosticar os processos atuais.\n2. Simplificar e eliminar atividades desnecessárias.\n3. Organizar informações e responsabilidades.\n4. Aplicar inteligência artificial onde ela realmente agrega valor.\n5. Medir resultados e promover melhorias contínuas.\n\nEsse é um dos princípios que venho explorando no desenvolvimento da metodologia ROTA-IA.\n\n## Da tecnologia ao resultado\n\nA inteligência artificial não precisa ser o ponto de partida da transformação empresarial, mas pode ser uma poderosa aceleradora.\n\nAs funcionalidades anunciadas representam oportunidades de experimentação. Não constituem evidência de ganhos de produtividade ou vendas em qualquer empresa. É importante verificar a disponibilidade das ferramentas, proteger dados, definir permissões e manter supervisão humana.\n\n**Antes de perguntar qual IA contratar, pergunte qual processo precisa melhorar.**\n\nE na sua empresa, por onde você começaria?\n\n---\n\n*Análise pessoal e independente do Radar Mundial de IA + ROTA-IA.*",
+      "categoria": "analises-insights",
+      "tags": [
+        "ROTA-IA",
+        "PMEs",
+        "Gestão de processos",
+        "Muse",
+        "Inteligência artificial"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Meta Brasil — Muse para PMEs, 10/12/2026",
+          "u": "https://about.fb.com/br/news/2026/12/coloque-o-trabalho-em-dia-e-faca-seu-negocio-crescer-com-o-muse-para-pmes/"
+        },
+        {
+          "n": "Ministério da Gestão — Novas medidas de governo digital, 10/12/2026",
+          "u": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-apresenta-novas-medidas-que-ampliam-o-alcance-da-estrategia-digital-e-reforcam-a-soberania-nacional"
+        },
+        {
+          "n": "Contrata+Brasil — Cadastro de MEIs pelo Chat GOV.BR, 10/12/2026",
+          "u": "https://www.gov.br/contratamaisbrasil/pt-br/central-de-conteudo/noticias/cadastro-de-meis-no-contrata-brasil-podera-ser-realizado-pelo-chat-gov-br-no-whatsapp"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-11T10:43:47.402305+00:00",
+      "conferido_em": "2026-12-11",
+      "destaque": false
+    },
+    {
+      "slug": "gemini-minis-agentes-ia-futuro-do-trabalho",
+      "titulo": "Depois dos Dots e do Muse, chegam os Gemini Minis: estamos entrando na era dos colegas digitais?",
+      "chamada": "O Google amplia globalmente seu agente de trabalho e apresenta agentes especializados que poderão transformar a maneira como organizamos equipes, processos e conhecimento.",
+      "corpo": "## Uma nova etapa na evolução da inteligência artificial\n\nNas últimas semanas, venho acompanhando no Radar Mundial de IA uma transformação que considero especialmente relevante: a evolução dos assistentes conversacionais para agentes capazes de executar atividades com maior autonomia.\n\nRecentemente, analisamos os Dots, da OpenAI, e o Muse, da Meta. Agora, o Google amplia sua participação nesse movimento.\n\nEm 9 de dezembro de 2026, a empresa anunciou a expansão global e gradual do Gemini Agent para organizações, apresentando também os Minis, agentes especializados que podem colaborar em atividades individuais e coletivas.\n\nO movimento reforça uma mudança importante. Em vez de utilizar a inteligência artificial apenas para obter respostas, começamos a explorar sua capacidade de participar de processos de trabalho.\n\n## O que são os Gemini Minis?\n\nOs Minis são agentes configurados para desempenhar funções específicas, utilizando recursos e conhecimentos associados ao seu contexto de atuação.\n\nImagine uma equipe que possa contar com agentes especializados em organização de documentos, análise de indicadores, acompanhamento de projetos ou preparação de relatórios.\n\nA proposta do Google é integrar esses agentes ao ambiente de trabalho, incluindo aplicações do Google Workspace e outros serviços conectados.\n\nA empresa também anunciou mecanismos administrativos para controlar identidades, permissões e utilização dos agentes.\n\nOs Minis ainda estão em fase de prévia, e sua disponibilidade depende da modalidade de contratação e do cronograma de liberação.\n\n## Da ferramenta ao colega digital\n\nDurante décadas, utilizamos sistemas informatizados para executar atividades. Aprendemos a operar planilhas, editores de texto, sistemas empresariais e plataformas de comunicação.\n\nCom a inteligência artificial generativa, passamos a interagir com esses recursos utilizando linguagem natural.\n\nOs agentes representam uma etapa adicional: podemos delegar objetivos e acompanhar a execução de atividades que envolvem diferentes ferramentas.\n\nNão significa que estamos diante de profissionais digitais capazes de substituir integralmente pessoas. Significa que precisamos repensar a distribuição de responsabilidades entre humanos e sistemas inteligentes.\n\nA competência humana de formular objetivos, avaliar resultados e tomar decisões continuará sendo fundamental.\n\n## Como isso poderá transformar pequenas e médias empresas?\n\nImagine uma empresa de serviços que recebe solicitações de clientes, administra documentos, acompanha propostas comerciais e precisa consolidar informações para tomar decisões.\n\nNesse cenário, poderíamos experimentar quatro agentes especializados:\n\n- Agente comercial: organiza oportunidades e prepara informações para atendimento.\n- Agente operacional: acompanha tarefas e sinaliza pendências.\n- Agente de conhecimento: recupera informações de documentos autorizados.\n- Agente de gestão: consolida indicadores e prepara relatórios.\n\nCada agente teria objetivos, limites de atuação, fontes autorizadas e mecanismos de supervisão humana.\n\nEssa abordagem se conecta diretamente com os princípios da metodologia ROTA-IA, que venho desenvolvendo: diagnosticar processos, identificar oportunidades, experimentar soluções e avaliar seus resultados antes de ampliar a adoção.\n\n## E na educação profissional?\n\nA arquitetura de agentes especializados também oferece possibilidades para ambientes de aprendizagem.\n\nPodemos imaginar agentes de apoio docente, orientação de projetos, simulação de situações profissionais e organização de trilhas de conhecimento.\n\nEntretanto, essas aplicações exigem especial atenção à privacidade, à autonomia dos estudantes e à responsabilidade pedagógica.\n\nO anúncio atual do Google não inclui o Google Workspace for Education na liberação inicial. Portanto, essas possibilidades representam propostas de arquitetura educacional, e não funcionalidades já disponibilizadas para instituições de ensino por meio desse lançamento.\n\n## O desafio da governança\n\nQuanto maior a autonomia de um agente, maior precisa ser nossa capacidade de compreender e controlar suas ações.\n\nAntes de delegar processos, as organizações precisam responder a algumas questões:\n\n- Quais informações o agente pode acessar?\n- Quais atividades ele pode executar?\n- Quem autoriza ações com impacto financeiro ou operacional?\n- Como os erros serão identificados e corrigidos?\n- Como medir o custo e a qualidade de suas entregas?\n\nCriar agentes será relativamente simples em muitos ambientes. Construir processos confiáveis envolvendo esses agentes será um desafio muito mais amplo.\n\n## Análise do Radar Mundial de IA\n\nA chegada dos Gemini Minis reforça a tendência de agentes especializados e integrados às atividades profissionais.\n\nAinda será necessário acompanhar sua disponibilidade, seus custos, suas limitações e os resultados de experiências independentes.\n\nMais do que escolher entre Dots, Muse ou Minis, precisamos compreender qual problema queremos resolver e qual nível de autonomia estamos preparados para oferecer à tecnologia.\n\nO futuro do trabalho poderá envolver equipes híbridas, compostas por pessoas e agentes digitais. Mas a responsabilidade pela direção, pelos critérios e pelas decisões precisa permanecer humana.\n\n**A próxima competência profissional não será apenas saber utilizar inteligência artificial. Será saber trabalhar, colaborar e liderar em ambientes que também possuem agentes inteligentes.**\n\n---\n\n*Artigo de análise pessoal e independente. As aplicações apresentadas são propostas de experimentação, não resultados comprovados.*\n\nRadar Mundial de IA + ROTA-IA  \nDa inteligência tecnológica à transformação dos negócios.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Gemini Minis",
+        "Agentes de IA",
+        "Futuro do trabalho",
+        "ROTA-IA"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Google Cloud — Scaling the Gemini agent for every business, 09/12/2026",
+          "u": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+        },
+        {
+          "n": "Google Workspace — Introducing the Gemini agent and minis, 09/12/2026",
+          "u": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+        },
+        {
+          "n": "Google — Anúncio da expansão global, 09/12/2026",
+          "u": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        },
+        {
+          "n": "Axios — Cobertura independente, 09/12/2026",
+          "u": "https://www.axios.com/2026/12/09/google-gemini-agent-openai-anthropic"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-10T09:48:04.257192+00:00",
+      "conferido_em": "2026-12-10",
+      "destaque": false
+    },
+    {
+      "slug": "inteligencia-artificial-transversal-educacao-letramento-ia",
+      "titulo": "Inteligência artificial transversal na educação: precisamos ensinar IA ou ensinar a aprender com IA?",
+      "chamada": "Avanço de projeto no Senado brasileiro reforça a necessidade de integrar a inteligência artificial às diferentes áreas do conhecimento, preparando estudantes e professores para uma sociedade cada vez mais tecnológica.",
+      "corpo": "## Um avanço importante para a educação brasileira\n\nEm 9 de dezembro de 2026, a Comissão de Ciência e Tecnologia do Senado aprovou o parecer sobre o Projeto de Lei nº 731/2025, que propõe incluir expressamente a inteligência artificial entre os conteúdos da educação digital no ensino fundamental e médio.\n\nUm aspecto particularmente relevante do texto aprovado é a abordagem transversal, integrando a temática às diferentes áreas do conhecimento, com progressão adequada à idade dos estudantes.\n\nO projeto segue para a Comissão de Educação e Cultura e ainda não constitui uma nova lei em vigor.\n\nIndependentemente do resultado legislativo, esse movimento nos convida a refletir sobre uma questão fundamental: como preparar as pessoas para aprender, trabalhar e tomar decisões em uma sociedade que utiliza inteligência artificial?\n\n## Uma disciplina ou uma competência transversal?\n\nA inteligência artificial não pertence exclusivamente à ciência da computação.\n\nEla está presente na medicina, na indústria, na comunicação, nas artes, na gestão, na logística e em inúmeras outras atividades humanas.\n\nPor isso, acredito que seu ensino precisa ultrapassar as fronteiras de uma disciplina isolada, sem deixar de oferecer fundamentos técnicos e conceituais.\n\nImagine algumas possibilidades:\n\n- Em matemática, analisar dados e verificar a precisão de respostas geradas por IA.\n- Em língua portuguesa, comparar textos, identificar argumentos e avaliar informações.\n- Em ciências, formular hipóteses e confrontar explicações com evidências.\n- Em história, analisar fontes e identificar possíveis distorções.\n- Em educação profissional, simular situações de trabalho e propor soluções para problemas reais.\n\nNessa perspectiva, a inteligência artificial deixa de ser apenas um conteúdo tecnológico e passa a integrar diferentes experiências de aprendizagem.\n\n## Letramento em IA: muito além dos prompts\n\nAprender a elaborar comandos para uma ferramenta é importante, mas insuficiente.\n\nO letramento em inteligência artificial precisa desenvolver competências que permitam ao estudante:\n\n1. Compreender os fundamentos e as limitações da tecnologia.\n2. Avaliar criticamente informações geradas por sistemas inteligentes.\n3. Reconhecer vieses, erros e riscos.\n4. Proteger informações pessoais e profissionais.\n5. Criar soluções utilizando tecnologia de maneira responsável.\n6. Preservar sua autonomia intelectual e capacidade de decisão.\n\nOs referenciais de competências em IA publicados pela UNESCO em 2024, direcionados a estudantes e professores, reforçam a importância de uma abordagem centrada no ser humano, associada à ética e ao domínio progressivo da tecnologia.\n\nPrecisamos formar pessoas capazes de utilizar inteligência artificial sem transferir para ela toda a responsabilidade pelo próprio pensamento.\n\n## O professor como mediador da aprendizagem\n\nEm ambientes educacionais mediados por inteligência artificial, o professor continua exercendo uma função essencial.\n\nSeu papel envolve criar desafios, orientar investigações, estimular questionamentos e avaliar o desenvolvimento das competências.\n\nUma atividade educacional com IA não deveria avaliar apenas a qualidade do resultado entregue pelo estudante.\n\nDeveria também considerar:\n\n- Como o problema foi compreendido.\n- Quais estratégias foram utilizadas.\n- Como as informações foram verificadas.\n- Quais erros foram identificados.\n- O que o estudante efetivamente aprendeu.\n\nA inteligência artificial pode ampliar as possibilidades de aprendizagem, mas a intencionalidade pedagógica precisa orientar sua utilização.\n\n## Da educação básica à educação profissional\n\nNa formação profissional, essa transformação ganha uma dimensão adicional: a aplicação em situações reais de trabalho.\n\nUm profissional da manutenção industrial poderá utilizar IA para interpretar documentação técnica. Um profissional da logística poderá analisar indicadores. Um estudante de desenvolvimento de sistemas poderá utilizar agentes para apoiar a programação e os testes.\n\nEm todos esses exemplos, será indispensável compreender os limites da tecnologia, validar informações e respeitar as regras de segurança de cada ambiente.\n\nNa minha perspectiva, uma jornada transversal de aprendizagem em IA pode ser organizada em cinco movimentos:\n\n**Compreender → Experimentar → Questionar → Aplicar → Avaliar**\n\nEssa arquitetura pode combinar ambientes digitais, simulações, projetos aplicados, desafios intensivos e experiências práticas na indústria.\n\n## Um exemplo de aprendizagem transversal\n\nImagine um desafio em que estudantes precisam analisar dados fictícios de uma linha de produção para identificar possíveis causas de desperdício.\n\nEles utilizam conhecimentos de matemática, comunicação, qualidade, tecnologia e inteligência artificial.\n\nO objetivo não é simplesmente pedir uma resposta ao sistema.\n\nOs estudantes precisam interpretar os dados, formular hipóteses, questionar as sugestões da IA, verificar inconsistências e apresentar uma proposta fundamentada.\n\nAo final, o professor avalia o raciocínio, o domínio técnico e a capacidade de justificar decisões.\n\nA tecnologia participa do processo, mas o protagonismo permanece com o estudante.\n\n## Análise do Radar Mundial de IA\n\nO avanço legislativo brasileiro representa uma oportunidade para ampliar o debate sobre o papel da inteligência artificial na educação.\n\nEntretanto, incluir novos conteúdos nos currículos não será suficiente.\n\nPrecisaremos investir na formação docente, na infraestrutura tecnológica, na inclusão digital, na proteção de dados e em metodologias que permitam avaliar a aprendizagem humana em ambientes mediados por IA.\n\nA transversalidade não pode significar uma responsabilidade dispersa, sem objetivos definidos. Ela precisa de competências claras, planejamento pedagógico e acompanhamento dos resultados.\n\nA inteligência artificial poderá transformar profundamente a educação. Mas essa transformação precisa começar pela compreensão de como as pessoas aprendem.\n\n**Mais do que ensinar inteligência artificial, precisamos ensinar as pessoas a pensar, aprender e transformar o mundo com inteligência artificial.**\n\n---\n\n*Artigo de análise pessoal e independente. As propostas pedagógicas apresentadas não representam posicionamento institucional oficial.*\n\nRadar Mundial de IA | Conhecimento para compreender. Experimentação para aprender. Inteligência para transformar.",
+      "categoria": "analises-insights",
+      "tags": [
+        "Educação digital",
+        "Letramento em IA",
+        "Aprendizagem humana",
+        "Educação profissional"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Agência Senado — Aprovação da proposta na CCT, 09/12/2026",
+          "u": "https://www12.senado.leg.br/noticias/materias/2026/12/09/cct-aprova-enfase-em-inteligencia-artificial-na-educacao-digital-das-escolas"
+        },
+        {
+          "n": "Senado Federal — Registro da tramitação do PL 731/2025",
+          "u": "https://legis.senado.leg.br/atividade/comissoes/comissao/1363/reuniao/15136/item/113495"
+        },
+        {
+          "n": "UNESCO — Referencial de competências em IA para estudantes, 2024",
+          "u": "https://www.unesco.org/en/articles/ai-competency-framework-students"
+        },
+        {
+          "n": "UNESCO — Referencial de competências em IA para professores, 2024",
+          "u": "https://www.unesco.org/en/articles/ai-competency-framework-teachers"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-10T09:48:04.257192+00:00",
+      "conferido_em": "2026-12-10",
+      "destaque": true
+    },
+    {
+      "slug": "brasil-investimento-ia-industrial-senai-cimatec",
+      "titulo": "Brasil investe R$ 195 milhões em inteligência artificial industrial: estamos preparando as pessoas para essa transformação?",
+      "chamada": "Centro Nacional de Inteligência Artificial para a Indústria, no SENAI CIMATEC, representa um avanço estratégico. O desafio será transformar infraestrutura tecnológica em competências e produtividade.",
+      "corpo": "## Uma nova etapa da inteligência artificial brasileira\n\nQuando falamos sobre inteligência artificial, é comum associarmos a tecnologia aos chatbots, à geração de imagens e à automação de atividades administrativas. Entretanto, uma transformação ainda mais profunda está acontecendo nos ambientes industriais.\n\nEm 3 de dezembro de 2026, foi formalizado o projeto de implantação do Centro Nacional de Inteligência Artificial para a Indústria (CNIA), que será instalado no SENAI CIMATEC, em Salvador, na Bahia.\n\nCom investimento previsto de aproximadamente R$ 195 milhões em sua primeira etapa, a iniciativa reúne o Ministério da Ciência, Tecnologia e Inovação (MCTI), a Finep e o SENAI CIMATEC, dentro da estratégia do Plano Brasileiro de Inteligência Artificial.\n\nO projeto prevê recursos computacionais avançados, uma plataforma nacional de IA, formação especializada e mecanismos seguros para compartilhamento de informações industriais.\n\nMais do que acompanhar uma tendência mundial, o Brasil busca desenvolver capacidade tecnológica própria.\n\n## Da digitalização à produtividade\n\nEm publicação de 8 de dezembro, o Ministério do Desenvolvimento, Indústria, Comércio e Serviços (MDIC) reforçou uma questão fundamental durante o evento Indústria 5.0 – O Encontro da Nova Indústria Brasil: a transformação digital precisa produzir ganhos econômicos concretos.\n\nDigitalizar processos, contratar ferramentas e disponibilizar inteligência artificial aos colaboradores não são, isoladamente, garantias de inovação.\n\nO resultado acontece quando conseguimos conectar tecnologia, conhecimento humano, processos produtivos e objetivos organizacionais.\n\nNesse contexto, a IA industrial poderá contribuir para:\n\n- Identificar sinais de falhas em equipamentos.\n- Apoiar a inspeção visual e o controle de qualidade.\n- Otimizar processos logísticos e produtivos.\n- Auxiliar na interpretação de documentação técnica.\n- Apoiar decisões relacionadas ao consumo de energia.\n- Ampliar a capacidade de análise dos profissionais.\n\nCada aplicação, entretanto, exige dados confiáveis, validação técnica e respeito às regras de segurança industrial.\n\n## O desafio não é apenas tecnológico. É humano.\n\nO Mapa do Trabalho Industrial 2027–2030, divulgado pelo SENAI em 7 de dezembro, estima que 20,3 milhões de trabalhadores precisarão de qualificação em atividades industriais e relacionadas à sua cadeia produtiva entre 2027 e 2030.\n\nEsse número não representa exclusivamente a demanda por profissionais de inteligência artificial. Ele demonstra a dimensão do desafio brasileiro de formação inicial e atualização profissional.\n\nA inteligência artificial acrescenta uma nova camada de competências a esse cenário.\n\nPrecisaremos preparar profissionais que saibam dialogar com sistemas inteligentes, interpretar dados, avaliar respostas, identificar erros e utilizar tecnologias de maneira responsável.\n\nUm operador industrial não precisa necessariamente se transformar em programador de IA. Mas poderá precisar compreender como uma solução inteligente funciona, reconhecer suas limitações e saber quando intervir.\n\n## O papel da educação profissional digital\n\nNa minha perspectiva, a educação profissional precisa evoluir de uma abordagem centrada exclusivamente no ensino de ferramentas para uma aprendizagem baseada na aplicação e na experimentação.\n\nUma possível jornada de desenvolvimento de competências em IA industrial pode ser organizada em cinco etapas:\n\n1. **Letramento em inteligência artificial:** compreensão dos conceitos, possibilidades, limitações e responsabilidades.\n2. **Experimentação digital:** utilização de ferramentas em ambientes seguros, com dados fictícios e desafios profissionais.\n3. **Simulação:** reprodução de situações relacionadas à manutenção, qualidade, logística e produção.\n4. **Projetos aplicados:** desenvolvimento de soluções para necessidades concretas das organizações.\n5. **Avaliação de impacto:** comprovação dos resultados de aprendizagem, produtividade, qualidade e segurança.\n\nAmbientes digitais de aprendizagem, projetos colaborativos, desafios intensivos e imersões industriais poderão contribuir para aproximar conhecimento e prática profissional.\n\nO diferencial não estará simplesmente em oferecer cursos sobre inteligência artificial, mas em desenvolver competências humanas capazes de transformar tecnologia em resultados.\n\n## E as pequenas e médias indústrias?\n\nA transformação também precisa alcançar empresas que não possuem grandes equipes de tecnologia ou recursos para manter infraestruturas próprias.\n\nPara essas organizações, a adoção da inteligência artificial pode começar por iniciativas relativamente simples: organização de documentos, análise de indicadores, assistência ao atendimento, apoio à manutenção e melhoria de processos administrativos.\n\nO caminho mais eficiente tende a começar pelo diagnóstico da necessidade, seguido de experimentação controlada e avaliação dos resultados, antes de avançar para investimentos maiores.\n\n## Análise do Radar Mundial de IA\n\nA implantação do CNIA representa uma oportunidade estratégica para o desenvolvimento tecnológico brasileiro.\n\nEntretanto, investimentos em infraestrutura precisam ser acompanhados por políticas de formação, mecanismos de acesso, governança de dados e desenvolvimento de competências.\n\nSerá importante acompanhar o cronograma do projeto, os critérios de participação das empresas, os programas de formação e os resultados efetivamente alcançados.\n\nA infraestrutura está sendo planejada. Os benefícios econômicos e educacionais ainda precisarão ser demonstrados.\n\nO futuro da indústria brasileira não será definido apenas pela capacidade das máquinas de aprender, mas também pela capacidade das pessoas de continuar aprendendo.\n\n**Não basta investir em inteligência artificial. Precisamos investir na inteligência humana que irá utilizá-la.**\n\n---\n\n*Artigo de análise pessoal e independente. As propostas educacionais apresentadas não representam posicionamento institucional oficial.*\n\n**Radar Mundial de IA | Conhecimento para compreender. Experimentação para aprender. Inteligência para transformar.**",
+      "categoria": "analises-insights",
+      "tags": [
+        "IA industrial",
+        "SENAI CIMATEC",
+        "Indústria 5.0",
+        "Educação profissional",
+        "Produtividade",
+        "Transformação digital"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "SENAI CIMATEC — Formalização do CNIA, 03/12/2026",
+          "u": "https://senaicimatec.com.br/brasil-avanca-na-inteligencia-artificial-industrial-com-criacao-de-centro-nacional-no-senai-cimatec/"
+        },
+        {
+          "n": "Governo da Bahia — Investimento no CNIA, 03/12/2026",
+          "u": "https://www.ba.gov.br/comunicacao/noticias/2026-12/386182/bahia-vai-sediar-centro-nacional-de-inteligencia-artificial-para-industria"
+        },
+        {
+          "n": "MDIC — Estratégia de transformação digital, 08/12/2026",
+          "u": "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/estrategia-da-transformacao-digital-busca-ganhos-de-produtividade-e-soberania-tecnologica-aponta-mdic"
+        },
+        {
+          "n": "SENAI/CNI — Divulgação do Mapa do Trabalho Industrial 2027–2030",
+          "u": "https://noticias.portaldaindustria.com.br/noticias/mercado-de-trabalho/industria-precisa-qualificar-203-milhoes-de-trabalhadores-ate-2030-no-brasil-aponta-senai/"
+        },
+        {
+          "n": "Agência Brasil — Cobertura do Mapa do Trabalho Industrial, 07/12/2026",
+          "u": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/industria-precisara-qualificar-203-milhoes-de-trabalhadores-ate-2030"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-09T10:08:29.83257+00:00",
+      "conferido_em": "2026-12-09",
+      "destaque": true
+    },
+    {
+      "slug": "chatgpt-agentes-patrocinados-brasil-jornada-compra",
+      "titulo": "Do clique à conversa: ChatGPT testa agentes patrocinados e inaugura uma nova possibilidade para os negócios no Brasil",
+      "chamada": "Sete marcas participam de uma experiência de publicidade conversacional com representantes digitais. O que isso pode mudar no atendimento comercial e na jornada de compra?",
+      "corpo": "## E se fosse possível conversar com um anúncio?\n\nDurante muitos anos, a publicidade digital seguiu um caminho relativamente conhecido: o consumidor visualiza um anúncio, demonstra interesse, acessa um site e procura informações sobre determinado produto ou serviço.\n\nA inteligência artificial começa a modificar essa dinâmica.\n\nEm 7 de dezembro de 2026, segundo a cobertura do UOL, a OpenAI iniciou no Brasil os testes de agentes patrocinados dentro do ChatGPT, um formato que transforma anúncios em pontos de entrada para conversas com representantes digitais das marcas.\n\nA iniciativa havia sido apresentada internacionalmente em setembro e agora ganha uma experiência brasileira com sete empresas:\n\n- Nestlé.\n- Electrolux.\n- Bradesco.\n- Bradesco Seguros.\n- Magazine Luiza.\n- Volkswagen.\n- Localiza.\n\nA novidade representa uma possível evolução da publicidade baseada em cliques para uma publicidade baseada também em interações conversacionais.\n\n## Como funcionam os agentes patrocinados?\n\nSegundo a documentação oficial da OpenAI, os agentes patrocinados permitem que usuários iniciem conversas com representantes de inteligência artificial de empresas a partir de anúncios.\n\nNa prática, um consumidor poderá encontrar uma publicidade identificada como tal e decidir conversar com o agente da marca para esclarecer dúvidas sobre seus produtos ou serviços.\n\nO fluxo passa a envolver cinco momentos:\n\n1. O consumidor manifesta uma necessidade.\n2. Um anúncio identificado é apresentado.\n3. O consumidor decide iniciar uma conversa comercial.\n4. O agente fornece informações relacionadas à oferta.\n5. O consumidor poderá seguir para os canais oficiais da empresa.\n\nA experiência é opcional e comercialmente identificada. A publicidade é separada das respostas do ChatGPT e não influencia as respostas do assistente.\n\n## Como as empresas brasileiras estão experimentando a tecnologia?\n\nOs primeiros casos mostram diferentes possibilidades de aplicação.\n\nSegundo a cobertura especializada da Propmark, a Nestlé explora sugestões de receitas e orientações culinárias. A Electrolux utiliza a experiência para auxiliar na comparação de eletrodomésticos.\n\nNo segmento financeiro, Bradesco e Bradesco Seguros exploram o esclarecimento de dúvidas sobre serviços e produtos.\n\nNo setor automotivo, a Volkswagen auxilia consumidores na escolha de veículos, enquanto a Localiza permite comparar opções antes de direcionar o interessado aos canais oficiais.\n\nEsses exemplos demonstram como uma conversa pode complementar etapas da jornada de compra.\n\nAinda não existem, nas fontes consultadas, resultados independentes suficientes para afirmar que o formato aumenta vendas, reduz custos ou melhora necessariamente a conversão comercial.\n\n## Da presença digital à presença conversacional\n\nAs empresas passaram por diferentes etapas de transformação digital.\n\nPrimeiro, precisaram construir seus sites. Depois, ampliar sua presença em mecanismos de busca, redes sociais, aplicativos e plataformas de mensagens.\n\nAgora, surge uma nova possibilidade: tornar seus produtos, serviços e conhecimentos acessíveis a experiências conversacionais assistidas por inteligência artificial.\n\nIsso exige mais do que desenvolver um chatbot.\n\nUma empresa precisa organizar suas informações comerciais, manter catálogos atualizados, estabelecer regras de atendimento, controlar permissões e definir quando uma negociação deve ser encaminhada para um profissional humano.\n\nA qualidade do agente dependerá, em grande medida, da qualidade das informações e dos processos que sustentam sua atuação.\n\n## O que muda para pequenas e médias empresas?\n\nEmbora o programa de agentes patrocinados ainda esteja restrito a anunciantes selecionados, os pequenos negócios podem começar a se preparar para essa transformação.\n\nImagine uma revenda de veículos que recebe diariamente contatos pelo WhatsApp, Instagram e plataformas de anúncios.\n\nUm interessado deseja saber quais veículos estão disponíveis, quais atendem ao seu orçamento e quais possuem determinadas características.\n\nUma solução comercial assistida por IA poderia interpretar a necessidade, consultar um catálogo atualizado, organizar as informações e encaminhar a oportunidade ao vendedor.\n\nO profissional continuaria responsável pela negociação, pelas condições comerciais e pelas decisões que exigem autorização humana.\n\nEssa experiência pode ser construída e avaliada independentemente da participação no programa de publicidade do ChatGPT.\n\n## A conexão com a ROTA-IA\n\nDentro da metodologia ROTA-IA, que venho desenvolvendo para apoiar a implantação responsável de inteligência artificial nas empresas, esse cenário reforça uma premissa importante: a tecnologia deve começar pelo diagnóstico do processo, não pela escolha da ferramenta.\n\nUma preparação inicial poderia envolver:\n\n- Mapear os canais pelos quais os clientes chegam.\n- Organizar informações sobre produtos e serviços.\n- Definir critérios de qualificação comercial.\n- Automatizar atividades repetitivas.\n- Desenvolver atendimento inteligente com supervisão humana.\n- Avaliar tempo de resposta, qualidade e resultados comerciais.\n\nA proposta não é substituir indiscriminadamente os profissionais de atendimento, mas permitir que se concentrem nas atividades que mais exigem relacionamento, conhecimento especializado e capacidade de negociação.\n\n## O outro lado da publicidade conversacional\n\nA utilização de agentes patrocinados também apresenta desafios.\n\nUma interação comercial não deve ser confundida com uma recomendação independente. O consumidor precisa saber quando está conversando com um representante de determinada marca.\n\nTambém será necessário acompanhar questões relacionadas à privacidade, à transparência, à proteção de dados, à precisão das informações e à responsabilidade sobre ofertas apresentadas.\n\nA confiança será um elemento decisivo nessa nova experiência.\n\n## Análise do Radar Mundial de IA\n\nO teste brasileiro de agentes patrocinados sinaliza uma possível mudança na forma como as empresas se relacionam com consumidores dentro de plataformas de inteligência artificial.\n\nÉ uma evolução que merece acompanhamento, mas ainda não deve ser tratada como uma solução comercial universal.\n\nA própria OpenAI informa que o formato permanece em uma fase alfa limitada a anunciantes selecionados, sem abertura atual para solicitações de acesso antecipado. A cobertura brasileira informa que anúncios podem aparecer para usuários adultos elegíveis dos planos Free e Go.\n\nAinda será necessário acompanhar as condições de participação, os indicadores de desempenho e os mecanismos de proteção dos usuários.\n\nPara as empresas, entretanto, existe um aprendizado que pode começar imediatamente: estruturar seus processos e conhecimentos para uma realidade em que parte da interação comercial poderá acontecer por meio de agentes inteligentes.\n\n**No futuro, o diferencial de uma empresa poderá estar não apenas em ser encontrada, mas em estar preparada para conversar, compreender e atender com inteligência.**\n\n---\n\n*Artigo de análise independente, sem vínculo publicitário com as empresas mencionadas. As aplicações empresariais sugeridas são possibilidades a serem testadas.*\n\n**Radar Mundial de IA + ROTA-IA | Da inteligência tecnológica à transformação dos negócios.**",
+      "categoria": "analises-insights",
+      "tags": [
+        "ChatGPT Ads",
+        "Agentes patrocinados",
+        "Publicidade conversacional",
+        "Atendimento inteligente",
+        "Vendas",
+        "ROTA-IA"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "OpenAI — Reimaginando a publicidade com IA, 16/09/2026",
+          "u": "https://openai.com/pt-BR/index/reimagining-advertising-with-ai/"
+        },
+        {
+          "n": "OpenAI Help Center — Agentes patrocinados",
+          "u": "https://help.openai.com/pt-br/articles/20001524-sponsored-agents-in-chatgpt-ads"
+        },
+        {
+          "n": "UOL Economia — Teste brasileiro, 07/12/2026",
+          "u": "https://economia.uol.com.br/colunas/aline-sordili/2026/12/07/agentes-patrocinados-levam-conversa-sobre-produtos-para-dentro-do-chatgpt.htm"
+        },
+        {
+          "n": "Meio & Mensagem — Sete marcas no Brasil, 08/12/2026",
+          "u": "https://www.meioemensagem.com.br/midia/chatgpt-testa-agentes-patrocinados-com-7-marcas-no-brasil"
+        },
+        {
+          "n": "Propmark — Testes com agentes de IA, 08/12/2026",
+          "u": "https://propmark.com.br/digital/anunciantes-iniciam-testes-com-agentes-de-ia-no-chatgpt/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-09T10:08:29.83257+00:00",
+      "conferido_em": "2026-12-09",
+      "destaque": false
+    },
+    {
+      "slug": "utilitarios-gratuitos-radar-de-ia",
+      "titulo": "14 utilitários gratuitos do Radar de IA para tarefas do dia a dia",
+      "chamada": "Gere um QR Code, transcreva uma ideia, extraia texto de uma foto ou monte um prompt. A Central de Utilitários reúne 13 ferramentas gratuitas que você pode abrir sem cadastro.",
+      "corpo": "Você quer colocar um link no material de uma aula, reduzir uma foto antes de enviá-la ou transformar uma ideia falada em um rascunho. Para essas tarefas, o Radar de IA agora tem uma Central de Utilitários. Ela funciona no navegador e tem acesso direto pela página inicial.\n\n## Três tarefas para experimentar agora\n\n1. **Crie um QR Code para uma aula ou apresentação.** Abra o [Estúdio de QR Code](https://rodrigobrandelero.ia.br/utl/#qrcode), escolha o tipo de conteúdo, cole um link e gere o código. Antes de imprimir ou distribuir, escaneie com a câmera do celular e confira o destino.\n2. **Transforme uma ideia falada em rascunho.** Em [Voz para Texto](https://rodrigobrandelero.ia.br/utl/#voz-texto), use Português (Brasil), autorize o microfone quando solicitado e dite uma frase curta. Revise nomes, números e pontuação antes de copiar o resultado. A ferramenta também organiza texto que você colar no editor.\n3. **Monte um pedido mais claro para sua IA.** No [Construtor de Prompts](https://rodrigobrandelero.ia.br/utl/#prompts-ia), descreva o contexto, a tarefa e o formato da resposta. Por exemplo, peça um plano de aula de 30 minutos com objetivo, atividade e avaliação. Copie o prompt e use-o no assistente de sua escolha.\n\n## O que mais tem na central\n\n- **Links e compartilhamento.** Encurtador de URL, estúdio de QR Code, gerador de PIX estático e criador de links para WhatsApp com um montador de parâmetros UTM.\n- **Texto, voz e imagem.** Ditado, leitor de texto em fotos (OCR), construtor de prompts, contador de texto com estimativa de tokens e compressor de imagens.\n- **Aula, trabalho e desenvolvimento.** Gerador de rubricas de avaliação, sorteador, gerador de senhas e utilitário que reúne validação de CPF/CNPJ e formatação de JSON.\n\n## Como as ferramentas tratam seus dados\n\nO QR Code e a compressão de imagens são processados no navegador. O OCR também processa a imagem no navegador, após baixar os componentes de leitura. Já o encurtador envia o endereço ao provedor escolhido e guarda um histórico no navegador. No ditado, o serviço de reconhecimento do navegador pode processar o áudio externamente. Para experimentar, use uma URL pública ou uma frase de teste.\n\n[Abra a Central de Utilitários](https://rodrigobrandelero.ia.br/utl/) e escolha a ferramenta para a próxima tarefa. Na página inicial do Radar, você também encontra lançamentos e guias de IA para testar no trabalho.",
+      "categoria": "guia",
+      "tags": [
+        "utilitarios",
+        "produtividade",
+        "qr-code",
+        "prompts"
+      ],
+      "capa_url": "https://rodrigobrandelero.ia.br/materiais/capa-utilitarios-radar.jpg",
+      "fontes": [
+        {
+          "n": "Central de Utilitários do Radar de IA",
+          "u": "https://rodrigobrandelero.ia.br/utl/"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-12-01T20:18:36.729805+00:00",
+      "conferido_em": "2026-12-01",
+      "destaque": true
+    },
+    {
+      "slug": "openai-lancou-o-gpt-6-2-astra-confira-esse-e-outros-lancamentos-da-semana",
+      "titulo": "OpenAI lançou o GPT-6.2 Astra, confira esse e outros lançamentos da semana!",
+      "chamada": "Radar de IA, edição de 22/11: o que saiu na semana e o que vale testar.",
+      "corpo": "Modelos: a OpenAI lançou o GPT-6.2 Astra, indicado para os projetos mais difíceis, e o GPT-6.2 Sol, para o dia a dia. O Google lançou o Gemini 4 Neon, intermediário da família Gemini 4, com contexto de 1 milhão de tokens. A Tencent abriu os pesos do Hy4 Flash, com licença própria: vale ler o arquivo LICENSE antes de usar em produto.\n\nVoz: o GPT-Live-1.1, da OpenAI, está na API. A página do modelo informa US$ 0,05 por minuto na sessão ativa.\n\nAgentes: o Perplexity Computer ganhou o Multiagent, com até 16 agentes em paralelo, para assinantes do Max.\n\nVídeo: o HeyGen Avatar 6 gera vídeo de avatar a partir de roteiro ou áudio. Avatares de pessoas exigem verificação de identidade e consentimento.\n\nPara quem trabalha com indústria e dados de sensores: a Cognite publicou a versão do quarto trimestre do Atlas AI, com séries temporais de estado e preenchimento de lacunas. Parte dos recursos está em prévia e um deles só roda no Azure, então confira as notas da versão antes de planejar o uso.\n\nOs comparativos e números de desempenho citados nas páginas são dos próprios fornecedores. Cada item no site traz a fonte e uma dica para testar com um caso seu.\n\nA enquete \"Teste e vote\" está aberta, com GPT-6.2 Sol e HeyGen Avatar 6 como candidatos novos, além de ChatGPT, Gemini, Microsoft Copilot e Perplexity, que a Comscore cita entre as mais acessadas no Brasil (dados de 2025). Um voto por pessoa e por semana.\n\nrodrigobrandelero.ia.br",
+      "categoria": "novidade",
+      "tags": [],
+      "capa_url": "https://rodrigobrandelero.ia.br/img_radar/radar-22-11-26.png",
+      "fontes": [],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-11-23T01:15:14.424503+00:00",
+      "conferido_em": null,
+      "destaque": true
+    },
+    {
+      "slug": "plataforma-da-semana-chatgpt-openai",
+      "titulo": "Plataforma da Semana: ChatGPT (OpenAI)",
+      "chamada": "3 dicas para gestores e profissionais: resumir, planejar e revisar.",
+      "corpo": "Usei a mesma tarefa que vai se repetir em toda a série: transformar uma planilha de vendas (fictícia) em 3 conclusões, cada uma com uma ação, e conferi o resultado contra um gabarito.\n\n1. Resumir: pedir 3 conclusões com número e ação, e mostrar como chegou a cada número.\n2. Planejar: transformar as ações em um plano de duas semanas, com responsável, prazo e risco.\n3. Revisar: pedir que marque o que não tem base nos números antes de enviar.\n\nFaça o teste e conte o que aconteceu. O Veredito do teste que fiz, deu 88,9% de precisão nas conferências apresentadas\n- 18 comparações numéricas.\n- 16 acertos exatos.\n- 2 diferenças de R$ 0,01.\n- Nenhum erro material identificado nas comparações apresentadas.\n\nLimites: no plano grátis, conversas de texto não têm limite fixo, mas arquivos, imagens, voz e análise de dados têm limites próprios. No Brasil, os planos Free e Go exibem anúncios. Se o seu trabalho já acontece no Microsoft 365 ou no Google Workspace, vale comparar com o Microsoft 365 Copilot e com o Gemini.\n\nConfira os números na planilha antes de usar qualquer resposta.\n\nSem patrocínio, parceria ou afiliado nesta edição.\n\nFontes, conferidas em [10/11]:\n- Ajuda da OpenAI, plano gratuito: https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq\n- Olhar Digital, 06/08/2026, limite de mensagens: https://olhardigital.com.br/2026/08/06/pro/fim-do-limite-chatgpt-gratuito-ganha-conversas-de-texto-ilimitadas/\n- Baguete, anúncios no Brasil: https://www.baguete.com.br/noticias/chatgpt-comeca-a-exibir-anuncios-no-brasil\n- Olhar Digital, 09/07/2026, ChatGPT Work: https://olhardigital.com.br/2026/07/09/inteligencia-artificial/openai-anuncia-chatgpt-work-que-foca-em-produtividade-no-trabalho/\n- Preços: [página oficial de preços do ChatGPT]\n\nrodrigobrandelero.ia.br",
+      "categoria": "novidade",
+      "tags": [
+        "openai",
+        "chatgpt"
+      ],
+      "capa_url": null,
+      "fontes": [
+        {
+          "n": "Acesso à planilha",
+          "u": "https://rodrigobrandelero.ia.br/materiais/vendas-ficticias-2026.xlsx"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-11-11T01:44:25.607664+00:00",
+      "conferido_em": "2026-11-10",
+      "destaque": false
+    },
+    {
+      "slug": "radar-de-ia-edicao-de-8-de-novembro-o-que-saiu-de-31-10-a-07-11",
+      "titulo": "Radar de IA, edição de 8 de novembro: o que saiu de 31/10 a 07/11.",
+      "chamada": "As IAs da semana estão no ar prontas para você testar!",
+      "corpo": "## Confira as IAs da da semana entre 31/10 a 07/11.\n\n**Nesta semana alguns destaques, com o Gemini e a ElevenMusic que já estão disponíveis para teste**\n\n**Vídeo e imagem**: o Google lançou o Gemini Omni 1.2 Flash, com clipes de até 15 segundos e edição por conversa. A OpenAI apresentou o Images 2.6, com os modelos Flare e Sunburst e GIFs no ChatGPT.\n\n**Agentes**: a Perplexity lançou os Teammates para trabalho contínuo. O Cursor lançou o Build Live Apps, que publica apps por link. A CrowdStrike lançou um controle de parada para agentes de IA.\n\n**Modelos**: a Tencent lançou o Hy4, com visão e uso de computador. A Ricursive publicou o Ripple-65B Preview, com licença Apache 2.0.\n\n**Voz e áudio**: o ElevenMusic passou a publicar faixas direto no SoundCloud.\n\nCada item tem uma dica para testar hoje e a fonte, no Radar. Qual deles você quer ver em detalhe na próxima semana? @rodrigobrandelero.ia\n\n\nrodrigobrandelero.ia.br\n#RadarDeIA #InteligenciaArtificial #Agentes #FuturoDoTrabalho",
+      "categoria": "novidade",
+      "tags": [
+        "Gemini",
+        "Perplexity",
+        "Tencent",
+        "ElevenMusic"
+      ],
+      "capa_url": "https://rodrigobrandelero.ia.br/img_radar/radar-31-10-a-07-11.jpg",
+      "fontes": [
+        {
+          "n": "Perpexity",
+          "u": "https://www.perplexity.ai/hub/blog/teammates-are-agents-for-complex-ongoing-work"
+        },
+        {
+          "n": "Cursor",
+          "u": "https://cursor.com/changelog/build-live-apps"
+        },
+        {
+          "n": "CrowdStrike",
+          "u": "https://www.crowdstrike.com/en-us/press-releases/crowdstrike-introduces-ai-kill-switch-for-ai-safety/"
+        },
+        {
+          "n": "Science, Gemini Omni",
+          "u": "https://letsdatascience.com/news/google-launches-gemini-omni-12-flash-with-15-second-video-ch-678ef595"
+        }
+      ],
+      "autor": "Rodrigo Brandelero",
+      "publicada_em": "2026-11-08T11:59:00+00:00",
+      "conferido_em": "2026-11-08",
+      "destaque": false
+    },
     {
       "slug": "do-excel-ao-dashboard-com-o-claude",
       "titulo": "Do Excel ao dashboard com o Claude: 3 passos para gestores, com pedidos prontos",
@@ -29,15 +774,15 @@
         }
       ],
       "autor": "Rodrigo Brandelero",
-      "publicada_em": "2026-11-04T13:00:00-03:00",
+      "publicada_em": "2026-11-04T16:00:00+00:00",
       "conferido_em": "2026-11-04",
-      "destaque": true
+      "destaque": false
     },
     {
       "slug": "claude-conectado-ao-seu-trabalho",
       "titulo": "Claude conectado ao seu trabalho: o que testar se você dá aula, programa, gerencia ou faz games",
       "chamada": "Quatro perfis, quatro integrações para testar com calma: modo de aprendizado, Claude Code, Microsoft 365 e servidores MCP para engines de jogos.",
-      "corpo": "Este especial acompanha a série \"Plataforma da semana\" do Radar de IA. A ideia não é dizer que o Claude é a melhor opção para todo mundo: é mostrar, por perfil, as integrações que valem um teste e o que conferir antes de usar no trabalho. Tudo abaixo foi conferido em 04/11/2026 nas fontes listadas no fim. Recursos, planos e nomes mudam, então confirme na fonte antes de decidir.\n\n## Para professores: ensinar a pensar, não só a responder\n\nO **modo de aprendizado** faz o Claude conduzir o estudante com perguntas, em vez de entregar a resposta pronta. Ele foi lançado em abril de 2025 dentro do Claude for Education. Em agosto de 2025, segundo o Engadget, passou a aparecer para qualquer usuário do Claude.ai como a opção \"Learning\" no menu de estilos. O nome e o lugar do botão podem ter mudado desde então.\n\nPara instituições, o Claude for Education ganhou integrações com **Canvas**, **Panopto** e **Wiley**. Panopto e Wiley usam servidores MCP, e o Canvas entra pela interface LTI (Learning Tools Interoperability). Isso depende de a sua instituição aderir ao Claude for Education: não é algo que um professor liga sozinho.\n\nFora da instituição, o diretório de conectores do Claude traz, entre outros, **Google Drive**, **Canva** e **Notion**, para levar arquivos e materiais para dentro da conversa.\n\n**Para testar hoje:**\n\n- Escolha um tema da sua próxima aula.\n- Ative o estilo de aprendizado e peça que o Claude conduza você pelo tema, uma pergunta por vez.\n- Avalie: as perguntas fazem pensar ou só reformulam a resposta? Só depois decida se vale usar com a turma.\n\n## Para devs: do terminal ao pull request\n\nO **Claude Code** roda no terminal, em extensões para VS Code e JetBrains, no app desktop e no navegador (claude.ai/code). Todas essas superfícies usam o mesmo motor, então as instruções do projeto (o arquivo CLAUDE.md), as configurações e os servidores MCP valem em todas.\n\nDuas automações para conhecer:\n\n- **GitHub Actions e GitLab CI/CD:** revisão automática de pull requests e triagem de issues.\n- **Slack:** ao mencionar @Claude em um canal com o relato de um bug, o Claude abre uma sessão do Claude Code na web e devolve um pull request. Exige plano Pro, Max, Team ou Enterprise com acesso ao Claude Code, o Claude Code na web habilitado e ao menos um repositório do GitHub conectado. Em workspaces Team e Enterprise, a Anthropic está trocando essa versão pelo Claude Tag, então fale com o administrador do seu Slack. A documentação também avisa que o Claude pode seguir instruções de outras mensagens do contexto: use só em conversas de confiança.\n\nPelo **MCP**, o Claude Code conversa com ferramentas externas. A documentação cita exemplos como ler documentos no Google Drive, atualizar tickets no Jira e buscar dados no Slack. O cuidado vem da própria documentação: confie em cada servidor antes de conectá-lo, porque servidores que buscam conteúdo externo expõem você a injeção de instruções (prompt injection).\n\n**Para testar hoje:** abra o Claude Code em um projeto pequeno seu, de preferência em uma branch separada, e peça algo que dê para verificar, como \"escreva testes para o módulo de autenticação, rode e corrija as falhas\". Revise as mudanças antes de aceitar.\n\nPara aprender do zero, a Anthropic mantém cursos gratuitos, incluindo o \"Claude Code 101\", em [academy.claude.com](https://academy.claude.com/).\n\n## Para gestores: do Excel ao Slack, sem trocar de aba\n\nO Claude tem suplementos para o **Microsoft 365**: Excel, PowerPoint e Word estão disponíveis em todos os planos pagos, e o Outlook está em beta. O Excel não funciona no iPad nem no Android. Para um passo a passo com pedidos prontos, veja [Do Excel ao dashboard com o Claude](materia.html?m=do-excel-ao-dashboard-com-o-claude).\n\nPara ligar o Claude ao resto do dia, o diretório de conectores traz opções verificadas pela Anthropic para **Slack**, **Gmail**, **Google Calendar**, **Asana**, **Notion**, **HubSpot** e **Atlassian**, entre outras. Elas dão acesso a conversas, e-mails, agenda, projetos e contas de clientes.\n\n**Para testar hoje:** com um plano pago, instale o suplemento no Excel e peça uma análise de uma planilha fictícia ou de uma cópia dos seus dados. Antes de conectar e-mail, agenda ou CRM, confira o que o conector poderá ler e se a sua empresa autoriza esse uso.\n\n## Para quem faz games: promissor, mas ainda em teste\n\nDuas engines já têm servidor MCP próprio, e as duas ainda estão em fase de teste:\n\n- **Unity AI (beta aberto):** o servidor MCP vem junto do pacote do assistente de IA no editor. Um agente compatível consegue ler a hierarquia da cena, os objetos, os valores de componentes, as mensagens do console e as configurações de build, e também editar scripts. A Unity cita Claude Code, Cursor, Windsurf e Claude Desktop como clientes, conforme a versão do servidor. Exige Unity 6 ou superior, um projeto conectado ao Unity Cloud e teste ou assinatura do beta. A empresa avisa que os recursos podem mudar, ser limitados ou ser descontinuados sem aviso.\n- **Unreal Engine 5.8 (experimental):** segundo o Cryptobriefing, a versão 5.8, lançada em 17 de junho, traz um plugin experimental que transforma o editor em servidor MCP. Clientes compatíveis, como o Claude Desktop, podem trabalhar com Blueprints, assets, níveis, materiais e malhas. A reportagem lembra que recurso experimental pode estar longe de produção e que estúdios precisam de um processo forte de revisão para pegar erros de IA.\n- **Godot e outros, pela comunidade:** existem servidores MCP feitos pela comunidade, como um para o Godot 4 que inspeciona cenas e scripts e que o próprio diretório descreve como projeto não oficial. Não são da Anthropic nem das engines: leia o repositório, confira as permissões e teste num projeto sem valor antes de usar no seu.\n\n**Para testar hoje:** comece em um projeto de estudo, nunca no jogo em produção, e com controle de versão ligado. Peça tarefas pequenas e fáceis de revisar, como organizar a hierarquia de uma cena ou escrever um script simples, e confira cada mudança.\n\n## Por onde começar\n\nTeste um vínculo por vez:\n\n- **Professores:** o modo de aprendizado, com um tema da sua aula.\n- **Devs:** o Claude Code, em um projeto seu.\n- **Gestores:** uma análise direto no Excel ou no PowerPoint, em uma cópia dos dados.\n- **Games:** um projeto de estudo e um servidor MCP de fonte confiável.\n\n## Limites e cuidados\n\n- Os recursos citados dependem de plano, de instituição, de versão e, em alguns casos, de beta. Podem mudar.\n- Conectar o Claude a e-mail, agenda, código ou arquivos dá a ele acesso a esse conteúdo. Conecte só o necessário.\n- O Claude pode errar: revise o resultado antes de usar no trabalho.\n- O Radar de IA compara várias IAs. Este especial trata do Claude, mas as perguntas valem para qualquer assistente: o que ele acessa, quanto custa e quem confere o resultado.\n\nTexto feito com ajuda do Claude.\n",
+      "corpo": "Este especial acompanha a série \"Plataforma da semana\" do Radar de IA. A ideia não é dizer que o Claude é a melhor opção para todo mundo: é mostrar, por perfil, as integrações que valem um teste e o que conferir antes de usar no trabalho. Tudo abaixo foi conferido em 04/11/2026 nas fontes listadas no fim. Recursos, planos e nomes mudam, então confirme na fonte antes de decidir.\r\n\r\n## Para professores: ensinar a pensar, não só a responder\r\n\r\nO **modo de aprendizado** faz o Claude conduzir o estudante com perguntas, em vez de entregar a resposta pronta. Ele foi lançado em abril de 2025 dentro do Claude for Education. Em agosto de 2025, segundo o Engadget, passou a aparecer para qualquer usuário do Claude.ai como a opção \"Learning\" no menu de estilos. O nome e o lugar do botão podem ter mudado desde então.\r\n\r\nPara instituições, o Claude for Education ganhou integrações com **Canvas**, **Panopto** e **Wiley**. Panopto e Wiley usam servidores MCP, e o Canvas entra pela interface LTI (Learning Tools Interoperability). Isso depende de a sua instituição aderir ao Claude for Education: não é algo que um professor liga sozinho.\r\n\r\nFora da instituição, o diretório de conectores do Claude traz, entre outros, **Google Drive**, **Canva** e **Notion**, para levar arquivos e materiais para dentro da conversa.\r\n\r\n**Para testar hoje:**\r\n\r\n- Escolha um tema da sua próxima aula.\r\n- Ative o estilo de aprendizado e peça que o Claude conduza você pelo tema, uma pergunta por vez.\r\n- Avalie: as perguntas fazem pensar ou só reformulam a resposta? Só depois decida se vale usar com a turma.\r\n\r\n## Para devs: do terminal ao pull request\r\n\r\nO **Claude Code** roda no terminal, em extensões para VS Code e JetBrains, no app desktop e no navegador (claude.ai/code). Todas essas superfícies usam o mesmo motor, então as instruções do projeto (o arquivo CLAUDE.md), as configurações e os servidores MCP valem em todas.\r\n\r\nDuas automações para conhecer:\r\n\r\n- **GitHub Actions e GitLab CI/CD:** revisão automática de pull requests e triagem de issues.\r\n- **Slack:** ao mencionar @Claude em um canal com o relato de um bug, o Claude abre uma sessão do Claude Code na web e devolve um pull request. Exige plano Pro, Max, Team ou Enterprise com acesso ao Claude Code, o Claude Code na web habilitado e ao menos um repositório do GitHub conectado. Em workspaces Team e Enterprise, a Anthropic está trocando essa versão pelo Claude Tag, então fale com o administrador do seu Slack. A documentação também avisa que o Claude pode seguir instruções de outras mensagens do contexto: use só em conversas de confiança.\r\n\r\nPelo **MCP**, o Claude Code conversa com ferramentas externas. A documentação cita exemplos como ler documentos no Google Drive, atualizar tickets no Jira e buscar dados no Slack. O cuidado vem da própria documentação: confie em cada servidor antes de conectá-lo, porque servidores que buscam conteúdo externo expõem você a injeção de instruções (prompt injection).\r\n\r\n**Para testar hoje:** abra o Claude Code em um projeto pequeno seu, de preferência em uma branch separada, e peça algo que dê para verificar, como \"escreva testes para o módulo de autenticação, rode e corrija as falhas\". Revise as mudanças antes de aceitar.\r\n\r\nPara aprender do zero, a Anthropic mantém cursos gratuitos, incluindo o \"Claude Code 101\", em [academy.claude.com](https://academy.claude.com/).\r\n\r\n## Para gestores: do Excel ao Slack, sem trocar de aba\r\n\r\nO Claude tem suplementos para o **Microsoft 365**: Excel, PowerPoint e Word estão disponíveis em todos os planos pagos, e o Outlook está em beta. O Excel não funciona no iPad nem no Android. Para um passo a passo com pedidos prontos, veja [Do Excel ao dashboard com o Claude](materia.html?m=do-excel-ao-dashboard-com-o-claude).\r\n\r\nPara ligar o Claude ao resto do dia, o diretório de conectores traz opções verificadas pela Anthropic para **Slack**, **Gmail**, **Google Calendar**, **Asana**, **Notion**, **HubSpot** e **Atlassian**, entre outras. Elas dão acesso a conversas, e-mails, agenda, projetos e contas de clientes.\r\n\r\n**Para testar hoje:** com um plano pago, instale o suplemento no Excel e peça uma análise de uma planilha fictícia ou de uma cópia dos seus dados. Antes de conectar e-mail, agenda ou CRM, confira o que o conector poderá ler e se a sua empresa autoriza esse uso.\r\n\r\n## Para quem faz games: promissor, mas ainda em teste\r\n\r\nDuas engines já têm servidor MCP próprio, e as duas ainda estão em fase de teste:\r\n\r\n- **Unity AI (beta aberto):** o servidor MCP vem junto do pacote do assistente de IA no editor. Um agente compatível consegue ler a hierarquia da cena, os objetos, os valores de componentes, as mensagens do console e as configurações de build, e também editar scripts. A Unity cita Claude Code, Cursor, Windsurf e Claude Desktop como clientes, conforme a versão do servidor. Exige Unity 6 ou superior, um projeto conectado ao Unity Cloud e teste ou assinatura do beta. A empresa avisa que os recursos podem mudar, ser limitados ou ser descontinuados sem aviso.\r\n- **Unreal Engine 5.8 (experimental):** segundo o Cryptobriefing, a versão 5.8, lançada em 17 de junho, traz um plugin experimental que transforma o editor em servidor MCP. Clientes compatíveis, como o Claude Desktop, podem trabalhar com Blueprints, assets, níveis, materiais e malhas. A reportagem lembra que recurso experimental pode estar longe de produção e que estúdios precisam de um processo forte de revisão para pegar erros de IA.\r\n- **Godot e outros, pela comunidade:** existem servidores MCP feitos pela comunidade, como um para o Godot 4 que inspeciona cenas e scripts e que o próprio diretório descreve como projeto não oficial. Não são da Anthropic nem das engines: leia o repositório, confira as permissões e teste num projeto sem valor antes de usar no seu.\r\n\r\n**Para testar hoje:** comece em um projeto de estudo, nunca no jogo em produção, e com controle de versão ligado. Peça tarefas pequenas e fáceis de revisar, como organizar a hierarquia de uma cena ou escrever um script simples, e confira cada mudança.\r\n\r\n## Por onde começar\r\n\r\nTeste um vínculo por vez:\r\n\r\n- **Professores:** o modo de aprendizado, com um tema da sua aula.\r\n- **Devs:** o Claude Code, em um projeto seu.\r\n- **Gestores:** uma análise direto no Excel ou no PowerPoint, em uma cópia dos dados.\r\n- **Games:** um projeto de estudo e um servidor MCP de fonte confiável.\r\n\r\n## Limites e cuidados\r\n\r\n- Os recursos citados dependem de plano, de instituição, de versão e, em alguns casos, de beta. Podem mudar.\r\n- Conectar o Claude a e-mail, agenda, código ou arquivos dá a ele acesso a esse conteúdo. Conecte só o necessário.\r\n- O Claude pode errar: revise o resultado antes de usar no trabalho.\r\n- O Radar de IA compara várias IAs. Este especial trata do Claude, mas as perguntas valem para qualquer assistente: o que ele acessa, quanto custa e quem confere o resultado.\r\n\r\nTexto feito com ajuda do Claude.\r\n",
       "categoria": "plataforma",
       "tags": [
         "claude",
@@ -94,7 +839,7 @@
         }
       ],
       "autor": "Rodrigo Brandelero",
-      "publicada_em": "2026-11-04T12:00:00-03:00",
+      "publicada_em": "2026-11-04T15:00:00+00:00",
       "conferido_em": "2026-11-04",
       "destaque": false
     }
