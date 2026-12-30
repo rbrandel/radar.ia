@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minha Conta Família</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<style>
+  :root{
+    --bg:#0B1220; --card:#121B2E; --card2:#182338; --border:rgba(0,229,255,.14);
+    --accent:#00E5FF; --accent-glow:rgba(0,229,255,.35); --accent-dim:rgba(0,229,255,.08);
+    --green:#00FF87; --red:#FF4D6A; --orange:#FF8C42; --yellow:#FFD166;
+    --text:#E8EDF2; --text2:#8A95A3; --muted:#4A5568;
+    --font-display:'Segoe UI',system-ui,sans-serif; --font-mono:'Consolas',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-display);
+    background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);
+    background-size:28px 28px;min-height:100vh;}
+  .wrap{max-width:1150px;margin:0 auto;padding:20px;}
+  .hide{display:none !important;}
+  #loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;}
+  .loginBox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;width:100%;max-width:400px;position:relative;overflow:hidden;max-height:90vh;overflow-y:auto;}
+  .loginBox::before,.kpi::before,.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);}
+  .loginBox h1{font-size:20px;margin:0 0 4px;}
+  .loginBox p{color:var(--text2);font-size:13px;margin:0 0 20px;}
+  label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text2);display:block;margin-bottom:6px;}
+  input,select{width:100%;background:var(--card2);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:8px;font-size:14px;margin-bottom:14px;font-family:var(--font-display);}
+  input:focus,select:focus{outline:none;border-color:var(--accent);}
+  input[type=date]::-webkit-calendar-picker-indicator,input[type=month]::-webkit-calendar-picker-indicator{filter:invert(1);}
+  button{cursor:pointer;border:none;border-radius:8px;font-family:var(--font-mono);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px;}
+  button:disabled{opacity:.5;cursor:wait;}
+  .btn-primary{background:var(--accent);color:#06121A;padding:12px;width:100%;box-shadow:0 0 18px var(--accent-glow);}
+  .btn-primary:hover{opacity:.88;}
+  .btn-secondary{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;}
+  .btn-mini{background:var(--card2);border:1px solid var(--border);color:var(--accent);padding:5px 9px;font-size:11px;}
+  .err{color:var(--red);font-size:12px;margin-top:-6px;margin-bottom:10px;display:none;}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;}
+  header h1{font-size:22px;margin:0;}
+  header .sub{color:var(--text2);font-size:13px;font-family:var(--font-mono);}
+  .userbar{display:flex;align-items:center;gap:12px;}
+  .userbar span{font-size:13px;color:var(--text2);}
+  .tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+  .tab{padding:9px 16px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text2);font-size:13px;cursor:pointer;font-family:var(--font-mono);}
+  .tab.active{background:var(--accent-dim);color:var(--accent);border-color:var(--accent);}
+  .section-label{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text2);margin:26px 0 14px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .section-label .num{color:var(--accent);}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  @media (max-width:900px){.grid4,.grid3{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}}
+  @media (max-width:560px){.grid4,.grid3{grid-template-columns:1fr;}}
+  .kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+  .kpi .glow{position:absolute;top:-30px;right:-30px;width:90px;height:90px;border-radius:50%;background:var(--accent);opacity:.08;filter:blur(20px);}
+  .kpi .lbl{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:8px;}
+  .kpi .val{font-family:var(--font-mono);font-size:22px;font-weight:700;}
+  .delta{display:inline-block;padding:2px 7px;border-radius:6px;font-size:11px;font-family:var(--font-mono);margin-top:6px;}
+  .delta.up{background:rgba(255,77,106,.12);color:var(--red);}
+  .delta.down{background:rgba(0,255,135,.12);color:var(--green);}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow-x:auto;}
+  .pbar-track{background:var(--card2);border-radius:6px;height:10px;overflow:hidden;margin-top:8px;}
+  .pbar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:6px;transition:width .4s;}
+  .pbar-fill.danger{background:linear-gradient(90deg,var(--orange),var(--red));}
+  .bar{height:8px;border-radius:4px;background:var(--accent);display:inline-block;vertical-align:middle;}
+  .bar.neg{background:var(--red);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{text-align:left;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text2);padding:8px 10px;border-bottom:1px solid var(--border);}
+  td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.04);}
+  tr:hover td{background:rgba(255,255,255,.02);}
+  .pill{padding:3px 9px;border-radius:6px;font-size:11px;font-family:var(--font-mono);display:inline-block;cursor:pointer;user-select:none;}
+  .pill.ok{background:rgba(0,255,135,.1);color:var(--green);}
+  .pill.no{background:rgba(255,77,106,.1);color:var(--red);}
+  .tag{padding:2px 8px;border-radius:6px;font-size:11px;font-family:var(--font-mono);}
+  .tag{background:rgba(0,229,255,.12);color:var(--accent);}
+  .formRow{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;}
+  .formRow.five{grid-template-columns:1fr 1.4fr 1fr 1fr auto;}
+  .formRow.imp{grid-template-columns:1fr 2fr auto;}
+  @media (max-width:800px){.formRow,.formRow.five,.formRow.imp{grid-template-columns:1fr;}}
+  .formRow input,.formRow select{margin-bottom:0;}
+  .filterBar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+  .filterBar input,.filterBar select{width:auto;margin:0;}
+  .levelBadge{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--accent-dim),transparent);border:1px solid var(--border);border-radius:12px;padding:18px;flex-wrap:wrap;}
+  .levelCircle{width:64px;height:64px;border-radius:50%;background:var(--card2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:20px;font-weight:700;color:var(--accent);box-shadow:0 0 16px var(--accent-glow);flex-shrink:0;}
+  .achv{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;opacity:.4;}
+  .achv.unlocked{opacity:1;border-color:var(--accent);}
+  .achv .ico{font-size:22px;}
+  .achv .t{font-size:13px;font-weight:600;}
+  .achv .d{font-size:11px;color:var(--text2);}
+  .metaEdit{display:flex;gap:8px;margin-top:12px;}
+  .metaEdit input{margin:0;padding:7px 10px;font-size:13px;}
+  .modalBg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .msg{padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:16px;}
+  .msg.loading{background:var(--card2);color:var(--text2);}
+  .msg.error{background:rgba(255,77,106,.1);color:var(--red);border:1px solid rgba(255,77,106,.25);}
+  .msg.success{background:rgba(0,255,135,.1);color:var(--green);border:1px solid rgba(0,255,135,.25);}
+  .footerNote{color:var(--muted);font-size:11px;text-align:center;margin:30px 0 10px;font-family:var(--font-mono);}
+  .tab { font: inherit; color: var(--text); background: transparent; }
+  .card { overflow-x:auto; }
+  .detail-note { color:var(--text2); font-size:13px; }
+  #despVerCartoes { margin-top:12px; }
+  .budget-groups { display:grid; gap:16px; margin-top:16px; }
+  .budget-group h4 { margin:0; font-size:17px; }
+  .budget-group > p { margin:4px 0 12px; font:700 18px var(--font-mono); }
+  .budget-income { border-left:3px solid var(--green); }
+  .budget-expense { border-left:3px solid var(--orange); }
+  .budget-income > p { color:var(--green); }
+  .budget-expense > p { color:var(--orange); }
+  #budgetDialog { color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:12px; width:min(440px, calc(100% - 32px)); padding:20px; }
+  #budgetDialog::backdrop { background:rgba(0,0,0,.7); }
+  #budgetEditError:empty { display:none; }
+  #budgetEditError { color:var(--red); }
+  .budget-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  :root { --text2:#b7c3d4; --muted:#aab8cb; }
+  body { font-size:16px; line-height:1.5; }
+  label, .section-label, .kpi .lbl, th { font-family:var(--font-display); font-size:14px; letter-spacing:0; text-transform:none; }
+  input, select, button, .tab, .pill { min-height:44px; }
+  input, select, button, .tab, table, .msg, .detail-note { font-size:16px; }
+  button, .btn-mini, .tab, .pill { font-family:var(--font-display); text-transform:none; letter-spacing:0; }
+  .btn-mini { font-size:14px; }
+  :focus-visible { outline:3px solid var(--yellow) !important; outline-offset:2px; }
+  .pill { padding:6px 10px; font-size:14px; }
+  .yearly-plan summary { cursor:pointer; font-weight:650; min-height:44px; }
+  .budget-row-actions { display:flex; flex-wrap:wrap; gap:6px; }
+  .grid2, .grid3, .grid4, .budget-groups { min-width:0; }
+  .grid2 > *, .grid3 > *, .grid4 > *, .budget-groups > *, .formRow > *, .userbar { min-width:0; }
+  @media (max-width:600px) {
+    .wrap { padding:12px; }
+    .tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .tab { padding:8px 6px; }
+    .userbar { flex-wrap:wrap; overflow-wrap:anywhere; }
+    .card { padding:12px; }
+    td, th { padding:8px; }
+    #despFaturas, #budgetIncome, #budgetExpense { min-width:0; }
+    #despFaturas thead, #budgetIncome thead, #budgetExpense thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+    #despFaturas tr, #budgetIncome tr, #budgetExpense tr { display:block; border-bottom:1px solid var(--border); padding:6px 0; }
+    #despFaturas td, #budgetIncome td, #budgetExpense td { display:flex; justify-content:space-between; align-items:center; gap:8px; border:0; overflow-wrap:anywhere; }
+    td[data-label]::before { content:attr(data-label); color:var(--text2); font-size:14px; }
+  }
+  .budget-start { margin-bottom:12px; }
+  .budget-start summary { font-weight:650; cursor:pointer; min-height:44px; }
+  .budget-create { margin-top:12px; }
+  .budget-choice { display:flex; align-items:center; gap:10px; margin:8px 0; }
+  .budget-choice input { appearance:auto; width:24px; height:24px; min-height:0; flex:none; margin:0; }
+  [hidden] { display:none !important; }
+  #budgetYear { width:8ch; }
+  #budgetReviewDialog { color:var(--text); background:var(--card); border:1px solid var(--border); border-radius:12px;
+    width:min(760px, calc(100% - 24px)); max-height:85dvh; overflow:auto; padding:clamp(12px,4vw,22px); }
+  #budgetReviewDialog::backdrop { background:rgba(0,0,0,.7); }
+  .budget-review-table { max-height:35vh; overflow:auto; }
+  #budgetReviewErrors, #budgetReviewError { color:var(--red); }
+  #budgetReviewErrors:empty, #budgetReviewError:empty { display:none; }
+  .insights-panel { margin-top:16px; }
+  .insights-panel summary { cursor:pointer; min-height:44px; font-weight:650; }
+  .long-list { margin:8px 0; padding-left:22px; }
+  .long-list li { margin:8px 0; }
+  .chart-list { list-style:none; padding:0; }
+  .chart-list li { margin:10px 0; }
+  .chart-track { height:10px; background:var(--card2); border-radius:6px; }
+  .chart-track span { display:block; height:100%; border-radius:6px; background:var(--accent); }
+  .chart-track .negative { background:var(--orange); }
+  #loginScreen .btn-secondary { margin-top:8px; }
+  #recoveryDialog { color:var(--text); background:var(--card); border:1px solid var(--border);
+    width:min(440px,calc(100% - 24px)); border-radius:12px; padding:20px; }
+  #recoveryDialog::backdrop { background:rgba(0,0,0,.75); }
+  a { color:var(--accent); }
+  .suggestion-row { display:grid; grid-template-columns:minmax(0,2fr) minmax(100px,1fr); gap:8px;
+    align-items:center; padding:10px 0; border-top:1px solid var(--border); }
+  .suggestion-row small { display:block; color:var(--text2); }
+  @media(max-width:450px) { .suggestion-row { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="loginScreen">
+  <div class="loginBox">
+    <h1>Minha Conta Família</h1>
+    <p>Acesse com seu e-mail e senha.</p>
+    <label for="loginUser">E-mail</label>
+    <input id="loginUser" type="email" placeholder="voce@exemplo.com" autocomplete="username">
+    <label for="loginPass">Senha</label>
+    <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn-primary" id="btnLogin">Entrar</button>
+    <button type="button" class="btn-secondary" id="btnRecovery">Esqueci minha senha</button>
+    <p class="detail-note" id="inviteLoginNote" hidden>Entre com o e-mail que recebeu o convite. Se ainda não tem login, peça ao responsável que solicite seu cadastro.</p>
+  </div>
+  <p style="color:var(--muted);font-size:11px;font-family:var(--font-mono);">Supabase Auth</p>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="wrap hide" id="appScreen">
+  <header>
+    <div>
+      <h1>Minha Conta Família</h1>
+      <div class="sub">Acompanhamento familiar — <span id="mesAtualLabel"></span></div>
+    </div>
+    <div class="userbar">
+      <span id="userGreeting"></span>
+      <button class="btn-secondary" id="btnRefresh" title="Recarregar">⟳</button>
+      <button class="btn-secondary" id="btnLogout">Sair</button>
+    </div>
+  </header>
+
+  <div class="filterBar"><label for="familia">Família</label><select id="familia"></select></div>
+  <div id="globalMsg" role="status" aria-live="polite"></div>
+
+  <nav class="tabs" aria-label="Seções do aplicativo">
+    <button type="button" class="tab active" aria-current="page" data-tab="visao">Visão Geral</button>
+    <button type="button" class="tab" data-tab="contas">Contas</button>
+    <button type="button" class="tab" data-tab="receitas">Receitas</button>
+    <button type="button" class="tab" data-tab="despesas">Despesas</button>
+    <button type="button" class="tab" data-tab="metas">Metas &amp; Conquistas</button>
+    <button type="button" class="tab" data-tab="cartao">Cartões Nubank</button>
+    <button type="button" class="tab" data-tab="plano">Planejamento</button>
+    <button type="button" class="tab" data-tab="tarefas">Tarefas da família</button>
+    <button type="button" class="tab" data-tab="orientacao">Dicas e metas</button>
+    <button type="button" class="tab" data-tab="privacidade">Acesso e dados</button>
+  </nav>
+
+  <section id="tab-contas" class="hide">
+    <h2>Contas</h2>
+    <form id="contaForm" class="card formRow">
+      <label>Nome<input name="nome" required maxlength="120" placeholder="Ex.: Nubank Rodrigo"></label>
+      <label>Tipo<select name="tipo" required><option value="">Selecione o tipo</option><option value="bank">Banco</option><option value="cash">Dinheiro</option><option value="card">Cartão</option><option value="reserve">Reserva</option></select></label>
+      <button class="btn-primary">Cadastrar conta</button>
+    </form>
+    <div class="card"><table id="contasTable"></table></div>
+    <h2>Transferências</h2>
+    <form id="transferForm" class="card formRow">
+      <label>Origem<select name="conta" id="transferOrigem" required></select></label>
+      <label>Destino<select name="destino" id="transferDestino" required></select></label>
+      <label>Data<input type="date" name="data" id="transferData" required></label>
+      <label>Descrição<input name="descricao" required maxlength="500"></label>
+      <label>Valor (R$)<input name="valor" type="number" min="0.01" step="0.01" required></label>
+      <button class="btn-primary">Registrar transferência</button>
+    </form>
+    <div class="card"><table id="transferTable"></table></div>
+  </section>
+  <!-- VISÃO GERAL -->
+  <section id="tab-visao">
+    <div class="filterBar">
+      <label style="margin:0">Mês de referência</label>
+      <input type="month" id="mesFiltro">
+    </div>
+    <details class="card insights-panel">
+      <summary>Como começar</summary>
+      <ol class="long-list">
+        <li>Em Contas, cadastre sua conta bancária, reserva e cartões.</li>
+        <li>Em Planejamento, escolha ano e mês. Use Montar meu plano ou baixe o modelo Excel.</li>
+        <li>Confira as previsões e use Lançar para registrar receitas e despesas.</li>
+        <li>Importe cada fatura em Cartões e marque como paga quando for quitada.</li>
+        <li>Na Visão Geral, confira o que já foi pago e o que ainda falta pagar.</li>
+      </ol>
+    </details>
+    <div class="grid4" id="kpiRow"></div>
+    <p class="detail-note" id="cashNote"></p>
+    <p class="detail-note">Pagamentos são atribuídos ao mês do lançamento ou do vencimento da fatura. O saldo é calculado pelos registros do aplicativo.</p>
+    <section class="card" aria-labelledby="upcomingTitle">
+      <h2 id="upcomingTitle">Próximos vencimentos</h2>
+      <p class="detail-note">Inclui faturas pendentes e despesas manuais pela data informada.</p>
+      <div id="upcomingBills"></div>
+    </section>
+    <details class="card insights-panel" id="monthlyCharts">
+      <summary>Gráficos e resumo do mês</summary>
+      <h3>Despesas do mês selecionado</h3>
+      <div id="expenseChart"></div>
+      <div id="categoryLimits"></div>
+      <h3>Saldo previsto e parcelas nos próximos 12 meses</h3>
+      <p id="forecastNote" class="detail-note"></p>
+      <div id="forecastChart"></div>
+      <details><summary>Ver tabela dos 12 meses</summary><table id="forecastChartTable"></table></details>
+      <button class="btn-secondary" type="button" id="openPlanFromCharts">Conferir valores no planejamento</button>
+    </details>
+    <div class="section-label"><span class="num">01</span><span>Nível da Família</span></div>
+    <div class="levelBadge">
+      <div class="levelCircle" id="levelNum">1</div>
+      <div style="flex:1;min-width:180px">
+        <div style="font-weight:700;font-size:15px;" id="levelTitle"></div>
+        <div style="font-size:12px;color:var(--text2);margin-top:2px;" id="levelDesc"></div>
+        <div class="pbar-track"><div class="pbar-fill" id="levelBar" style="width:0%"></div></div>
+      </div>
+      <div style="text-align:right;font-family:var(--font-mono);">
+        <div style="font-size:11px;color:var(--text2);">PONTOS</div>
+        <div style="font-size:20px;font-weight:700;color:var(--accent);" id="pointsVal">0</div>
+      </div>
+    </div>
+    <div class="section-label"><span class="num">02</span><span>Gastos por Categoria</span></div>
+    <div class="card"><table id="catTable"></table></div>
+  </section>
+
+  <!-- RECEITAS -->
+  <section id="tab-receitas" class="hide">
+    <p class="detail-note" id="receitaPlanoNotice" hidden>Recebimento preenchido pelo plano. Confira a data, o valor e a conta antes de adicionar. <button type="button" class="btn-mini" id="limparReceitaPlano">Limpar preenchimento</button></p>
+    <div class="section-label"><span class="num">01</span><span>Nova Receita</span></div>
+    <div class="card">
+      <div class="formRow">
+        <div><label>Fonte</label>
+          <input id="recFonte" maxlength="500" placeholder="Ex.: Salário">
+        </div>
+        <div><label for="recNatureza">Tipo de entrada</label><select id="recNatureza">
+          <option value="">Receita recebida</option><option>Saldo inicial disponível</option><option>Valor já guardado em reserva</option>
+        </select></div>
+        <div><label for="recConta">Conta</label><select id="recConta"></select></div>
+        <div><label>Valor (R$)</label><input id="recValor" type="number" step="0.01" min="0" placeholder="0,00"></div>
+        <div><label>Data</label><input id="recData" type="date"></div>
+        <button class="btn-primary" id="btnAddReceita">Adicionar</button>
+      </div>
+    </div>
+    <div class="section-label"><span class="num">02</span><span>Histórico de Receitas</span></div>
+    <div class="card"><table id="receitasTable"></table></div>
+  </section>
+
+  <!-- DESPESAS -->
+  <section id="tab-despesas" class="hide">
+    <p class="detail-note" id="despesaPlanoNotice" hidden>Despesa preenchido pelo plano. Confira a data, o valor e a conta antes de adicionar. <button type="button" class="btn-mini" id="limparDespesaPlano">Limpar preenchimento</button></p>
+    <div class="section-label"><span class="num">01</span><span>Nova Despesa</span></div>
+    <div class="card">
+      <div class="formRow five">
+        <div><label>Categoria</label>
+          <select id="despCategoria">
+            <option>Moradia</option><option>Mercado</option><option>Alimentação Fora</option>
+            <option>Transporte</option><option>Saúde</option><option>Educação</option>
+            <option>Assinaturas</option><option>Lazer</option><option>Pets</option>
+            <option>Compras</option><option>Financiamentos</option>
+            <option>Cartões</option><option>Outros</option>
+          </select>
+        </div>
+        <div><label>Descrição</label><input id="despDesc" type="text" maxlength="120" placeholder="Ex: Condomínio"></div>
+        <div><label for="despConta">Conta</label><select id="despConta"></select></div>
+        <div><label>Valor (R$)</label><input id="despValor" type="number" step="0.01" min="0" placeholder="0,00"></div>
+        <div><label>Data</label><input id="despData" type="date"></div>
+        <button class="btn-primary" id="btnAddDespesa">Adicionar</button>
+      </div>
+    </div>
+    <div class="section-label"><span class="num">02</span><span>Composição das despesas do mês</span></div>
+    <div class="filterBar"><label for="despMesFiltro">Mês de referência</label><input type="month" id="despMesFiltro"></div>
+    <div class="grid3" id="despResumo"></div>
+    <h3>Faturas de cartão</h3>
+    <div class="card">
+      <p class="detail-note">O gasto do cartão entra pelo vencimento da fatura. Créditos reduzem o total e pagamentos da fatura ficam fora da soma.</p>
+      <table id="despFaturas"></table>
+      <button type="button" class="btn-secondary" id="despVerCartoes">Ver lançamentos dos cartões</button>
+    </div>
+    <h3>Histórico de despesas manuais</h3>
+    <div class="card">
+      <p style="font-size:11px;color:var(--text2);margin:0 0 10px;font-family:var(--font-mono);">Clique em "Pago/Pendente" para alternar.</p>
+      <table id="despesasTable"></table>
+    </div>
+  </section>
+
+  <!-- METAS -->
+  <section id="tab-metas" class="hide">
+    <div class="section-label"><span class="num">01</span><span>Nova Meta</span></div>
+    <div class="card">
+      <div class="formRow">
+        <div><label>Nome da Meta</label><input id="metaNome" type="text" maxlength="120" placeholder="Ex: Reserva de emergência"></div>
+        <div><label>Valor Meta (R$)</label><input id="metaValor" type="number" step="0.01" min="0" placeholder="3000"></div>
+        <div><label for="metaConta">Conta da meta</label><select id="metaConta"></select></div>
+        <div><label>Saldo atual (R$)</label><input id="metaInicial" type="number" min="0" step="0.01" value="0"></div>
+        <div><label>Prazo</label><input id="metaPrazo" type="month"></div>
+        <button class="btn-primary" id="btnAddMeta">Criar Meta</button>
+      </div>
+    </div>
+    <div class="section-label"><span class="num">02</span><span>Metas em Andamento</span></div>
+    <p>Cadastre caixinhas e poupanças pelo saldo atual e pela meta. Atualize o saldo após aportes ou resgates.</p>
+    <div class="grid2" id="metasList"></div>
+    <div class="section-label"><span class="num">03</span><span>Conquistas</span></div>
+    <div class="grid3" id="achvList"></div>
+    <h3>Fim dos parcelamentos</h3><div class="grid2" id="cardMilestones"></div>
+  </section>
+
+  <!-- CARTÕES -->
+  <section id="tab-cartao" class="hide">
+    <div class="section-label"><span class="num">01</span><span>Importar faturas Nubank (CSV / OFX)</span></div>
+    <div class="card">
+      <div class="formRow imp">
+        <div><label>Cartão da fatura</label>
+          <select id="cardTitular">
+            <option value="">— selecione —</option>
+
+
+          </select>
+        </div>
+        <div><label>Arquivos (pode selecionar vários)</label><input type="file" id="cardFile" accept=".csv,.ofx,.txt" multiple></div>
+        <div><label for="cardDue">Vencimento (quando o arquivo não indica)</label><input type="date" id="cardDue"></div>
+        <button class="btn-primary" id="btnImport">Importar</button>
+      </div>
+      <p style="font-size:11px;color:var(--text2);margin:10px 0 0">Cadastre um cartão por titular. Para vincular o teto do Excel, dê à conta o mesmo nome da linha do plano. Arquivos sem data no nome usam o vencimento informado.</p>
+    </div>
+
+    <div class="section-label"><span class="num">02</span><span>Comparativo por titular (últimas 3 faturas)</span></div>
+    <div class="card"><table id="cardComp"></table></div>
+
+    <div class="filterBar" style="margin-top:20px">
+      <label style="margin:0">Analisar</label>
+      <select id="cardView">
+        <option value="">Todos (família)</option>
+
+
+      </select>
+    </div>
+    <div class="grid4" id="cardKpi"></div>
+    <h3 id="cardYearHeading">Cartão mês a mês</h3>
+    <p>¹ Parcelas identificadas mais a média das compras sem parcela das últimas três faturas de referência por titular. A estimativa considera pelo menos o total importado no mês.</p>
+    <div class="card" style="overflow:auto"><table id="cardForecast"></table></div>
+    <h3>Parcelamentos e término</h3>
+    <div class="card" style="overflow:auto"><table id="installments"></table></div>
+
+    <div class="section-label"><span class="num">03</span><span>Categorias &amp; Estabelecimentos</span></div>
+    <div class="grid2"><div class="card"><table id="cardCat"></table></div><div class="card"><table id="cardTop"></table></div></div>
+    <div class="section-label"><span class="num">04</span><span>Recorrentes &amp; Dicas</span></div>
+    <div class="grid2"><div class="card"><table id="cardRec"></table></div><div class="card" id="cardTips"></div></div>
+    <div class="section-label"><span class="num">05</span><span>Transações</span></div>
+    <div class="card"><table id="cardReconcile"></table></div><div class="card"><table id="cardTx"></table></div>
+  </section>
+
+  <!-- PLANO -->
+  <section id="tab-plano" class="hide">
+    <h2>Planejamento familiar</h2>
+    <div class="filterBar"><label for="budgetYear">Ano do plano</label>
+      <input type="number" id="budgetYear" min="1900" max="9998" step="1" inputmode="numeric">
+      <label for="budgetMonth">Mês do plano</label><select id="budgetMonth"></select>
+    </div>
+
+    <details class="card budget-start" id="budgetGuide">
+      <summary>Montar meu plano</summary>
+      <form id="budgetCreateForm" class="formRow budget-create">
+        <label>Tipo<select id="budgetNewKind"><option value="expense">Despesa</option><option value="income">Receita</option></select></label>
+        <label>Conta prevista<input id="budgetNewLabel" maxlength="120" required placeholder="Ex.: Aluguel"></label>
+        <label>Categoria<input id="budgetNewCategory" maxlength="120" list="budgetCategoryChoices" placeholder="Ex.: Moradia"></label>
+        <label>Valor previsto (R$)<input id="budgetNewAmount" type="number" min="0" step="0.01" required></label>
+        <label class="budget-choice"><input type="checkbox" id="budgetNewRepeat"> Repetir deste mês até dezembro</label>
+        <button type="submit" class="btn-primary">Revisar antes de salvar</button>
+      </form>
+      <datalist id="budgetCategoryChoices">
+        <option value="Renda"></option><option value="Moradia"></option><option value="Alimentação"></option><option value="Transporte"></option>
+        <option value="Saúde"></option><option value="Educação"></option><option value="Cartões"></option><option value="Lazer"></option>
+      </datalist>
+    </details>
+
+    <details class="card budget-start">
+      <summary>Sugerir valores para este mês</summary>
+      <p><strong id="suggestionTarget"></strong></p>
+      <p class="detail-note">Copie previsões do mês anterior ou confirme até qual mês os registros estão completos para sugerir médias de outras categorias.</p>
+      <button type="button" class="btn-secondary" id="copyPreviousBudget">Copiar mês anterior</button>
+      <div class="filterBar">
+        <label for="historyCompleteMonth">Último mês com despesas conferidas</label><input type="month" id="historyCompleteMonth">
+        <button type="button" class="btn-secondary" id="suggestBudget">Sugerir pelo histórico</button>
+      </div>
+      <form id="budgetSuggestionsForm" hidden>
+        <p class="detail-note">Desmarque o que quiser ignorar. Você pode mudar o valor antes da revisão.</p>
+        <div id="budgetSuggestionsList"></div>
+        <button type="submit" class="btn-primary">Revisar sugestões escolhidas</button>
+      </form>
+      <p id="suggestionStatus" role="status"></p>
+    </details>
+
+    <details class="card budget-start">
+      <summary>Usar uma planilha Excel</summary>
+      <button type="button" class="btn-secondary" id="budgetTemplate">Baixar modelo vazio</button>
+      <p class="detail-note">O modelo vem com exemplos de contas e sem valores. Preencha só os meses que quiser importar.</p>
+      <label for="budgetFile">Selecionar planilha (.xlsx)</label>
+      <input id="budgetFile" type="file" accept=".xlsx">
+      <p class="detail-note">Você também pode usar seu formato anterior, com uma aba chamada Contas seguida do ano.</p>
+    </details>
+    <dialog id="budgetReviewDialog" aria-labelledby="budgetReviewTitle">
+      <form id="budgetReviewForm">
+        <h3 id="budgetReviewTitle">Revisar previsões</h3>
+        <p id="budgetReviewSummary"></p>
+        <div id="budgetReviewErrors" role="alert"></div>
+        <div class="budget-review-table"><table id="budgetReviewTable"></table></div>
+        <label id="budgetOverwriteOption" class="budget-choice"><input type="checkbox" id="budgetOverwrite"> Atualizar também os valores previstos que já existem</label>
+        <p class="detail-note" id="budgetReviewEffect"></p>
+        <p id="budgetReviewError" role="alert"></p>
+        <div class="budget-actions">
+          <button type="button" class="btn-secondary" id="budgetReviewCancel">Fechar</button>
+          <button type="submit" class="btn-primary" id="budgetReviewSave">Salvar previsões</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="decemberPreview">
+    <div class="section-label"><span>Prévia de dezembro de 2026</span></div>
+    <div class="grid4" id="dezKpi"></div>
+    <div class="card" style="margin-top:14px"><table id="dezTable"></table></div>
+    </div>
+    <h3 id="budgetYearHeading">Projeção mensal</h3>
+    <div class="grid4" id="p27Kpi"></div>
+    <p>O saldo conservador preserva o orçamento de cada Nubank e acrescenta a diferença quando a fatura estimada ultrapassa seu teto. Você pode ajustar os valores previstos no detalhamento do mês.</p>
+    <details class="card yearly-plan">
+      <summary>Ver previsão do ano inteiro</summary>
+      <table id="p27Table"></table>
+    </details>
+    <h3>Detalhamento mensal</h3>
+    <p class="detail-note">O plano é uma previsão. Use <strong>Lançar</strong> para preencher a data, a descrição e o valor e confirme na tela de lançamento.</p>
+    <div class="grid3" id="budgetMonthSummary"></div>
+    <div class="card" id="budgetTips" aria-live="polite"></div>
+    <div class="budget-groups">
+      <section class="card budget-group budget-income" aria-labelledby="budgetIncomeTitle">
+        <h4 id="budgetIncomeTitle">Receitas previstas</h4>
+        <p id="budgetIncomeTotal"></p>
+        <table id="budgetIncome"></table>
+      </section>
+      <section class="card budget-group budget-expense" aria-labelledby="budgetExpenseTitle">
+        <h4 id="budgetExpenseTitle">Despesas previstas</h4>
+        <p id="budgetExpenseTotal"></p>
+        <table id="budgetExpense"></table>
+      </section>
+    </div>
+    <dialog id="budgetDialog" aria-labelledby="budgetEditTitle">
+      <form id="budgetEditForm">
+        <h3 id="budgetEditTitle">Editar valor previsto</h3>
+        <p id="budgetEditContext"></p>
+        <label for="budgetEditValue">Valor previsto (R$)</label>
+        <input id="budgetEditValue" type="number" min="0" step="0.01" required>
+        <p id="budgetEditError" role="alert"></p>
+        <div class="budget-actions">
+          <button type="button" class="btn-secondary" id="budgetEditCancel">Cancelar</button>
+          <button class="btn-primary" type="submit">Salvar</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+
+  <section id="tab-tarefas" class="hide">
+    <h2>Tarefas da família</h2>
+    <p class="detail-note">Organize as atividades do mês com seus filhos. Uma pessoa com acesso à família pode marcar ou excluir as tarefas.</p>
+    <form id="taskForm" class="card formRow">
+      <label>Para quem<input name="assignee" required maxlength="80" placeholder="Ex.: Pedro"></label>
+      <label>Tarefa<input name="title" required maxlength="160" placeholder="Ex.: organizar o material"></label>
+      <label>Data<input name="due_date" type="date" required></label>
+      <button type="submit" class="btn-primary">Adicionar tarefa</button>
+    </form>
+    <label for="taskMonth">Mês das tarefas</label><input type="month" id="taskMonth">
+    <div class="card"><table id="taskTable"></table></div>
+  </section>
+
+  <section id="tab-orientacao" class="hide">
+    <h2>Dicas e metas</h2>
+    <div class="card">
+      <h3>Como está seu orçamento?</h3>
+      <p class="detail-note">O teste é opcional. Só você vê suas respostas. Você pode revisá-las ou apagá-las.</p>
+      <form id="profileForm" class="formRow">
+        <label>A renda da família costuma ser<select name="income" required><option value="">Escolha</option><option value="fixa">Parecida todo mês</option><option value="variavel">Varia de um mês para outro</option></select></label>
+        <label>Tem dinheiro guardado para emergências?<select name="reserve" required><option value="">Escolha</option><option value="sim">Sim</option><option value="nao">Ainda não</option></select></label>
+        <label>O que é mais importante agora?<select name="priority" required><option value="">Escolha</option><option value="organizar">Organizar o mês</option><option value="cartao">Reduzir o cartão</option><option value="reserva">Montar uma reserva</option><option value="investir">Entender investimentos</option></select></label>
+        <button class="btn-primary" type="submit">Salvar minhas respostas</button>
+      </form>
+      <button type="button" class="btn-secondary" id="clearProfile">Apagar respostas</button>
+      <p role="status" id="profileStatus"></p>
+      <ol id="profileActions"></ol>
+    </div>
+    <div class="card insights-panel">
+      <h3>Quanto guardar por mês?</h3>
+      <form class="formRow" id="reserveSimulation">
+        <label>Meta (R$)<input name="target" type="number" min="0.01" step="0.01" required></label>
+        <label>Já guardado (R$)<input name="saved" type="number" min="0" step="0.01" value="0" required></label>
+        <label>Prazo em meses<input name="months" type="number" min="1" step="1" required></label>
+        <button class="btn-primary" type="submit">Calcular</button>
+      </form>
+      <p role="status" id="reserveResult"></p>
+      <p class="detail-note">Simulação sem rendimento. Antes de investir, considere seu objetivo, o prazo, o risco de perda e a facilidade de resgatar o dinheiro.</p>
+      <details>
+        <summary>Simular prazo de resgate e risco</summary>
+        <form class="formRow" id="investmentSimulation">
+          <label>Preciso do dinheiro em
+            <select name="need"><option value="1">1 dia</option><option value="7">7 dias</option><option value="30">30 dias</option></select>
+          </label>
+          <label>Prazo de resgate do exemplo
+            <select name="release"><option value="1">1 dia</option><option value="7">7 dias</option><option value="30">30 dias</option><option value="90">90 dias</option></select>
+          </label>
+          <button class="btn-secondary" type="submit">Comparar prazos</button>
+        </form>
+        <p id="investmentResult" role="status"></p>
+      </details>
+      <a href="https://www.gov.br/investidor/pt-br/investir/antes-de-investir" target="_blank" rel="noopener noreferrer">Guia do Portal do Investidor</a>
+    </div>
+  </section>
+
+  <section id="tab-privacidade" class="hide">
+    <h2>Acesso e dados</h2>
+    <div class="card">
+      <h3>Convidar para esta família</h3>
+      <p class="detail-note">O responsável gera um link para a pessoa convidada. O link vale por 48 horas e só funciona com o e-mail confirmado para o qual foi emitido.</p>
+      <form id="memberInviteForm" class="formRow"><label>E-mail da pessoa<input name="email" type="email" maxlength="254" required></label>
+        <button class="btn-primary" type="submit">Gerar link</button></form>
+      <label id="inviteResultLabel" hidden>Copie e envie o link para a pessoa convidada<input id="inviteResult" readonly></label>
+      <p role="status" id="privacyStatus"></p>
+    </div>
+    <div class="card insights-panel">
+      <h3>Exportar e solicitar exclusão</h3>
+      <p class="detail-note">A exportação inclui os dados financeiros da família selecionada aos quais você tem acesso.</p>
+      <button type="button" class="btn-secondary" id="btnExportFamily">Baixar dados da família (JSON)</button>
+      <p class="detail-note">A solicitação de exclusão é registrada para análise. Você pode cancelar o pedido enquanto ele estiver pendente.</p>
+      <button type="button" class="btn-secondary" id="btnRemoveAccount">Solicitar exclusão da minha conta</button>
+      <p role="status" id="removalStatus"></p>
+    </div>
+  </section>
+
+  <dialog id="recoveryDialog" aria-labelledby="recoveryTitle">
+    <form id="recoveryForm">
+      <h2 id="recoveryTitle">Defina uma nova senha</h2>
+      <label>Nova senha<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirme a nova senha<input name="confirmation" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p id="recoveryStatus" role="status"></p>
+      <button class="btn-primary">Salvar nova senha</button>
+      <button type="button" class="btn-secondary" id="leaveRecovery">Voltar ao login</button>
+    </form>
+  </dialog>
+
+  <div class="footerNote">Dados no Supabase · Atualizado às <span id="lastSync">-</span> · <span id="srvVer"></span></div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div id="modal" class="modalBg hide">
+  <div class="loginBox">
+    <h1>✏️ Editar item</h1>
+    <div id="modalBody" style="margin-top:16px"></div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-secondary" id="modalCancel" style="flex:1">Cancelar</button>
+      <button class="btn-primary" id="modalSave" style="flex:1">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script defer src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+<script type="module" src="/src/pilot.js"></script>
+</body>
+</html>

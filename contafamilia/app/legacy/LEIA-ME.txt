@@ -1,0 +1,37 @@
+FINANÇAS DA CASA · PROJEÇÃO 2027
+
+Instalação no site existente
+
+1. No projeto atual do Google Apps Script, faça uma cópia do código antigo.
+   Substitua o conteúdo do arquivo Code.gs pelo arquivo deste pacote.
+2. Informe em SHEET_ID o ID da mesma planilha Google que guarda seus
+   lançamentos. Reaplique as configurações de usuários e senhas que usa
+   hoje. PLANO_ID é opcional para a leitura de um orçamento já em Sheets.
+3. Atualize a implantação do aplicativo da Web para uma nova versão,
+   mantendo as configurações de acesso do aplicativo atual.
+4. Substitua COLE_AQUI_A_URL_EXEC em app-financas-da-casa.html pela URL /exec da implantação.
+   Publique o HTML onde o site atual é hospedado.
+5. Entre no site e, na aba Plano, selecione Plano de Contas-atual.xlsx.
+   A importação substitui a projeção compartilhada e mantém o histórico de
+   lançamentos. Em Cartões, mantenha as faturas já importadas e adicione as
+   que faltarem por titular. Confira o mês de cada fatura antes de usar a
+   projeção, pois ele ancora o calendário de parcelamentos.
+6. Em Metas, crie a reserva com o saldo atual da caixinha ou poupança e
+   a meta de valor. O histórico de receitas continua visível. Lançamentos
+   cujo nome começa com Caixinha, Poupança ou Reserva são identificados
+   como movimentação de reserva e ficam fora do total de renda.
+   Revise nomes genéricos de lançamentos antigos, como "Outros".
+
+Como interpretar a projeção
+
+• A importação lê os valores salvos das fórmulas. Se editar o Excel,
+  recalcule e salve o arquivo antes de reimportar.
+• A projeção de parcelas reconhece descrições com x/x e estima a última
+  fatura. Compras idênticas são identificadas pelo nome, número total de
+  parcelas e mês de início calculado. O valor mais recente estima as
+  parcelas futuras. Revise compras com descrições alteradas pelo emissor.
+• Os totais de cartão no site usam compras positivas. Confira créditos e
+  estornos na fatura do banco para conciliar o total líquido.
+• O cenário conservador usa o maior valor entre o orçamento Nubank de cada
+  mês e a estimativa do titular correspondente. Outras contas seguem o
+  arquivo, inclusive as de valor zero.
