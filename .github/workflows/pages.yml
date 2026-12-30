@@ -5,6 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_call:
+    inputs:
+      reconstruir:
+        description: Solicitar build do Pages por branch após commit do robô
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +37,9 @@ jobs:
       - run: npm test
       - run: npm run build:css && git diff --exit-code -- styles.css
       - run: python3 -B publicar.py
+      - name: Conferir o domínio publicado pela main
+        if: github.ref == 'refs/heads/main' && vars.RADAR_PAGES_ACTIONS != 'true' && !inputs.reconstruir
+        run: python3 -B publicar.py --conferir
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && vars.RADAR_PAGES_ACTIONS == 'true'
         with:
@@ -66,3 +74,22 @@ jobs:
       - id: pages
         uses: actions/deploy-pages@v4
       - run: python3 -B publicar.py --conferir
+
+  reconstruir:
+    needs: validar
+    if: github.ref == 'refs/heads/main' && vars.RADAR_PAGES_ACTIONS != 'true' && inputs.reconstruir
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Solicitar build após push pelo GITHUB_TOKEN
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - run: python3 -B publicar.py && python3 -B publicar.py --conferir

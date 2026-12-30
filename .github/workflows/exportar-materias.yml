@@ -1,5 +1,8 @@
 name: Conferir cópia pública das matérias
 on:
+  push:
+    branches: [main]
+    paths: ['exportar_materias.py', '.github/workflows/exportar-materias.yml']
   schedule:
     - cron: '0 12 * * *'
   workflow_dispatch:
@@ -51,3 +54,5 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/pages.yml
+    with:
+      reconstruir: true

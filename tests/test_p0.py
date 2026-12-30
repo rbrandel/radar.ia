@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import patch
 
@@ -139,14 +140,15 @@ class Distribuicao(unittest.TestCase):
         with tempfile.TemporaryDirectory() as diretorio:
             saida = Path(diretorio)/'site'
             publicar.montar(saida)
-            for nome in ['radarialabs','supabase','app-financas-da-casa.html','a-verificar.json','tests','.git','node_modules']:
+            for nome in ['radarialabs','supabase','app-financas-da-casa.html','contafamilia/app','contafamilia/LEIA-ME.md','a-verificar.json','tests','.git','node_modules']:
                 self.assertFalse((saida / nome).exists())
+            self.assertTrue(list((saida / 'contafamilia/assets').glob('*.js')))
             for nome in publicar.CONFERIR:
                 self.assertEqual((saida/nome).read_bytes(), (publicar.RAIZ/nome).read_bytes())
 
     def test_conferencia_pos_publicacao(self):
         def resposta(url, **kwargs):
-            nome = url.split('?')[0].split('/')[-1]
+            nome = urllib.parse.urlsplit(url).path.lstrip('/')
             return io.BytesIO((publicar.RAIZ / nome).read_bytes())
         with patch('urllib.request.urlopen', side_effect=resposta), contextlib.redirect_stdout(io.StringIO()):
             publicar.conferir(publicar.RAIZ)

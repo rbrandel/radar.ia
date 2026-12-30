@@ -27,10 +27,20 @@ def testar(browser):
     for idade, item in zip([0, 6, 7, 20], dados['lancamentos']):
         item['d'] = (DOMINGO - datetime.timedelta(days=idade)).isoformat()
 
+    requisicoes = []
     def atender(rota):
         req = rota.request
         url = urlparse(req.url)
         if url.hostname != 'radar.test' or req.method != 'GET':
+            if modo == 'editor' and url.hostname.endswith('.supabase.co'):
+                requisicoes.append((req.method, url.path))
+                respostas = {
+                    '/auth/v1/otp': {},
+                    '/auth/v1/verify': dict(access_token='simulacao', refresh_token='simulacao'),
+                    '/rest/v1/rpc/sou_admin': True,
+                    '/rest/v1/materias': []
+                }
+                return rota.fulfill(json=respostas[url.path])
             if url.path.endswith('/estado_votos'):
                 consultas.append(req.post_data_json)
                 return rota.fulfill(json={'totais': {}, 'meu_voto': None})
@@ -77,7 +87,40 @@ def testar(browser):
     dados['enquete_inicio'] = dados['data_checagem'] = '2027-01-10'
     abrir()
     assert pg.locator('[data-vote]').count() and not votos.count()
+    modo = 'editor'
+    pg.goto(BASE + 'admin.html')
+    pg.fill('#loginEmail', 'editor@example.org')
+    pg.click('#btnEnviarLink')
+    pg.fill('#loginCodigo', '123456')
+    pg.click('#formCodigo button')
+    pg.click('#btnNova')
+    requisicoes.clear()
+    pg.click('#btnValidar')
+    assert 'título' in pg.inner_text('#resultadoValidacao')
+    pg.fill('#fTitulo', 'Ensaio editorial')
+    pg.fill('#fChamada', 'Esta chamada é um teste local.')
+    pg.fill('#fCorpo', 'Exemplo de texto para validar os campos e conferir a matéria em ambiente isolado.')
+    pg.click('#btnValidar')
+    assert 'Inclua a fonte' in pg.inner_text('#resultadoValidacao')
+    pg.click('#abaEditar')
+    pg.click('#btnAddFonte')
+    pg.fill('[data-f="u"]', 'https://example.org')
+    pg.fill('#fConferido', '2027-01-03')
+    pg.click('#btnValidar')
+    assert 'Campos conferidos' in pg.inner_text('#resultadoValidacao')
+    assert pg.inner_text('#previaArea h1') == 'Ensaio editorial'
+    pg.click('#abaEditar')
+    assert pg.input_value('#fStatus') == 'rascunho'
+    pg.select_option('#fStatus', 'publicado')
+    dialogos = []
+    def cancelar(dialogo):
+        dialogos.append(dialogo.message)
+        dialogo.dismiss()
+    pg.on('dialog', cancelar)
+    pg.click('#btnSalvar')
+    assert dialogos and not requisicoes, (dialogos, requisicoes)
     assert not erros, erros
+    print('OK: login simulado, validação editorial e cancelamento sem gravação.')
     print('OK: sete telas, cópia local, semana ISO, filtro de sete dias, voto único, expiração e nova rodada.')
 
 

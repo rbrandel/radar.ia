@@ -1,6 +1,8 @@
 # Proteção para Pages com Jekyll enquanto a publicação por Actions não for ativada.
 exclude:
   - app-financas-da-casa.html
+  - contafamilia/app
+  - contafamilia/LEIA-ME.md
   - radarialabs
   - supabase
   - tests

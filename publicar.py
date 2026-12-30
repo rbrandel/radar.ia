@@ -20,8 +20,9 @@ ARQUIVOS = (
     "noticias.json", "materia.html", "materia.js", "materias.js", "novidades.js",
     "admin.html", "admin.js", "utl/index.html", "utl/encurtador-url.js",
     "utl/amigo-secreto.html", "utl/amigo.html", "qrcode.html", "CNAME",
+    "contafamilia/index.html",
 )
-CONFERIR = ("data.json", "index.html", "noticias.json", "app.js", "styles.css")
+CONFERIR = ("data.json", "index.html", "noticias.json", "app.js", "styles.css", "admin.html", "admin.js", "materias.js", "contafamilia/index.html")
 
 
 def validar():
@@ -56,6 +57,15 @@ def montar(destino):
     validar()
     destino.mkdir(exist_ok=False)
     fontes = [RAIZ / nome for nome in ARQUIVOS]
+    # A main também hospeda o build estático do Minha Conta Família.
+    # Manter o endereço existente, sem copiar fontes, migrações ou o app legado.
+    familia = RAIZ / "contafamilia"
+    assets = sorted(f for f in (familia / "assets").iterdir()
+                    if re.fullmatch(r"[A-Za-z0-9_.-]+\.(js|css|svg|png|webp|woff2)", f.name))
+    refs = re.findall(r'(?:src|href)="\./assets/([^"]+)"', (familia / "index.html").read_text(encoding="utf-8"))
+    if not refs or not set(refs) <= {a.name for a in assets}:
+        raise ValueError("Build da Conta Família incompleto")
+    fontes.extend(assets)
     for pasta in ("materiais", "img_radar"):
         for f in (RAIZ / pasta).iterdir():
             if re.fullmatch(r"[\w.-]+\.(png|jpe?g|webp|xlsx)", f.name):
@@ -64,7 +74,7 @@ def montar(destino):
         if fonte.resolve() != fonte or not fonte.is_file():
             raise ValueError(f"Entrada inválida: {fonte.name}")
         saida = destino / fonte.relative_to(RAIZ)
-        saida.parent.mkdir(exist_ok=True)
+        saida.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(fonte, saida)
 
 

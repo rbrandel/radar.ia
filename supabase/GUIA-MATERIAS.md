@@ -2,6 +2,10 @@
 
 Para um banco existente, comece pela [auditoria somente leitura](GUIA-SUPABASE.md). Para um projeto vazio, rode `03-materias.sql` como proprietário, crie o usuário editorial no Auth e cadastre seu UUID verificado em `public.administradores(usuario)` pelo painel do banco. Permita apenas URLs de retorno necessárias para `admin.html`. O login por e-mail exige usuário já criado. Confira OTP ou link em homologação.
 
+Na plataforma, entre em `/admin.html`, escolha **Nova matéria**, preencha título, chamada, texto, fontes e data de conferência. Clique em **Validar sem publicar** para revisar a estrutura e a prévia. A validação não salva o conteúdo, não atesta os links nem confirma a autorização de gravação. Só clique em Salvar se quiser persistir a situação selecionada.
+
+Em homologação, teste também o ciclo editorial completo.
+
 1. Salve uma matéria de teste como rascunho e confira que não aparece para o leitor.
 2. Agende a publicação. Confira que só aparece após o horário, inclusive na API e na cópia pública.
 3. Confira texto, fontes, versão e autor. Compare uma edição em duas abas para confirmar o aviso de conflito.

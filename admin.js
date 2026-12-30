@@ -379,6 +379,7 @@
     }
 
     function preencher(m) {
+        $('resultadoValidacao').classList.add('hidden');
         estado.id = m ? m.id : '';
         estado.carregada = m || null;
         estado.sujo = false;
@@ -515,6 +516,34 @@
         }
     }
 
+    // Roda as mesmas validações de publicação sem enviar dados ou alterar o rascunho.
+    function validarPrevia() {
+        if (estado.ocupado) return;
+        const resultado = $('resultadoValidacao');
+        const r = coletar(true);
+        const pendencias = [];
+        if (r.erro) {
+            pendencias.push(r.erro);
+            abrirAba('editar');
+            const campo = $(r.campo);
+            if (campo) campo.focus({ preventScroll: true });
+        } else {
+            const dados = r.dados;
+            if (!dados.fontes.length) pendencias.push('Inclua a fonte original.');
+            if (dados.fontes.some(f => !f.u.startsWith('https://'))) pendencias.push('Prefira fontes em HTTPS.');
+            if (!dados.conferido_em) pendencias.push('Registre quando conferiu as fontes.');
+            if (dados.conferido_em > paraCampoData(new Date()).slice(0, 10)) pendencias.push('Revise a data de conferência futura.');
+            abrirAba('previa');
+        }
+        resultado.classList.remove('hidden');
+        resultado.classList.toggle('text-amber-300', pendencias.length > 0);
+        resultado.classList.toggle('text-emerald-300', !pendencias.length);
+        resultado.textContent = (pendencias.length ? 'Para revisar • ' + pendencias.join(' ') :
+            'Campos conferidos. Confirme as evidências nas fontes originais.') +
+            ' Nenhuma alteração foi salva ou publicada por esta validação.';
+        resultado.scrollIntoView({block: 'nearest'});
+    }
+
     async function salvar(publicar) {
         if (estado.ocupado) return;
         aviso('');
@@ -527,7 +556,8 @@
         }
         const d = r.dados;
         const m = estado.carregada;
-        if (publicar && !confirm(d.publicada_em && noFuturo(d.publicada_em)
+        const colocaNoAr = d.status === 'publicado' && (!m || m.status !== 'publicado' || d.publicada_em !== m.publicada_em);
+        if ((publicar || colocaNoAr) && !confirm(d.publicada_em && noFuturo(d.publicada_em)
             ? 'Agendar esta matéria para ' + dataHora(d.publicada_em) + '? Ela aparece no site a partir desse horário.'
             : 'Publicar agora? A matéria passa a aparecer no site e na capa.')) return;
         if (d.status === 'arquivado' && m && m.status === 'publicado' && !confirm('Arquivar tira esta matéria do ar. O histórico continua guardado. Continuar?')) return;
@@ -726,6 +756,7 @@
     }
 
     function marcarSujo() {
+        $('resultadoValidacao').classList.add('hidden');
         estado.sujo = true;
         atualizarContadores();
         $('editorStatus').textContent = textoStatus();
@@ -780,6 +811,7 @@
             if (btn) abrirEditor(btn.getAttribute('data-editar'));
         });
         $('btnVoltar').addEventListener('click', voltar);
+        $('btnValidar').addEventListener('click', validarPrevia);
         $('btnSalvar').addEventListener('click', () => salvar(false));
         $('btnPublicar').addEventListener('click', () => salvar(true));
         $('formEditor').addEventListener('submit', (ev) => { ev.preventDefault(); salvar(false); });
